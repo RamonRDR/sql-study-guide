@@ -3,8 +3,8 @@
 [English](roadmap.md) · [Português](roadmap.pt-BR.md) · [Español](roadmap.es.md)
 
 - 00 · Discovery e planejamento: aprovado
-- 01 · Fundação e governança do projeto: em andamento
-- 02 · Primeiros passos e fundamentos: planejado
+- 01 · Fundação e governança do projeto: encerrada
+- 02 · Primeiros passos e fundamentos: candidata, gates pendentes
 - 03 · Modelo relacional e tipos de dados: planejado
 - 04 · Consultas em uma tabela: planejado
 - 05 · Agregação e agrupamento: planejado
@@ -27,3 +27,5 @@
 - 22 · Release final v1.0.0: planejado
 
 Discovery da Sprint 00 aprovado em 2026-12-12; escopo das sprints 00–22 aprovado em lote, squash autorizado por PR. Integração após a release exige aprovação separada.
+
+Sprint 01 (01A–01D) encerrada, 24/24 aceitos. 2026-12-12 · main `820134ecc2272993a36a13c54e76065f7b77dfeb` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642349682) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48919185631).

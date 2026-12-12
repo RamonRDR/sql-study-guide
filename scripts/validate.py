@@ -30,7 +30,8 @@ def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
     for base in ["docs/roadmap", "docs/adr/README",
-                 "docs/specs/project-foundation/contracts/README"] + [
+                 "docs/specs/project-foundation/contracts/README",
+                 "docs/specs/getting-started/README"] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
@@ -43,7 +44,10 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   ".github/ISSUE_TEMPLATE/documentation.md",
                   "curriculum/manifest.json",
                   "schemas/curriculum-manifest.schema.json",
-                  "scripts/validate_curriculum.py")
+                  "scripts/validate_curriculum.py",
+                  "scripts/m00_smoke.py",
+                  "dataset/inventory/schema.sql",
+                  "dataset/inventory/seed.sql")
 
 
 def confined_regular(root, relative):

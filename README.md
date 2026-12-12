@@ -4,7 +4,9 @@
 
 Study. Understand. Practice.
 
-A free independent guide from Ramon Rodriguez Learning Hub. Foundation in development; v1.0.0 is a target, not a published release. Learn relational modeling, queries, integrity, transactions, performance and secure data access with SQLite (primary) and PostgreSQL (secondary), locally and without paid services. Lessons, projects, reference and assessments are planned, not yet available.
+A free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; v1.0.0 is a target, not a published release. Learn relational modeling, queries, integrity, transactions, performance and secure data access with SQLite (primary) and PostgreSQL (secondary), locally and without paid services. M00 lessons and the practice dataset are available in this repository; other modules, projects, reference and assessments are planned.
+
+[Start M00: Databases and DBMSs](modules/m00/what-is-a-database/README.md)
 
 [Roadmap](docs/roadmap.md) · [Specification](docs/specs/project-foundation/specification.md) · [ADR](docs/adr/README.md)
 

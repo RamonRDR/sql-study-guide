@@ -2,7 +2,7 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Evidências da 01A, 01B (PR #1) e 01C (readback do ruleset) registradas; critérios da 01D pendentes até verificação. Não equiparar arquivo ou CI verde a aceite final.
+Sprint 01 (01A–01D) encerrada, 24/24 aceitos. 2026-12-12 · main `820134ecc2272993a36a13c54e76065f7b77dfeb` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642349682) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48919185631). Não equiparar arquivo ou CI verde a aceite final.
 
 - [x] AC-01.01 · Repositório público e slug correto
 - [x] AC-01.02 · Licença MIT e branch main
@@ -23,8 +23,8 @@ Evidências da 01A, 01B (PR #1) e 01C (readback do ruleset) registradas; critér
 - [x] AC-01.17 · Ruleset e checks estritos verificados
 - [x] AC-01.18 · Somente squash e demais proteções
 - [x] AC-01.19 · Gates pós-merge aprovados
-- [ ] AC-01.20 · Manifest com 14 módulos e 122 entradas planejadas
-- [ ] AC-01.21 · IDs, objetivos e pré-requisitos do currículo
-- [ ] AC-01.22 · Perfil Extended e inventário-alvo
-- [ ] AC-01.23 · Contratos preliminares, dataset e limites de execução
-- [ ] AC-01.24 · Auditoria final e encerramento autorizado
+- [x] AC-01.20 · Manifest com 14 módulos e 122 entradas planejadas
+- [x] AC-01.21 · IDs, objetivos e pré-requisitos do currículo
+- [x] AC-01.22 · Perfil Extended e inventário-alvo
+- [x] AC-01.23 · Contratos preliminares, dataset e limites de execução
+- [x] AC-01.24 · Auditoria final e encerramento autorizado

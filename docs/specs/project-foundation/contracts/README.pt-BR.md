@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Status: 0.1.0 proposto na Sprint 01D (PR #2); aceito somente após revisão, auditoria e squash autorizado. Sem integração ativa.
+Status: 0.1.0 aceito na Sprint 01D (PR #2); 0.2.0 proposto na Sprint 02. Sem integração ativa. As seções 1–8 mantêm o desenho 0.1.0; as mudanças 0.2.0 abaixo prevalecem onde divergirem.
 
 ## 1. Manifesto curricular
 Inventário planejado canônico: [manifesto](../../../../curriculum/manifest.json) e [schema](../../../../schemas/curriculum-manifest.schema.json). IDs de módulo M00–M13, IDs estáveis de entrada `mNN.slug-semantico` (substitui o formato `SQL-Mnn-nn` esboçado no discovery da Sprint 00), ordens explícitas iniciando em um. IDs são independentes dos títulos traduzidos; mudar um ID exige migração revisada. A ordem das entradas é de navegação, não afirmação de que toda entrada anterior é obrigatória. Pré-requisitos de módulo são dependências mínimas; os das entradas são IDs anteriores explícitos, podem cruzar módulos e não podem formar ciclos. Títulos e listas de objetivos exigem en, pt-BR e es. Dificuldade e senioridade recomendada são campos independentes. 14 módulos, 122 entradas: 94 aulas (M00–M10), 8 projetos (M11), 12 categorias de referência (M12), 8 entradas de avaliação (M13). Caminhos planejados são reservados, não documentos existentes; nenhum placeholder ou aula é entregue na 01D. O schema 0.1.0 aceita apenas status planejado; uma evolução revisada é necessária antes de materializar aulas.
@@ -30,3 +30,7 @@ Consumidor confiável independente, contrato versionado e pin/lock exato aprovad
 
 ## Verificação
 Os três jobs de runner acrescentam o passo de contrato curricular e todos os testes; o job PostgreSQL acrescenta o smoke 16.x fixado. Fixtures negativas são casos sintéticos de mutação, não currículo publicado. Revisão no HEAD exato, auditoria separada, autorização explícita de squash, verificação pós-merge. Nenhum encerramento sem evidência.
+
+## Evolução do contrato 0.2.0
+
+O status do guia é planned com zero entradas publicadas, in-progress com parte delas e published com todas; o status da entrada é planned ou published. Uma entrada publicada exige arquivos UTF-8 exatos, versionados, regulares e não vazios nos três idiomas; uma aula publicada exige também a estrutura controlada descrita na [especificação da Sprint 02](../../getting-started/README.pt-BR.md): título, linha de idiomas, dez seções localizadas isoladas, objetivos iguais aos do manifest e uma linha de navegação. Caminhos planejados devem continuar ausentes, inclusive colisões sem distinção de maiúsculas. Entradas publicadas só podem depender de entradas publicadas. IDs, caminhos, dependências e o inventário Extended não mudam. O dataset de prática v1.0.0 está em `dataset/inventory/`; mudanças posteriores exigem nova versão revisada. Publicado descreve disponibilidade no repositório, não uma release.
