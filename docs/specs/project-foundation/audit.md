@@ -36,3 +36,7 @@ Sprint 02 closed, 13/13 accepted. 2026-12-12 · main `07494f7ece75eca1f5b977294f
 ## Sprint 03 closure
 
 Sprint 03 closed, 12/12 accepted. 2026-12-12 · main `9046da590d974b096e08003ec998842742449cfe` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643516019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48925752483). Squash of the audited HEAD `9224761`; tree `a693a9ce5899d2e420f5f8dedec518b248ed06ce`, parent `07494f7`, verified signature; Codex Review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643492437).
+
+## Sprint 04 closure
+
+Sprint 04 closed, 11/11 accepted. 2026-12-12 · main `1ee039f48b013bc989117585d2083bebee88820b` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7644032623) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48928652303). Squash of the audited HEAD `afda9bc`; tree `328049b189b7c7ea8860f2c7e2b2b25f142f04ad`, parent `9046da5`, verified signature; two Codex P2 findings (one-based OFFSET formula, ASCII-only lower matching) fixed and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7643960254).
