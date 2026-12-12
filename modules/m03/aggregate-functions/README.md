@@ -20,9 +20,10 @@ The dataset declares every column NOT NULL, so this lesson creates a small tempo
 
 ## Examples
 
-Create the temporary table:
+Create the temporary table; the DROP makes the setup safe to run again in the same connection:
 
 ```sql
+DROP TABLE IF EXISTS stock_counts;
 CREATE TEMP TABLE stock_counts (product_id INTEGER PRIMARY KEY, counted INTEGER);
 INSERT INTO stock_counts (product_id, counted) VALUES (1, 10), (2, NULL), (3, 4);
 ```

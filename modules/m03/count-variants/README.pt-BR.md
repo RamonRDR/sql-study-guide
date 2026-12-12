@@ -18,9 +18,10 @@ Comece pela pergunta. Quantas movimentações aconteceram é COUNT(*). Quantos p
 
 ## Exemplos
 
-Crie a tabela temporária:
+Crie a tabela temporária; se ela ainda existir da aula de filtros de NULL na mesma conexão, o DROP a remove antes:
 
 ```sql
+DROP TABLE IF EXISTS supplier_contacts;
 CREATE TEMP TABLE supplier_contacts (supplier_id INTEGER PRIMARY KEY, phone TEXT, notes TEXT);
 INSERT INTO supplier_contacts (supplier_id, phone, notes) VALUES (1, '555-0101', NULL), (2, NULL, 'Email only'), (3, NULL, NULL);
 ```

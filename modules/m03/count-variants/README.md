@@ -18,9 +18,10 @@ Start from the question. How many movements happened is COUNT(*). How many produ
 
 ## Examples
 
-Create the temporary table:
+Create the temporary table; if it still exists from the NULL filters lesson in the same connection, the DROP removes it first:
 
 ```sql
+DROP TABLE IF EXISTS supplier_contacts;
 CREATE TEMP TABLE supplier_contacts (supplier_id INTEGER PRIMARY KEY, phone TEXT, notes TEXT);
 INSERT INTO supplier_contacts (supplier_id, phone, notes) VALUES (1, '555-0101', NULL), (2, NULL, 'Email only'), (3, NULL, NULL);
 ```

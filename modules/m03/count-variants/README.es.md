@@ -18,9 +18,10 @@ Empieza por la pregunta. Cuántos movimientos hubo es COUNT(*). Cuántos product
 
 ## Ejemplos
 
-Crea la tabla temporal:
+Crea la tabla temporal; si todavía existe de la lección de filtros de NULL en la misma conexión, el DROP la elimina antes:
 
 ```sql
+DROP TABLE IF EXISTS supplier_contacts;
 CREATE TEMP TABLE supplier_contacts (supplier_id INTEGER PRIMARY KEY, phone TEXT, notes TEXT);
 INSERT INTO supplier_contacts (supplier_id, phone, notes) VALUES (1, '555-0101', NULL), (2, NULL, 'Email only'), (3, NULL, NULL);
 ```

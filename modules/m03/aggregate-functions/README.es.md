@@ -20,9 +20,10 @@ El dataset declara todas las columnas como NOT NULL, así que esta lección crea
 
 ## Ejemplos
 
-Crea la tabla temporal:
+Crea la tabla temporal; el DROP permite ejecutar la preparación de nuevo en la misma conexión:
 
 ```sql
+DROP TABLE IF EXISTS stock_counts;
 CREATE TEMP TABLE stock_counts (product_id INTEGER PRIMARY KEY, counted INTEGER);
 INSERT INTO stock_counts (product_id, counted) VALUES (1, 10), (2, NULL), (3, 4);
 ```

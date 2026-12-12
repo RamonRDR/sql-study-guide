@@ -20,9 +20,10 @@ O dataset declara todas as colunas como NOT NULL, então esta aula cria uma pequ
 
 ## Exemplos
 
-Crie a tabela temporária:
+Crie a tabela temporária; o DROP permite executar a preparação de novo na mesma conexão:
 
 ```sql
+DROP TABLE IF EXISTS stock_counts;
 CREATE TEMP TABLE stock_counts (product_id INTEGER PRIMARY KEY, counted INTEGER);
 INSERT INTO stock_counts (product_id, counted) VALUES (1, 10), (2, NULL), (3, 4);
 ```

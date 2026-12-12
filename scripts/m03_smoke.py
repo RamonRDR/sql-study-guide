@@ -10,12 +10,15 @@ import sys
 
 from scripts.sql_cases import Error, run_postgres, run_sqlite
 
-# Small temporary tables with NULLs; the dataset itself declares NOT NULL.
+# Small temporary tables with NULLs; the dataset itself declares NOT NULL. The DROP
+# keeps the lesson setup rerunnable, for example after the M02 NULL filters lesson.
 COUNTS = (
+    "DROP TABLE IF EXISTS stock_counts",
     "CREATE TEMP TABLE stock_counts (product_id INTEGER PRIMARY KEY, counted INTEGER)",
     "INSERT INTO stock_counts (product_id, counted) VALUES (1, 10), (2, NULL), (3, 4)",
 )
 CONTACTS = (
+    "DROP TABLE IF EXISTS supplier_contacts",
     "CREATE TEMP TABLE supplier_contacts (supplier_id INTEGER PRIMARY KEY, phone TEXT, notes TEXT)",
     "INSERT INTO supplier_contacts (supplier_id, phone, notes)"
     " VALUES (1, '555-0101', NULL), (2, NULL, 'Email only'), (3, NULL, NULL)",
