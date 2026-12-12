@@ -12,16 +12,18 @@ The M00 smoke loads the dataset twice (recreation must be idempotent) and runs o
 
 ## Acceptance criteria
 
-- [ ] AC-02.01 · Sprint 01 closure recorded and governance unchanged
-- [ ] AC-02.02 · Trilingual specification and evidence scope
-- [ ] AC-02.03 · Contract 0.2.0: guide and entry publication status
-- [ ] AC-02.04 · Exactly eight M00 lessons, 24 localized files
-- [ ] AC-02.05 · Controlled lesson structure and navigation validated
-- [ ] AC-02.06 · 122 IDs, paths and dependencies preserved; 114 entries planned
-- [ ] AC-02.07 · Fictional inventory dataset portable across SQLite and PostgreSQL
-- [ ] AC-02.08 · Published examples match fixed smoke results on both engines
-- [ ] AC-02.09 · Disposable practice, no real data or credentials
-- [ ] AC-02.10 · Publication and contract negative tests
-- [ ] AC-02.11 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-02.12 · Codex Review on exact HEAD and independent audit
-- [ ] AC-02.13 · Authorized squash and post-merge closure
+- [x] AC-02.01 · Sprint 01 closure recorded and governance unchanged
+- [x] AC-02.02 · Trilingual specification and evidence scope
+- [x] AC-02.03 · Contract 0.2.0: guide and entry publication status
+- [x] AC-02.04 · Exactly eight M00 lessons, 24 localized files
+- [x] AC-02.05 · Controlled lesson structure and navigation validated
+- [x] AC-02.06 · 122 IDs, paths and dependencies preserved; 114 entries planned
+- [x] AC-02.07 · Fictional inventory dataset portable across SQLite and PostgreSQL
+- [x] AC-02.08 · Published examples match fixed smoke results on both engines
+- [x] AC-02.09 · Disposable practice, no real data or credentials
+- [x] AC-02.10 · Publication and contract negative tests
+- [x] AC-02.11 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-02.12 · Codex Review on exact HEAD and independent audit
+- [x] AC-02.13 · Authorized squash and post-merge closure
+
+Sprint 02 closed, 13/13 accepted. 2026-12-12 · main `07494f7ece75eca1f5b977294f9d609eae897fbb` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642603523) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759).

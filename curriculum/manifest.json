@@ -361,7 +361,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m01/tables-rows-columns/README.md",
             "pt-BR": "modules/m01/tables-rows-columns/README.pt-BR.md",
@@ -394,7 +394,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m01/primary-keys/README.md",
             "pt-BR": "modules/m01/primary-keys/README.pt-BR.md",
@@ -427,7 +427,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m01/foreign-keys/README.md",
             "pt-BR": "modules/m01/foreign-keys/README.pt-BR.md",
@@ -460,7 +460,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m01/data-types/README.md",
             "pt-BR": "modules/m01/data-types/README.pt-BR.md",
@@ -493,7 +493,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m01/sqlite-type-affinity/README.md",
             "pt-BR": "modules/m01/sqlite-type-affinity/README.pt-BR.md",
@@ -526,7 +526,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m01/postgresql-types/README.md",
             "pt-BR": "modules/m01/postgresql-types/README.pt-BR.md",
@@ -559,7 +559,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m01/null-semantics/README.md",
             "pt-BR": "modules/m01/null-semantics/README.pt-BR.md",
@@ -592,7 +592,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m01/naming-and-identifiers/README.md",
             "pt-BR": "modules/m01/naming-and-identifiers/README.pt-BR.md",

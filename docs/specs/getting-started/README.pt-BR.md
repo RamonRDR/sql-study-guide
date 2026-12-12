@@ -12,16 +12,18 @@ O smoke do M00 carrega o dataset duas vezes (a recriação precisa ser idempoten
 
 ## Critérios de aceite
 
-- [ ] AC-02.01 · Encerramento da Sprint 01 registrado e governança inalterada
-- [ ] AC-02.02 · Especificação trilíngue e escopo de evidências
-- [ ] AC-02.03 · Contrato 0.2.0: status de publicação do guia e das entradas
-- [ ] AC-02.04 · Exatamente oito aulas do M00, 24 arquivos localizados
-- [ ] AC-02.05 · Estrutura controlada das aulas e navegação validadas
-- [ ] AC-02.06 · 122 IDs, caminhos e dependências preservados; 114 entradas planejadas
-- [ ] AC-02.07 · Dataset fictício de estoque portável entre SQLite e PostgreSQL
-- [ ] AC-02.08 · Exemplos publicados batem com o smoke fixo nos dois motores
-- [ ] AC-02.09 · Prática descartável, sem dados reais nem credenciais
-- [ ] AC-02.10 · Testes negativos de publicação e contrato
-- [ ] AC-02.11 · Três runners e job PostgreSQL aprovados com logs reais
-- [ ] AC-02.12 · Codex Review no HEAD exato e auditoria independente
-- [ ] AC-02.13 · Squash autorizado e encerramento pós-merge
+- [x] AC-02.01 · Encerramento da Sprint 01 registrado e governança inalterada
+- [x] AC-02.02 · Especificação trilíngue e escopo de evidências
+- [x] AC-02.03 · Contrato 0.2.0: status de publicação do guia e das entradas
+- [x] AC-02.04 · Exatamente oito aulas do M00, 24 arquivos localizados
+- [x] AC-02.05 · Estrutura controlada das aulas e navegação validadas
+- [x] AC-02.06 · 122 IDs, caminhos e dependências preservados; 114 entradas planejadas
+- [x] AC-02.07 · Dataset fictício de estoque portável entre SQLite e PostgreSQL
+- [x] AC-02.08 · Exemplos publicados batem com o smoke fixo nos dois motores
+- [x] AC-02.09 · Prática descartável, sem dados reais nem credenciais
+- [x] AC-02.10 · Testes negativos de publicação e contrato
+- [x] AC-02.11 · Três runners e job PostgreSQL aprovados com logs reais
+- [x] AC-02.12 · Codex Review no HEAD exato e auditoria independente
+- [x] AC-02.13 · Squash autorizado e encerramento pós-merge
+
+Sprint 02 encerrada, 13/13 aceitos. 2026-12-12 · main `07494f7ece75eca1f5b977294f9d609eae897fbb` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642603523) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759).
