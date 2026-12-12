@@ -32,3 +32,7 @@ Maintainer screenshots, 2026-12-12: workflow permissions set to read repository 
 ## Sprint 02 closure
 
 Sprint 02 closed, 13/13 accepted. 2026-12-12 · main `07494f7ece75eca1f5b977294f9d609eae897fbb` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642603523) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759). Squash of the audited HEAD `b7d04ed`; tree `9858d10cc6f03eab2b4cc036204d509d926f048b`, parent `820134e`, verified signature; Codex Review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642568651).
+
+## Sprint 03 closure
+
+Sprint 03 closed, 12/12 accepted. 2026-12-12 · main `9046da590d974b096e08003ec998842742449cfe` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643516019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48925752483). Squash of the audited HEAD `9224761`; tree `a693a9ce5899d2e420f5f8dedec518b248ed06ce`, parent `07494f7`, verified signature; Codex Review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643492437).

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Status: 0.1.0 accepted in Sprint 01D (PR #2); 0.2.0 accepted in Sprint 02 (PR #3); unchanged in Sprint 03. No active integration. Sections 1–8 keep the 0.1.0 design; the 0.2.0 changes below take precedence where they differ.
+Status: 0.1.0 accepted in Sprint 01D (PR #2); 0.2.0 accepted in Sprint 02 (PR #3); unchanged in Sprints 03 and 04. No active integration. Sections 1–8 keep the 0.1.0 design; the 0.2.0 changes below take precedence where they differ.
 
 ## 1. Curriculum manifest
 Canonical planned inventory: [manifest](../../../../curriculum/manifest.json) and [schema](../../../../schemas/curriculum-manifest.schema.json). Module IDs M00–M13, stable entry IDs `mNN.semantic-slug` (this replaces the `SQL-Mnn-nn` format sketched in the Sprint 00 discovery), explicit one-based orders. IDs are independent of translated titles; changing an ID requires a reviewed migration. Entry order is navigation order, not a claim that every earlier entry is required. Module prerequisites are minimum module-level dependencies; entry prerequisites are explicit earlier entry IDs, may cross modules and cannot form cycles. Titles and objective arrays require en, pt-BR and es. Difficulty and recommended seniority are independent fields. 14 modules, 122 entries: 94 lessons (M00–M10), 8 projects (M11), 12 reference categories (M12), 8 assessment entries (M13). Planned paths are reserved, not existing documents; no placeholders or lessons ship in 01D. Schema 0.1.0 accepts the planned status only; a reviewed evolution is required before lessons are materialized.
