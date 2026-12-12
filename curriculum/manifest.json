@@ -985,7 +985,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/aggregate-functions/README.md",
             "pt-BR": "modules/m03/aggregate-functions/README.pt-BR.md",
@@ -1018,7 +1018,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/group-by/README.md",
             "pt-BR": "modules/m03/group-by/README.pt-BR.md",
@@ -1051,7 +1051,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/having/README.md",
             "pt-BR": "modules/m03/having/README.pt-BR.md",
@@ -1084,7 +1084,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/count-variants/README.md",
             "pt-BR": "modules/m03/count-variants/README.pt-BR.md",
@@ -1118,7 +1118,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/conditional-aggregation/README.md",
             "pt-BR": "modules/m03/conditional-aggregation/README.pt-BR.md",
@@ -1151,7 +1151,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/grouping-pitfalls/README.md",
             "pt-BR": "modules/m03/grouping-pitfalls/README.pt-BR.md",
@@ -1185,7 +1185,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/summary-reports/README.md",
             "pt-BR": "modules/m03/summary-reports/README.pt-BR.md",
