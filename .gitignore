@@ -1,0 +1,32 @@
+# Local QA and disposable workspaces
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+.local/
+.scratch/
+
+# Local databases are disposable and never versioned
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Credentials and connection settings
+.env
+.env.*
+!.env.example
+.pgpass
+*.local.log
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/

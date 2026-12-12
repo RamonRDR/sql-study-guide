@@ -1,0 +1,29 @@
+# Roadmap v1.0.0
+
+[English](roadmap.md) · [Português](roadmap.pt-BR.md) · [Español](roadmap.es.md)
+
+- 00 · Discovery & Planning: approved
+- 01 · Project Foundation & Governance: in progress
+- 02 · Getting Started & Foundations: planned
+- 03 · Relational Model & Data Types: planned
+- 04 · Single-Table Queries: planned
+- 05 · Aggregation & Grouping: planned
+- 06 · Joins & Set Operations: planned
+- 07 · Subqueries, CTEs & Window Functions: planned
+- 08 · Data Definition & Integrity: planned
+- 09 · Data Modification & Transactions: planned
+- 10 · Data Modeling & Normalization: planned
+- 11 · Performance & Indexes: planned
+- 12 · Security & Application Integration: planned
+- 13 · Practical Projects: planned
+- 14 · SQL Reference: planned
+- 15 · Quizzes & Exercises: planned
+- 16 · Technical Interviews: planned
+- 17 · Mock Interviews: planned
+- 18 · Learning Hub Foundation: planned
+- 19 · Curriculum Final QA: planned
+- 20 · Visual Identity: planned
+- 21 · README & Repository Presentation: planned
+- 22 · Final Release v1.0.0: planned
+
+Sprint 00 discovery approved on 2026-12-12; scope of sprints 00–22 approved in batch, squash authorized per PR. Integration after release requires separate approval.
