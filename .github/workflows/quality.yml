@@ -37,7 +37,9 @@ jobs:
           python -c "import sqlite3; print('SQLite', sqlite3.sqlite_version)"
       - name: Foundation, locale links and heuristic secret checks
         run: python scripts/validate.py
-      - name: Bootstrap unit tests
+      - name: Curriculum contract
+        run: python -m scripts.validate_curriculum
+      - name: Bootstrap and curriculum unit tests
         run: python -m unittest discover -s tests -v
       - name: Fixed SQLite smoke test
         run: python scripts/sqlite_smoke.py
@@ -46,6 +48,20 @@ jobs:
     name: PostgreSQL Smoke (ubuntu-latest)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      # Reference major version, pinned by digest. Ephemeral CI-only container
+      # with trust authentication, so no credential exists.
+      postgres16:
+        image: postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,6 +71,13 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Fixed PostgreSQL 16 smoke test (pinned service container)
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5433'
+          PGUSER: postgres
+          SQL_GUIDE_EXPECT_PG_MAJOR: '16'
+        run: python scripts/postgres_smoke.py
       - name: Start preinstalled PostgreSQL and create login role
         run: |
           sudo systemctl start postgresql.service
@@ -63,5 +86,5 @@ jobs:
             sleep 2
           done
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -c "CREATE ROLE \"$USER\" LOGIN"
-      - name: Fixed PostgreSQL smoke test
+      - name: Fixed PostgreSQL smoke test (runner preinstalled server)
         run: python scripts/postgres_smoke.py

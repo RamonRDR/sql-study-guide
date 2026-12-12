@@ -1,0 +1,4272 @@
+{
+  "schemaVersion": "0.1.0",
+  "guideId": "sql-study-guide",
+  "status": "planned",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "profile": "Extended",
+  "inventory": {
+    "quizzes": [
+      64,
+      64,
+      32
+    ],
+    "exercises": [
+      12,
+      12,
+      6
+    ],
+    "technicalQuestions": [
+      24,
+      24,
+      12
+    ],
+    "projects": [
+      3,
+      3,
+      2
+    ],
+    "mocks": [
+      1,
+      1,
+      1
+    ],
+    "mockMinutes": [
+      30,
+      45,
+      60
+    ],
+    "seniorityOrder": [
+      "junior",
+      "mid-level",
+      "senior"
+    ],
+    "assessmentRecords": 253,
+    "referenceOperations": 100,
+    "referenceCategories": 12
+  },
+  "modules": [
+    {
+      "id": "M00",
+      "order": 1,
+      "titles": {
+        "en": "Getting Started & Foundations",
+        "pt-BR": "Primeiros passos e fundamentos",
+        "es": "Primeros pasos y fundamentos"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m00.what-is-a-database",
+          "moduleId": "M00",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Databases and DBMSs",
+            "pt-BR": "Bancos de dados e SGBDs",
+            "es": "Bases de datos y SGBD"
+          },
+          "objectives": {
+            "en": [
+              "Explain what a database, a DBMS and SQL are and how they relate"
+            ],
+            "pt-BR": [
+              "Explicar o que são banco de dados, SGBD e SQL e como se relacionam"
+            ],
+            "es": [
+              "Explicar qué son una base de datos, un SGBD y SQL y cómo se relacionan"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/what-is-a-database/README.md",
+            "pt-BR": "modules/m00/what-is-a-database/README.pt-BR.md",
+            "es": "modules/m00/what-is-a-database/README.es.md"
+          }
+        },
+        {
+          "id": "m00.relational-overview",
+          "moduleId": "M00",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Relational databases at a glance",
+            "pt-BR": "Visão geral dos bancos relacionais",
+            "es": "Bases de datos relacionales de un vistazo"
+          },
+          "objectives": {
+            "en": [
+              "Describe tables, rows, columns and relationships at an introductory level"
+            ],
+            "pt-BR": [
+              "Descrever tabelas, linhas, colunas e relacionamentos em nível introdutório"
+            ],
+            "es": [
+              "Describir tablas, filas, columnas y relaciones a nivel introductorio"
+            ]
+          },
+          "prerequisites": [
+            "m00.what-is-a-database"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/relational-overview/README.md",
+            "pt-BR": "modules/m00/relational-overview/README.pt-BR.md",
+            "es": "modules/m00/relational-overview/README.es.md"
+          }
+        },
+        {
+          "id": "m00.sqlite-and-postgresql",
+          "moduleId": "M00",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "SQLite and PostgreSQL",
+            "pt-BR": "SQLite e PostgreSQL",
+            "es": "SQLite y PostgreSQL"
+          },
+          "objectives": {
+            "en": [
+              "Compare SQLite and PostgreSQL by architecture, use cases and limits"
+            ],
+            "pt-BR": [
+              "Comparar SQLite e PostgreSQL por arquitetura, casos de uso e limites"
+            ],
+            "es": [
+              "Comparar SQLite y PostgreSQL por arquitectura, casos de uso y límites"
+            ]
+          },
+          "prerequisites": [
+            "m00.relational-overview"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/sqlite-and-postgresql/README.md",
+            "pt-BR": "modules/m00/sqlite-and-postgresql/README.pt-BR.md",
+            "es": "modules/m00/sqlite-and-postgresql/README.es.md"
+          }
+        },
+        {
+          "id": "m00.installing-sqlite",
+          "moduleId": "M00",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Installing and opening SQLite",
+            "pt-BR": "Instalando e abrindo o SQLite",
+            "es": "Instalar y abrir SQLite"
+          },
+          "objectives": {
+            "en": [
+              "Install or locate SQLite and open an in-memory or disposable database file"
+            ],
+            "pt-BR": [
+              "Instalar ou localizar o SQLite e abrir um banco em memória ou arquivo descartável"
+            ],
+            "es": [
+              "Instalar o localizar SQLite y abrir una base en memoria o un archivo desechable"
+            ]
+          },
+          "prerequisites": [
+            "m00.sqlite-and-postgresql"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/installing-sqlite/README.md",
+            "pt-BR": "modules/m00/installing-sqlite/README.pt-BR.md",
+            "es": "modules/m00/installing-sqlite/README.es.md"
+          }
+        },
+        {
+          "id": "m00.installing-postgresql",
+          "moduleId": "M00",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Optional PostgreSQL setup",
+            "pt-BR": "Configuração opcional do PostgreSQL",
+            "es": "Configuración opcional de PostgreSQL"
+          },
+          "objectives": {
+            "en": [
+              "Install PostgreSQL locally, connect with psql and use a disposable database without real credentials"
+            ],
+            "pt-BR": [
+              "Instalar o PostgreSQL localmente, conectar com psql e usar um banco descartável sem credenciais reais"
+            ],
+            "es": [
+              "Instalar PostgreSQL localmente, conectarse con psql y usar una base desechable sin credenciales reales"
+            ]
+          },
+          "prerequisites": [
+            "m00.sqlite-and-postgresql"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/installing-postgresql/README.md",
+            "pt-BR": "modules/m00/installing-postgresql/README.pt-BR.md",
+            "es": "modules/m00/installing-postgresql/README.es.md"
+          }
+        },
+        {
+          "id": "m00.sql-clients",
+          "moduleId": "M00",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "SQL clients and tools",
+            "pt-BR": "Clientes e ferramentas SQL",
+            "es": "Clientes y herramientas SQL"
+          },
+          "objectives": {
+            "en": [
+              "Use the sqlite3 shell, psql and a graphical client, distinguishing client from server"
+            ],
+            "pt-BR": [
+              "Usar o shell sqlite3, o psql e um cliente gráfico, distinguindo cliente de servidor"
+            ],
+            "es": [
+              "Usar el shell sqlite3, psql y un cliente gráfico, distinguiendo cliente de servidor"
+            ]
+          },
+          "prerequisites": [
+            "m00.installing-sqlite"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/sql-clients/README.md",
+            "pt-BR": "modules/m00/sql-clients/README.pt-BR.md",
+            "es": "modules/m00/sql-clients/README.es.md"
+          }
+        },
+        {
+          "id": "m00.inventory-dataset",
+          "moduleId": "M00",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "The inventory practice dataset",
+            "pt-BR": "O dataset de prática de estoque",
+            "es": "El dataset de práctica de inventario"
+          },
+          "objectives": {
+            "en": [
+              "Load the fictional inventory dataset and describe its tables"
+            ],
+            "pt-BR": [
+              "Carregar o dataset fictício de estoque e descrever suas tabelas"
+            ],
+            "es": [
+              "Cargar el dataset ficticio de inventario y describir sus tablas"
+            ]
+          },
+          "prerequisites": [
+            "m00.sql-clients"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/inventory-dataset/README.md",
+            "pt-BR": "modules/m00/inventory-dataset/README.pt-BR.md",
+            "es": "modules/m00/inventory-dataset/README.es.md"
+          }
+        },
+        {
+          "id": "m00.first-queries",
+          "moduleId": "M00",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Your first queries",
+            "pt-BR": "Suas primeiras consultas",
+            "es": "Tus primeras consultas"
+          },
+          "objectives": {
+            "en": [
+              "Run, read and safely repeat simple SELECT statements against the dataset"
+            ],
+            "pt-BR": [
+              "Executar, ler e repetir com segurança comandos SELECT simples no dataset"
+            ],
+            "es": [
+              "Ejecutar, leer y repetir de forma segura sentencias SELECT simples sobre el dataset"
+            ]
+          },
+          "prerequisites": [
+            "m00.inventory-dataset"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/first-queries/README.md",
+            "pt-BR": "modules/m00/first-queries/README.pt-BR.md",
+            "es": "modules/m00/first-queries/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "order": 2,
+      "titles": {
+        "en": "Relational Model & Data Types",
+        "pt-BR": "Modelo relacional e tipos de dados",
+        "es": "Modelo relacional y tipos de datos"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m01.tables-rows-columns",
+          "moduleId": "M01",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Tables, rows and columns",
+            "pt-BR": "Tabelas, linhas e colunas",
+            "es": "Tablas, filas y columnas"
+          },
+          "objectives": {
+            "en": [
+              "Relate relations, tuples and attributes to tables, rows and columns"
+            ],
+            "pt-BR": [
+              "Relacionar relações, tuplas e atributos a tabelas, linhas e colunas"
+            ],
+            "es": [
+              "Relacionar relaciones, tuplas y atributos con tablas, filas y columnas"
+            ]
+          },
+          "prerequisites": [
+            "m00.first-queries"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/tables-rows-columns/README.md",
+            "pt-BR": "modules/m01/tables-rows-columns/README.pt-BR.md",
+            "es": "modules/m01/tables-rows-columns/README.es.md"
+          }
+        },
+        {
+          "id": "m01.primary-keys",
+          "moduleId": "M01",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Primary keys",
+            "pt-BR": "Chaves primárias",
+            "es": "Claves primarias"
+          },
+          "objectives": {
+            "en": [
+              "Choose natural or surrogate primary keys and explain uniqueness and identity"
+            ],
+            "pt-BR": [
+              "Escolher chaves primárias naturais ou substitutas e explicar unicidade e identidade"
+            ],
+            "es": [
+              "Elegir claves primarias naturales o sustitutas y explicar unicidad e identidad"
+            ]
+          },
+          "prerequisites": [
+            "m01.tables-rows-columns"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/primary-keys/README.md",
+            "pt-BR": "modules/m01/primary-keys/README.pt-BR.md",
+            "es": "modules/m01/primary-keys/README.es.md"
+          }
+        },
+        {
+          "id": "m01.foreign-keys",
+          "moduleId": "M01",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Foreign keys and relationships",
+            "pt-BR": "Chaves estrangeiras e relacionamentos",
+            "es": "Claves foráneas y relaciones"
+          },
+          "objectives": {
+            "en": [
+              "Explain how foreign keys model one-to-many relationships and referential integrity"
+            ],
+            "pt-BR": [
+              "Explicar como chaves estrangeiras modelam relacionamentos um-para-muitos e integridade referencial"
+            ],
+            "es": [
+              "Explicar cómo las claves foráneas modelan relaciones uno a muchos e integridad referencial"
+            ]
+          },
+          "prerequisites": [
+            "m01.primary-keys"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/foreign-keys/README.md",
+            "pt-BR": "modules/m01/foreign-keys/README.pt-BR.md",
+            "es": "modules/m01/foreign-keys/README.es.md"
+          }
+        },
+        {
+          "id": "m01.data-types",
+          "moduleId": "M01",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Core data types",
+            "pt-BR": "Tipos de dados essenciais",
+            "es": "Tipos de datos esenciales"
+          },
+          "objectives": {
+            "en": [
+              "Select appropriate numeric, text, boolean and date/time types"
+            ],
+            "pt-BR": [
+              "Selecionar tipos numéricos, de texto, booleanos e de data/hora adequados"
+            ],
+            "es": [
+              "Seleccionar tipos numéricos, de texto, booleanos y de fecha/hora adecuados"
+            ]
+          },
+          "prerequisites": [
+            "m01.tables-rows-columns"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/data-types/README.md",
+            "pt-BR": "modules/m01/data-types/README.pt-BR.md",
+            "es": "modules/m01/data-types/README.es.md"
+          }
+        },
+        {
+          "id": "m01.sqlite-type-affinity",
+          "moduleId": "M01",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "SQLite type affinity and STRICT tables",
+            "pt-BR": "Afinidade de tipos e tabelas STRICT no SQLite",
+            "es": "Afinidad de tipos y tablas STRICT en SQLite"
+          },
+          "objectives": {
+            "en": [
+              "Explain SQLite type affinity, its risks and STRICT tables"
+            ],
+            "pt-BR": [
+              "Explicar a afinidade de tipos do SQLite, seus riscos e tabelas STRICT"
+            ],
+            "es": [
+              "Explicar la afinidad de tipos de SQLite, sus riesgos y las tablas STRICT"
+            ]
+          },
+          "prerequisites": [
+            "m01.data-types"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/sqlite-type-affinity/README.md",
+            "pt-BR": "modules/m01/sqlite-type-affinity/README.pt-BR.md",
+            "es": "modules/m01/sqlite-type-affinity/README.es.md"
+          }
+        },
+        {
+          "id": "m01.postgresql-types",
+          "moduleId": "M01",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "PostgreSQL types",
+            "pt-BR": "Tipos do PostgreSQL",
+            "es": "Tipos de PostgreSQL"
+          },
+          "objectives": {
+            "en": [
+              "Use PostgreSQL types such as numeric, text, timestamptz, boolean and identity columns"
+            ],
+            "pt-BR": [
+              "Usar tipos do PostgreSQL como numeric, text, timestamptz, boolean e colunas identity"
+            ],
+            "es": [
+              "Usar tipos de PostgreSQL como numeric, text, timestamptz, boolean y columnas identity"
+            ]
+          },
+          "prerequisites": [
+            "m01.data-types"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/postgresql-types/README.md",
+            "pt-BR": "modules/m01/postgresql-types/README.pt-BR.md",
+            "es": "modules/m01/postgresql-types/README.es.md"
+          }
+        },
+        {
+          "id": "m01.null-semantics",
+          "moduleId": "M01",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "NULL and three-valued logic",
+            "pt-BR": "NULL e lógica de três valores",
+            "es": "NULL y lógica de tres valores"
+          },
+          "objectives": {
+            "en": [
+              "Reason about NULL, unknown results and three-valued logic"
+            ],
+            "pt-BR": [
+              "Raciocinar sobre NULL, resultados desconhecidos e lógica de três valores"
+            ],
+            "es": [
+              "Razonar sobre NULL, resultados desconocidos y lógica de tres valores"
+            ]
+          },
+          "prerequisites": [
+            "m01.data-types"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/null-semantics/README.md",
+            "pt-BR": "modules/m01/null-semantics/README.pt-BR.md",
+            "es": "modules/m01/null-semantics/README.es.md"
+          }
+        },
+        {
+          "id": "m01.naming-and-identifiers",
+          "moduleId": "M01",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Naming and identifiers",
+            "pt-BR": "Nomenclatura e identificadores",
+            "es": "Nomenclatura e identificadores"
+          },
+          "objectives": {
+            "en": [
+              "Apply consistent naming, quoting rules and identifier case sensitivity per dialect"
+            ],
+            "pt-BR": [
+              "Aplicar nomenclatura consistente, regras de aspas e sensibilidade a maiúsculas por dialeto"
+            ],
+            "es": [
+              "Aplicar nomenclatura consistente, reglas de comillas y sensibilidad a mayúsculas por dialecto"
+            ]
+          },
+          "prerequisites": [
+            "m01.tables-rows-columns"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/naming-and-identifiers/README.md",
+            "pt-BR": "modules/m01/naming-and-identifiers/README.pt-BR.md",
+            "es": "modules/m01/naming-and-identifiers/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "order": 3,
+      "titles": {
+        "en": "Single-Table Queries",
+        "pt-BR": "Consultas em uma tabela",
+        "es": "Consultas en una tabla"
+      },
+      "prerequisites": [
+        "M01"
+      ],
+      "entries": [
+        {
+          "id": "m02.select-columns",
+          "moduleId": "M02",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "SELECT and column lists",
+            "pt-BR": "SELECT e lista de colunas",
+            "es": "SELECT y lista de columnas"
+          },
+          "objectives": {
+            "en": [
+              "Select explicit columns, expressions and aliases instead of SELECT *"
+            ],
+            "pt-BR": [
+              "Selecionar colunas explícitas, expressões e aliases em vez de SELECT *"
+            ],
+            "es": [
+              "Seleccionar columnas explícitas, expresiones y alias en lugar de SELECT *"
+            ]
+          },
+          "prerequisites": [
+            "m01.tables-rows-columns"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/select-columns/README.md",
+            "pt-BR": "modules/m02/select-columns/README.pt-BR.md",
+            "es": "modules/m02/select-columns/README.es.md"
+          }
+        },
+        {
+          "id": "m02.where-filters",
+          "moduleId": "M02",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Filtering with WHERE",
+            "pt-BR": "Filtrando com WHERE",
+            "es": "Filtrar con WHERE"
+          },
+          "objectives": {
+            "en": [
+              "Filter rows with comparison and logical operators"
+            ],
+            "pt-BR": [
+              "Filtrar linhas com operadores de comparação e lógicos"
+            ],
+            "es": [
+              "Filtrar filas con operadores de comparación y lógicos"
+            ]
+          },
+          "prerequisites": [
+            "m02.select-columns"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/where-filters/README.md",
+            "pt-BR": "modules/m02/where-filters/README.pt-BR.md",
+            "es": "modules/m02/where-filters/README.es.md"
+          }
+        },
+        {
+          "id": "m02.null-filters",
+          "moduleId": "M02",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Filtering NULL values",
+            "pt-BR": "Filtrando valores NULL",
+            "es": "Filtrar valores NULL"
+          },
+          "objectives": {
+            "en": [
+              "Use IS NULL, IS NOT NULL and COALESCE correctly"
+            ],
+            "pt-BR": [
+              "Usar IS NULL, IS NOT NULL e COALESCE corretamente"
+            ],
+            "es": [
+              "Usar IS NULL, IS NOT NULL y COALESCE correctamente"
+            ]
+          },
+          "prerequisites": [
+            "m02.where-filters",
+            "m01.null-semantics"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/null-filters/README.md",
+            "pt-BR": "modules/m02/null-filters/README.pt-BR.md",
+            "es": "modules/m02/null-filters/README.es.md"
+          }
+        },
+        {
+          "id": "m02.in-between-like",
+          "moduleId": "M02",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "IN, BETWEEN and LIKE",
+            "pt-BR": "IN, BETWEEN e LIKE",
+            "es": "IN, BETWEEN y LIKE"
+          },
+          "objectives": {
+            "en": [
+              "Filter with IN, BETWEEN, LIKE and case-insensitive matching per dialect"
+            ],
+            "pt-BR": [
+              "Filtrar com IN, BETWEEN, LIKE e comparação sem distinção de maiúsculas por dialeto"
+            ],
+            "es": [
+              "Filtrar con IN, BETWEEN, LIKE y comparación sin distinguir mayúsculas por dialecto"
+            ]
+          },
+          "prerequisites": [
+            "m02.where-filters"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/in-between-like/README.md",
+            "pt-BR": "modules/m02/in-between-like/README.pt-BR.md",
+            "es": "modules/m02/in-between-like/README.es.md"
+          }
+        },
+        {
+          "id": "m02.order-by",
+          "moduleId": "M02",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Sorting with ORDER BY",
+            "pt-BR": "Ordenando com ORDER BY",
+            "es": "Ordenar con ORDER BY"
+          },
+          "objectives": {
+            "en": [
+              "Sort by one or more columns and explain NULL ordering and deterministic results"
+            ],
+            "pt-BR": [
+              "Ordenar por uma ou mais colunas e explicar a ordenação de NULL e resultados determinísticos"
+            ],
+            "es": [
+              "Ordenar por una o más columnas y explicar el orden de NULL y los resultados deterministas"
+            ]
+          },
+          "prerequisites": [
+            "m02.select-columns"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/order-by/README.md",
+            "pt-BR": "modules/m02/order-by/README.pt-BR.md",
+            "es": "modules/m02/order-by/README.es.md"
+          }
+        },
+        {
+          "id": "m02.limit-offset",
+          "moduleId": "M02",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "LIMIT and OFFSET",
+            "pt-BR": "LIMIT e OFFSET",
+            "es": "LIMIT y OFFSET"
+          },
+          "objectives": {
+            "en": [
+              "Paginate results and explain why stable ordering is required"
+            ],
+            "pt-BR": [
+              "Paginar resultados e explicar por que a ordenação estável é necessária"
+            ],
+            "es": [
+              "Paginar resultados y explicar por qué se requiere un orden estable"
+            ]
+          },
+          "prerequisites": [
+            "m02.order-by"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/limit-offset/README.md",
+            "pt-BR": "modules/m02/limit-offset/README.pt-BR.md",
+            "es": "modules/m02/limit-offset/README.es.md"
+          }
+        },
+        {
+          "id": "m02.distinct",
+          "moduleId": "M02",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "DISTINCT and duplicates",
+            "pt-BR": "DISTINCT e duplicatas",
+            "es": "DISTINCT y duplicados"
+          },
+          "objectives": {
+            "en": [
+              "Remove duplicate rows and explain the meaning and cost of DISTINCT"
+            ],
+            "pt-BR": [
+              "Remover linhas duplicadas e explicar o significado e o custo do DISTINCT"
+            ],
+            "es": [
+              "Eliminar filas duplicadas y explicar el significado y el costo de DISTINCT"
+            ]
+          },
+          "prerequisites": [
+            "m02.select-columns"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/distinct/README.md",
+            "pt-BR": "modules/m02/distinct/README.pt-BR.md",
+            "es": "modules/m02/distinct/README.es.md"
+          }
+        },
+        {
+          "id": "m02.case-expressions",
+          "moduleId": "M02",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "CASE expressions",
+            "pt-BR": "Expressões CASE",
+            "es": "Expresiones CASE"
+          },
+          "objectives": {
+            "en": [
+              "Derive categories and labels with CASE expressions"
+            ],
+            "pt-BR": [
+              "Derivar categorias e rótulos com expressões CASE"
+            ],
+            "es": [
+              "Derivar categorías y etiquetas con expresiones CASE"
+            ]
+          },
+          "prerequisites": [
+            "m02.where-filters"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/case-expressions/README.md",
+            "pt-BR": "modules/m02/case-expressions/README.pt-BR.md",
+            "es": "modules/m02/case-expressions/README.es.md"
+          }
+        },
+        {
+          "id": "m02.text-functions",
+          "moduleId": "M02",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Text functions",
+            "pt-BR": "Funções de texto",
+            "es": "Funciones de texto"
+          },
+          "objectives": {
+            "en": [
+              "Apply concatenation, length, case, trimming and substring functions per dialect"
+            ],
+            "pt-BR": [
+              "Aplicar funções de concatenação, tamanho, caixa, remoção de espaços e substring por dialeto"
+            ],
+            "es": [
+              "Aplicar funciones de concatenación, longitud, mayúsculas, recorte y subcadena por dialecto"
+            ]
+          },
+          "prerequisites": [
+            "m02.select-columns"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/text-functions/README.md",
+            "pt-BR": "modules/m02/text-functions/README.pt-BR.md",
+            "es": "modules/m02/text-functions/README.es.md"
+          }
+        },
+        {
+          "id": "m02.date-time-functions",
+          "moduleId": "M02",
+          "order": 10,
+          "type": "lesson",
+          "titles": {
+            "en": "Date and time functions",
+            "pt-BR": "Funções de data e hora",
+            "es": "Funciones de fecha y hora"
+          },
+          "objectives": {
+            "en": [
+              "Filter and format dates and times, comparing SQLite and PostgreSQL"
+            ],
+            "pt-BR": [
+              "Filtrar e formatar datas e horas, comparando SQLite e PostgreSQL"
+            ],
+            "es": [
+              "Filtrar y formatear fechas y horas, comparando SQLite y PostgreSQL"
+            ]
+          },
+          "prerequisites": [
+            "m02.where-filters",
+            "m01.data-types"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/date-time-functions/README.md",
+            "pt-BR": "modules/m02/date-time-functions/README.pt-BR.md",
+            "es": "modules/m02/date-time-functions/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "order": 4,
+      "titles": {
+        "en": "Aggregation & Grouping",
+        "pt-BR": "Agregação e agrupamento",
+        "es": "Agregación y agrupamiento"
+      },
+      "prerequisites": [
+        "M02"
+      ],
+      "entries": [
+        {
+          "id": "m03.aggregate-functions",
+          "moduleId": "M03",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Aggregate functions",
+            "pt-BR": "Funções de agregação",
+            "es": "Funciones de agregación"
+          },
+          "objectives": {
+            "en": [
+              "Use COUNT, SUM, AVG, MIN and MAX and explain how they treat NULL"
+            ],
+            "pt-BR": [
+              "Usar COUNT, SUM, AVG, MIN e MAX e explicar como tratam NULL"
+            ],
+            "es": [
+              "Usar COUNT, SUM, AVG, MIN y MAX y explicar cómo tratan NULL"
+            ]
+          },
+          "prerequisites": [
+            "m02.where-filters"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/aggregate-functions/README.md",
+            "pt-BR": "modules/m03/aggregate-functions/README.pt-BR.md",
+            "es": "modules/m03/aggregate-functions/README.es.md"
+          }
+        },
+        {
+          "id": "m03.group-by",
+          "moduleId": "M03",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "GROUP BY",
+            "pt-BR": "GROUP BY",
+            "es": "GROUP BY"
+          },
+          "objectives": {
+            "en": [
+              "Group rows and compute aggregates per group"
+            ],
+            "pt-BR": [
+              "Agrupar linhas e calcular agregações por grupo"
+            ],
+            "es": [
+              "Agrupar filas y calcular agregaciones por grupo"
+            ]
+          },
+          "prerequisites": [
+            "m03.aggregate-functions"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/group-by/README.md",
+            "pt-BR": "modules/m03/group-by/README.pt-BR.md",
+            "es": "modules/m03/group-by/README.es.md"
+          }
+        },
+        {
+          "id": "m03.having",
+          "moduleId": "M03",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Filtering groups with HAVING",
+            "pt-BR": "Filtrando grupos com HAVING",
+            "es": "Filtrar grupos con HAVING"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish row filtering with WHERE from group filtering with HAVING"
+            ],
+            "pt-BR": [
+              "Distinguir o filtro de linhas com WHERE do filtro de grupos com HAVING"
+            ],
+            "es": [
+              "Distinguir el filtrado de filas con WHERE del filtrado de grupos con HAVING"
+            ]
+          },
+          "prerequisites": [
+            "m03.group-by"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/having/README.md",
+            "pt-BR": "modules/m03/having/README.pt-BR.md",
+            "es": "modules/m03/having/README.es.md"
+          }
+        },
+        {
+          "id": "m03.count-variants",
+          "moduleId": "M03",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "COUNT(*), COUNT(column) and COUNT(DISTINCT)",
+            "pt-BR": "COUNT(*), COUNT(coluna) e COUNT(DISTINCT)",
+            "es": "COUNT(*), COUNT(columna) y COUNT(DISTINCT)"
+          },
+          "objectives": {
+            "en": [
+              "Choose the COUNT form that answers the question asked"
+            ],
+            "pt-BR": [
+              "Escolher a forma de COUNT que responde à pergunta feita"
+            ],
+            "es": [
+              "Elegir la forma de COUNT que responde a la pregunta planteada"
+            ]
+          },
+          "prerequisites": [
+            "m03.aggregate-functions"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/count-variants/README.md",
+            "pt-BR": "modules/m03/count-variants/README.pt-BR.md",
+            "es": "modules/m03/count-variants/README.es.md"
+          }
+        },
+        {
+          "id": "m03.conditional-aggregation",
+          "moduleId": "M03",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Conditional aggregation",
+            "pt-BR": "Agregação condicional",
+            "es": "Agregación condicional"
+          },
+          "objectives": {
+            "en": [
+              "Build pivot-style summaries with CASE or FILTER"
+            ],
+            "pt-BR": [
+              "Construir resumos em formato pivô com CASE ou FILTER"
+            ],
+            "es": [
+              "Construir resúmenes tipo pivote con CASE o FILTER"
+            ]
+          },
+          "prerequisites": [
+            "m03.group-by",
+            "m02.case-expressions"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/conditional-aggregation/README.md",
+            "pt-BR": "modules/m03/conditional-aggregation/README.pt-BR.md",
+            "es": "modules/m03/conditional-aggregation/README.es.md"
+          }
+        },
+        {
+          "id": "m03.grouping-pitfalls",
+          "moduleId": "M03",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Grouping pitfalls",
+            "pt-BR": "Armadilhas de agrupamento",
+            "es": "Trampas del agrupamiento"
+          },
+          "objectives": {
+            "en": [
+              "Detect non-aggregated columns, ambiguous results and SQLite bare-column behavior"
+            ],
+            "pt-BR": [
+              "Detectar colunas não agregadas, resultados ambíguos e o comportamento de colunas soltas no SQLite"
+            ],
+            "es": [
+              "Detectar columnas no agregadas, resultados ambiguos y el comportamiento de columnas sueltas en SQLite"
+            ]
+          },
+          "prerequisites": [
+            "m03.group-by"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/grouping-pitfalls/README.md",
+            "pt-BR": "modules/m03/grouping-pitfalls/README.pt-BR.md",
+            "es": "modules/m03/grouping-pitfalls/README.es.md"
+          }
+        },
+        {
+          "id": "m03.summary-reports",
+          "moduleId": "M03",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Building summary reports",
+            "pt-BR": "Construindo relatórios de resumo",
+            "es": "Construir informes de resumen"
+          },
+          "objectives": {
+            "en": [
+              "Combine filtering, grouping and ordering into inventory reports"
+            ],
+            "pt-BR": [
+              "Combinar filtro, agrupamento e ordenação em relatórios de estoque"
+            ],
+            "es": [
+              "Combinar filtrado, agrupamiento y orden en informes de inventario"
+            ]
+          },
+          "prerequisites": [
+            "m03.having",
+            "m03.conditional-aggregation"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/summary-reports/README.md",
+            "pt-BR": "modules/m03/summary-reports/README.pt-BR.md",
+            "es": "modules/m03/summary-reports/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "order": 5,
+      "titles": {
+        "en": "Joins & Set Operations",
+        "pt-BR": "Joins e operações de conjunto",
+        "es": "Joins y operaciones de conjunto"
+      },
+      "prerequisites": [
+        "M01",
+        "M02"
+      ],
+      "entries": [
+        {
+          "id": "m04.why-joins",
+          "moduleId": "M04",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Why joins exist",
+            "pt-BR": "Por que joins existem",
+            "es": "Por qué existen los joins"
+          },
+          "objectives": {
+            "en": [
+              "Explain how keys connect tables and why data is split across them"
+            ],
+            "pt-BR": [
+              "Explicar como chaves conectam tabelas e por que os dados são divididos entre elas"
+            ],
+            "es": [
+              "Explicar cómo las claves conectan tablas y por qué los datos se dividen entre ellas"
+            ]
+          },
+          "prerequisites": [
+            "m01.foreign-keys",
+            "m02.select-columns"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/why-joins/README.md",
+            "pt-BR": "modules/m04/why-joins/README.pt-BR.md",
+            "es": "modules/m04/why-joins/README.es.md"
+          }
+        },
+        {
+          "id": "m04.inner-join",
+          "moduleId": "M04",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "INNER JOIN",
+            "pt-BR": "INNER JOIN",
+            "es": "INNER JOIN"
+          },
+          "objectives": {
+            "en": [
+              "Combine matching rows from two or more tables"
+            ],
+            "pt-BR": [
+              "Combinar linhas correspondentes de duas ou mais tabelas"
+            ],
+            "es": [
+              "Combinar filas coincidentes de dos o más tablas"
+            ]
+          },
+          "prerequisites": [
+            "m04.why-joins"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/inner-join/README.md",
+            "pt-BR": "modules/m04/inner-join/README.pt-BR.md",
+            "es": "modules/m04/inner-join/README.es.md"
+          }
+        },
+        {
+          "id": "m04.left-join",
+          "moduleId": "M04",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "LEFT JOIN and missing matches",
+            "pt-BR": "LEFT JOIN e correspondências ausentes",
+            "es": "LEFT JOIN y coincidencias ausentes"
+          },
+          "objectives": {
+            "en": [
+              "Keep unmatched rows and reason about NULL-extended results"
+            ],
+            "pt-BR": [
+              "Manter linhas sem correspondência e raciocinar sobre resultados completados com NULL"
+            ],
+            "es": [
+              "Conservar filas sin coincidencia y razonar sobre resultados completados con NULL"
+            ]
+          },
+          "prerequisites": [
+            "m04.inner-join"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/left-join/README.md",
+            "pt-BR": "modules/m04/left-join/README.pt-BR.md",
+            "es": "modules/m04/left-join/README.es.md"
+          }
+        },
+        {
+          "id": "m04.right-full-join",
+          "moduleId": "M04",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "RIGHT and FULL OUTER JOIN",
+            "pt-BR": "RIGHT e FULL OUTER JOIN",
+            "es": "RIGHT y FULL OUTER JOIN"
+          },
+          "objectives": {
+            "en": [
+              "Use RIGHT and FULL joins and check dialect support by version"
+            ],
+            "pt-BR": [
+              "Usar RIGHT e FULL joins e verificar o suporte do dialeto por versão"
+            ],
+            "es": [
+              "Usar RIGHT y FULL joins y verificar el soporte del dialecto por versión"
+            ]
+          },
+          "prerequisites": [
+            "m04.left-join"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/right-full-join/README.md",
+            "pt-BR": "modules/m04/right-full-join/README.pt-BR.md",
+            "es": "modules/m04/right-full-join/README.es.md"
+          }
+        },
+        {
+          "id": "m04.self-join",
+          "moduleId": "M04",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Self joins",
+            "pt-BR": "Self joins",
+            "es": "Self joins"
+          },
+          "objectives": {
+            "en": [
+              "Join a table to itself for hierarchies and comparisons"
+            ],
+            "pt-BR": [
+              "Combinar uma tabela com ela mesma para hierarquias e comparações"
+            ],
+            "es": [
+              "Combinar una tabla consigo misma para jerarquías y comparaciones"
+            ]
+          },
+          "prerequisites": [
+            "m04.inner-join"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/self-join/README.md",
+            "pt-BR": "modules/m04/self-join/README.pt-BR.md",
+            "es": "modules/m04/self-join/README.es.md"
+          }
+        },
+        {
+          "id": "m04.cross-join",
+          "moduleId": "M04",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "CROSS JOIN and accidental Cartesian products",
+            "pt-BR": "CROSS JOIN e produtos cartesianos acidentais",
+            "es": "CROSS JOIN y productos cartesianos accidentales"
+          },
+          "objectives": {
+            "en": [
+              "Recognize intended and accidental Cartesian products"
+            ],
+            "pt-BR": [
+              "Reconhecer produtos cartesianos intencionais e acidentais"
+            ],
+            "es": [
+              "Reconocer productos cartesianos intencionales y accidentales"
+            ]
+          },
+          "prerequisites": [
+            "m04.inner-join"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/cross-join/README.md",
+            "pt-BR": "modules/m04/cross-join/README.pt-BR.md",
+            "es": "modules/m04/cross-join/README.es.md"
+          }
+        },
+        {
+          "id": "m04.semi-anti-joins",
+          "moduleId": "M04",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Semi-joins and anti-joins",
+            "pt-BR": "Semi-joins e anti-joins",
+            "es": "Semi-joins y anti-joins"
+          },
+          "objectives": {
+            "en": [
+              "Find rows with or without related rows using EXISTS, NOT EXISTS and LEFT JOIN with IS NULL"
+            ],
+            "pt-BR": [
+              "Encontrar linhas com ou sem linhas relacionadas usando EXISTS, NOT EXISTS e LEFT JOIN com IS NULL"
+            ],
+            "es": [
+              "Encontrar filas con o sin filas relacionadas usando EXISTS, NOT EXISTS y LEFT JOIN con IS NULL"
+            ]
+          },
+          "prerequisites": [
+            "m04.left-join"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/semi-anti-joins/README.md",
+            "pt-BR": "modules/m04/semi-anti-joins/README.pt-BR.md",
+            "es": "modules/m04/semi-anti-joins/README.es.md"
+          }
+        },
+        {
+          "id": "m04.set-operations",
+          "moduleId": "M04",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "UNION, INTERSECT and EXCEPT",
+            "pt-BR": "UNION, INTERSECT e EXCEPT",
+            "es": "UNION, INTERSECT y EXCEPT"
+          },
+          "objectives": {
+            "en": [
+              "Combine result sets and distinguish UNION from UNION ALL"
+            ],
+            "pt-BR": [
+              "Combinar conjuntos de resultados e distinguir UNION de UNION ALL"
+            ],
+            "es": [
+              "Combinar conjuntos de resultados y distinguir UNION de UNION ALL"
+            ]
+          },
+          "prerequisites": [
+            "m02.distinct"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/set-operations/README.md",
+            "pt-BR": "modules/m04/set-operations/README.pt-BR.md",
+            "es": "modules/m04/set-operations/README.es.md"
+          }
+        },
+        {
+          "id": "m04.joins-with-aggregation",
+          "moduleId": "M04",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Joins with aggregation",
+            "pt-BR": "Joins com agregação",
+            "es": "Joins con agregación"
+          },
+          "objectives": {
+            "en": [
+              "Aggregate across joins without double counting"
+            ],
+            "pt-BR": [
+              "Agregar através de joins sem contagem duplicada"
+            ],
+            "es": [
+              "Agregar a través de joins sin doble conteo"
+            ]
+          },
+          "prerequisites": [
+            "m04.left-join",
+            "m03.group-by"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/joins-with-aggregation/README.md",
+            "pt-BR": "modules/m04/joins-with-aggregation/README.pt-BR.md",
+            "es": "modules/m04/joins-with-aggregation/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "order": 6,
+      "titles": {
+        "en": "Subqueries, CTEs & Window Functions",
+        "pt-BR": "Subqueries, CTEs e window functions",
+        "es": "Subconsultas, CTEs y window functions"
+      },
+      "prerequisites": [
+        "M03",
+        "M04"
+      ],
+      "entries": [
+        {
+          "id": "m05.scalar-subqueries",
+          "moduleId": "M05",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Scalar subqueries",
+            "pt-BR": "Subqueries escalares",
+            "es": "Subconsultas escalares"
+          },
+          "objectives": {
+            "en": [
+              "Use single-value subqueries in SELECT and WHERE"
+            ],
+            "pt-BR": [
+              "Usar subqueries de valor único em SELECT e WHERE"
+            ],
+            "es": [
+              "Usar subconsultas de un solo valor en SELECT y WHERE"
+            ]
+          },
+          "prerequisites": [
+            "m04.inner-join",
+            "m03.aggregate-functions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/scalar-subqueries/README.md",
+            "pt-BR": "modules/m05/scalar-subqueries/README.pt-BR.md",
+            "es": "modules/m05/scalar-subqueries/README.es.md"
+          }
+        },
+        {
+          "id": "m05.in-exists-subqueries",
+          "moduleId": "M05",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "IN and EXISTS subqueries",
+            "pt-BR": "Subqueries com IN e EXISTS",
+            "es": "Subconsultas con IN y EXISTS"
+          },
+          "objectives": {
+            "en": [
+              "Choose between IN and EXISTS and handle NULL with NOT IN"
+            ],
+            "pt-BR": [
+              "Escolher entre IN e EXISTS e tratar NULL com NOT IN"
+            ],
+            "es": [
+              "Elegir entre IN y EXISTS y manejar NULL con NOT IN"
+            ]
+          },
+          "prerequisites": [
+            "m05.scalar-subqueries",
+            "m04.semi-anti-joins"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/in-exists-subqueries/README.md",
+            "pt-BR": "modules/m05/in-exists-subqueries/README.pt-BR.md",
+            "es": "modules/m05/in-exists-subqueries/README.es.md"
+          }
+        },
+        {
+          "id": "m05.correlated-subqueries",
+          "moduleId": "M05",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Correlated subqueries",
+            "pt-BR": "Subqueries correlacionadas",
+            "es": "Subconsultas correlacionadas"
+          },
+          "objectives": {
+            "en": [
+              "Write correlated subqueries and reason about their evaluation"
+            ],
+            "pt-BR": [
+              "Escrever subqueries correlacionadas e raciocinar sobre sua avaliação"
+            ],
+            "es": [
+              "Escribir subconsultas correlacionadas y razonar sobre su evaluación"
+            ]
+          },
+          "prerequisites": [
+            "m05.in-exists-subqueries"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/correlated-subqueries/README.md",
+            "pt-BR": "modules/m05/correlated-subqueries/README.pt-BR.md",
+            "es": "modules/m05/correlated-subqueries/README.es.md"
+          }
+        },
+        {
+          "id": "m05.derived-tables",
+          "moduleId": "M05",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Derived tables",
+            "pt-BR": "Tabelas derivadas",
+            "es": "Tablas derivadas"
+          },
+          "objectives": {
+            "en": [
+              "Query subqueries placed in FROM"
+            ],
+            "pt-BR": [
+              "Consultar subqueries posicionadas no FROM"
+            ],
+            "es": [
+              "Consultar subconsultas ubicadas en FROM"
+            ]
+          },
+          "prerequisites": [
+            "m05.scalar-subqueries"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/derived-tables/README.md",
+            "pt-BR": "modules/m05/derived-tables/README.pt-BR.md",
+            "es": "modules/m05/derived-tables/README.es.md"
+          }
+        },
+        {
+          "id": "m05.common-table-expressions",
+          "moduleId": "M05",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Common table expressions",
+            "pt-BR": "Common table expressions",
+            "es": "Common table expressions"
+          },
+          "objectives": {
+            "en": [
+              "Structure multi-step queries with WITH"
+            ],
+            "pt-BR": [
+              "Estruturar consultas em várias etapas com WITH"
+            ],
+            "es": [
+              "Estructurar consultas de varios pasos con WITH"
+            ]
+          },
+          "prerequisites": [
+            "m05.derived-tables"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/common-table-expressions/README.md",
+            "pt-BR": "modules/m05/common-table-expressions/README.pt-BR.md",
+            "es": "modules/m05/common-table-expressions/README.es.md"
+          }
+        },
+        {
+          "id": "m05.recursive-ctes",
+          "moduleId": "M05",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Recursive CTEs",
+            "pt-BR": "CTEs recursivas",
+            "es": "CTEs recursivas"
+          },
+          "objectives": {
+            "en": [
+              "Traverse hierarchies such as category trees with recursive CTEs"
+            ],
+            "pt-BR": [
+              "Percorrer hierarquias como árvores de categorias com CTEs recursivas"
+            ],
+            "es": [
+              "Recorrer jerarquías como árboles de categorías con CTEs recursivas"
+            ]
+          },
+          "prerequisites": [
+            "m05.common-table-expressions",
+            "m04.self-join"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/recursive-ctes/README.md",
+            "pt-BR": "modules/m05/recursive-ctes/README.pt-BR.md",
+            "es": "modules/m05/recursive-ctes/README.es.md"
+          }
+        },
+        {
+          "id": "m05.window-basics",
+          "moduleId": "M05",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Window function basics",
+            "pt-BR": "Fundamentos de window functions",
+            "es": "Fundamentos de window functions"
+          },
+          "objectives": {
+            "en": [
+              "Explain OVER, PARTITION BY and ORDER BY in window functions"
+            ],
+            "pt-BR": [
+              "Explicar OVER, PARTITION BY e ORDER BY em window functions"
+            ],
+            "es": [
+              "Explicar OVER, PARTITION BY y ORDER BY en window functions"
+            ]
+          },
+          "prerequisites": [
+            "m03.group-by",
+            "m02.order-by"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/window-basics/README.md",
+            "pt-BR": "modules/m05/window-basics/README.pt-BR.md",
+            "es": "modules/m05/window-basics/README.es.md"
+          }
+        },
+        {
+          "id": "m05.ranking-functions",
+          "moduleId": "M05",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Ranking functions",
+            "pt-BR": "Funções de ranking",
+            "es": "Funciones de ranking"
+          },
+          "objectives": {
+            "en": [
+              "Use ROW_NUMBER, RANK and DENSE_RANK for top-N per group"
+            ],
+            "pt-BR": [
+              "Usar ROW_NUMBER, RANK e DENSE_RANK para top-N por grupo"
+            ],
+            "es": [
+              "Usar ROW_NUMBER, RANK y DENSE_RANK para top-N por grupo"
+            ]
+          },
+          "prerequisites": [
+            "m05.window-basics"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/ranking-functions/README.md",
+            "pt-BR": "modules/m05/ranking-functions/README.pt-BR.md",
+            "es": "modules/m05/ranking-functions/README.es.md"
+          }
+        },
+        {
+          "id": "m05.running-totals",
+          "moduleId": "M05",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Running totals and frames",
+            "pt-BR": "Totais acumulados e frames",
+            "es": "Totales acumulados y frames"
+          },
+          "objectives": {
+            "en": [
+              "Compute cumulative and moving aggregates with window frames"
+            ],
+            "pt-BR": [
+              "Calcular agregações acumuladas e móveis com frames de janela"
+            ],
+            "es": [
+              "Calcular agregaciones acumuladas y móviles con frames de ventana"
+            ]
+          },
+          "prerequisites": [
+            "m05.window-basics"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/running-totals/README.md",
+            "pt-BR": "modules/m05/running-totals/README.pt-BR.md",
+            "es": "modules/m05/running-totals/README.es.md"
+          }
+        },
+        {
+          "id": "m05.lag-lead",
+          "moduleId": "M05",
+          "order": 10,
+          "type": "lesson",
+          "titles": {
+            "en": "LAG, LEAD and period comparisons",
+            "pt-BR": "LAG, LEAD e comparações entre períodos",
+            "es": "LAG, LEAD y comparaciones entre períodos"
+          },
+          "objectives": {
+            "en": [
+              "Compare rows with previous and next values"
+            ],
+            "pt-BR": [
+              "Comparar linhas com valores anteriores e seguintes"
+            ],
+            "es": [
+              "Comparar filas con valores anteriores y siguientes"
+            ]
+          },
+          "prerequisites": [
+            "m05.window-basics"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/lag-lead/README.md",
+            "pt-BR": "modules/m05/lag-lead/README.pt-BR.md",
+            "es": "modules/m05/lag-lead/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "order": 7,
+      "titles": {
+        "en": "Data Definition & Integrity",
+        "pt-BR": "Definição de dados e integridade",
+        "es": "Definición de datos e integridad"
+      },
+      "prerequisites": [
+        "M01"
+      ],
+      "entries": [
+        {
+          "id": "m06.create-table",
+          "moduleId": "M06",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "CREATE TABLE",
+            "pt-BR": "CREATE TABLE",
+            "es": "CREATE TABLE"
+          },
+          "objectives": {
+            "en": [
+              "Create tables with columns, types and defaults"
+            ],
+            "pt-BR": [
+              "Criar tabelas com colunas, tipos e valores padrão"
+            ],
+            "es": [
+              "Crear tablas con columnas, tipos y valores por defecto"
+            ]
+          },
+          "prerequisites": [
+            "m01.data-types"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/create-table/README.md",
+            "pt-BR": "modules/m06/create-table/README.pt-BR.md",
+            "es": "modules/m06/create-table/README.es.md"
+          }
+        },
+        {
+          "id": "m06.not-null-default",
+          "moduleId": "M06",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "NOT NULL and DEFAULT",
+            "pt-BR": "NOT NULL e DEFAULT",
+            "es": "NOT NULL y DEFAULT"
+          },
+          "objectives": {
+            "en": [
+              "Enforce required values and sensible defaults"
+            ],
+            "pt-BR": [
+              "Garantir valores obrigatórios e padrões adequados"
+            ],
+            "es": [
+              "Garantizar valores obligatorios y valores por defecto adecuados"
+            ]
+          },
+          "prerequisites": [
+            "m06.create-table"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/not-null-default/README.md",
+            "pt-BR": "modules/m06/not-null-default/README.pt-BR.md",
+            "es": "modules/m06/not-null-default/README.es.md"
+          }
+        },
+        {
+          "id": "m06.unique-and-check",
+          "moduleId": "M06",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "UNIQUE and CHECK constraints",
+            "pt-BR": "Restrições UNIQUE e CHECK",
+            "es": "Restricciones UNIQUE y CHECK"
+          },
+          "objectives": {
+            "en": [
+              "Express business rules with UNIQUE and CHECK constraints"
+            ],
+            "pt-BR": [
+              "Expressar regras de negócio com restrições UNIQUE e CHECK"
+            ],
+            "es": [
+              "Expresar reglas de negocio con restricciones UNIQUE y CHECK"
+            ]
+          },
+          "prerequisites": [
+            "m06.not-null-default"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/unique-and-check/README.md",
+            "pt-BR": "modules/m06/unique-and-check/README.pt-BR.md",
+            "es": "modules/m06/unique-and-check/README.es.md"
+          }
+        },
+        {
+          "id": "m06.key-constraints",
+          "moduleId": "M06",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Declaring primary and foreign keys",
+            "pt-BR": "Declarando chaves primárias e estrangeiras",
+            "es": "Declarar claves primarias y foráneas"
+          },
+          "objectives": {
+            "en": [
+              "Declare keys and ON DELETE/ON UPDATE actions, enabling foreign key enforcement in SQLite"
+            ],
+            "pt-BR": [
+              "Declarar chaves e ações ON DELETE/ON UPDATE, habilitando a verificação de chaves estrangeiras no SQLite"
+            ],
+            "es": [
+              "Declarar claves y acciones ON DELETE/ON UPDATE, habilitando la verificación de claves foráneas en SQLite"
+            ]
+          },
+          "prerequisites": [
+            "m06.unique-and-check",
+            "m01.foreign-keys"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/key-constraints/README.md",
+            "pt-BR": "modules/m06/key-constraints/README.pt-BR.md",
+            "es": "modules/m06/key-constraints/README.es.md"
+          }
+        },
+        {
+          "id": "m06.alter-table",
+          "moduleId": "M06",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "ALTER TABLE",
+            "pt-BR": "ALTER TABLE",
+            "es": "ALTER TABLE"
+          },
+          "objectives": {
+            "en": [
+              "Evolve tables and recognize dialect limits of ALTER TABLE"
+            ],
+            "pt-BR": [
+              "Evoluir tabelas e reconhecer os limites do ALTER TABLE por dialeto"
+            ],
+            "es": [
+              "Evolucionar tablas y reconocer los límites de ALTER TABLE por dialecto"
+            ]
+          },
+          "prerequisites": [
+            "m06.create-table"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/alter-table/README.md",
+            "pt-BR": "modules/m06/alter-table/README.pt-BR.md",
+            "es": "modules/m06/alter-table/README.es.md"
+          }
+        },
+        {
+          "id": "m06.dropping-safely",
+          "moduleId": "M06",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Dropping objects safely",
+            "pt-BR": "Removendo objetos com segurança",
+            "es": "Eliminar objetos de forma segura"
+          },
+          "objectives": {
+            "en": [
+              "Use DROP with IF EXISTS on disposable databases and explain irreversible effects"
+            ],
+            "pt-BR": [
+              "Usar DROP com IF EXISTS em bancos descartáveis e explicar efeitos irreversíveis"
+            ],
+            "es": [
+              "Usar DROP con IF EXISTS en bases desechables y explicar los efectos irreversibles"
+            ]
+          },
+          "prerequisites": [
+            "m06.create-table"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/dropping-safely/README.md",
+            "pt-BR": "modules/m06/dropping-safely/README.pt-BR.md",
+            "es": "modules/m06/dropping-safely/README.es.md"
+          }
+        },
+        {
+          "id": "m06.views",
+          "moduleId": "M06",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Views",
+            "pt-BR": "Views",
+            "es": "Vistas"
+          },
+          "objectives": {
+            "en": [
+              "Encapsulate queries in views and recognize their limits"
+            ],
+            "pt-BR": [
+              "Encapsular consultas em views e reconhecer seus limites"
+            ],
+            "es": [
+              "Encapsular consultas en vistas y reconocer sus límites"
+            ]
+          },
+          "prerequisites": [
+            "m06.create-table",
+            "m02.select-columns"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/views/README.md",
+            "pt-BR": "modules/m06/views/README.pt-BR.md",
+            "es": "modules/m06/views/README.es.md"
+          }
+        },
+        {
+          "id": "m06.generated-columns",
+          "moduleId": "M06",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Generated columns",
+            "pt-BR": "Colunas geradas",
+            "es": "Columnas generadas"
+          },
+          "objectives": {
+            "en": [
+              "Define computed columns and compare dialect support"
+            ],
+            "pt-BR": [
+              "Definir colunas calculadas e comparar o suporte por dialeto"
+            ],
+            "es": [
+              "Definir columnas calculadas y comparar el soporte por dialecto"
+            ]
+          },
+          "prerequisites": [
+            "m06.unique-and-check"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/generated-columns/README.md",
+            "pt-BR": "modules/m06/generated-columns/README.pt-BR.md",
+            "es": "modules/m06/generated-columns/README.es.md"
+          }
+        },
+        {
+          "id": "m06.schema-migrations",
+          "moduleId": "M06",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Schema migration basics",
+            "pt-BR": "Fundamentos de migração de schema",
+            "es": "Fundamentos de migración de esquema"
+          },
+          "objectives": {
+            "en": [
+              "Write ordered, reversible migration scripts and record schema versions"
+            ],
+            "pt-BR": [
+              "Escrever scripts de migração ordenados e reversíveis e registrar versões do schema"
+            ],
+            "es": [
+              "Escribir scripts de migración ordenados y reversibles y registrar versiones del esquema"
+            ]
+          },
+          "prerequisites": [
+            "m06.alter-table"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/schema-migrations/README.md",
+            "pt-BR": "modules/m06/schema-migrations/README.pt-BR.md",
+            "es": "modules/m06/schema-migrations/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "order": 8,
+      "titles": {
+        "en": "Data Modification & Transactions",
+        "pt-BR": "Modificação de dados e transações",
+        "es": "Modificación de datos y transacciones"
+      },
+      "prerequisites": [
+        "M06"
+      ],
+      "entries": [
+        {
+          "id": "m07.insert",
+          "moduleId": "M07",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "INSERT",
+            "pt-BR": "INSERT",
+            "es": "INSERT"
+          },
+          "objectives": {
+            "en": [
+              "Insert single and multiple rows with explicit column lists"
+            ],
+            "pt-BR": [
+              "Inserir uma ou várias linhas com lista explícita de colunas"
+            ],
+            "es": [
+              "Insertar una o varias filas con lista explícita de columnas"
+            ]
+          },
+          "prerequisites": [
+            "m06.create-table"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/insert/README.md",
+            "pt-BR": "modules/m07/insert/README.pt-BR.md",
+            "es": "modules/m07/insert/README.es.md"
+          }
+        },
+        {
+          "id": "m07.update",
+          "moduleId": "M07",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "UPDATE",
+            "pt-BR": "UPDATE",
+            "es": "UPDATE"
+          },
+          "objectives": {
+            "en": [
+              "Update rows safely with WHERE and verify the affected rows"
+            ],
+            "pt-BR": [
+              "Atualizar linhas com segurança usando WHERE e verificar as linhas afetadas"
+            ],
+            "es": [
+              "Actualizar filas de forma segura con WHERE y verificar las filas afectadas"
+            ]
+          },
+          "prerequisites": [
+            "m07.insert"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/update/README.md",
+            "pt-BR": "modules/m07/update/README.pt-BR.md",
+            "es": "modules/m07/update/README.es.md"
+          }
+        },
+        {
+          "id": "m07.delete",
+          "moduleId": "M07",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "DELETE",
+            "pt-BR": "DELETE",
+            "es": "DELETE"
+          },
+          "objectives": {
+            "en": [
+              "Delete rows safely and distinguish DELETE, TRUNCATE and DROP"
+            ],
+            "pt-BR": [
+              "Remover linhas com segurança e distinguir DELETE, TRUNCATE e DROP"
+            ],
+            "es": [
+              "Eliminar filas de forma segura y distinguir DELETE, TRUNCATE y DROP"
+            ]
+          },
+          "prerequisites": [
+            "m07.update"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/delete/README.md",
+            "pt-BR": "modules/m07/delete/README.pt-BR.md",
+            "es": "modules/m07/delete/README.es.md"
+          }
+        },
+        {
+          "id": "m07.upsert",
+          "moduleId": "M07",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "UPSERT with ON CONFLICT",
+            "pt-BR": "UPSERT com ON CONFLICT",
+            "es": "UPSERT con ON CONFLICT"
+          },
+          "objectives": {
+            "en": [
+              "Insert or update rows with ON CONFLICT"
+            ],
+            "pt-BR": [
+              "Inserir ou atualizar linhas com ON CONFLICT"
+            ],
+            "es": [
+              "Insertar o actualizar filas con ON CONFLICT"
+            ]
+          },
+          "prerequisites": [
+            "m07.insert",
+            "m06.unique-and-check"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/upsert/README.md",
+            "pt-BR": "modules/m07/upsert/README.pt-BR.md",
+            "es": "modules/m07/upsert/README.es.md"
+          }
+        },
+        {
+          "id": "m07.returning",
+          "moduleId": "M07",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "RETURNING",
+            "pt-BR": "RETURNING",
+            "es": "RETURNING"
+          },
+          "objectives": {
+            "en": [
+              "Return modified rows with RETURNING"
+            ],
+            "pt-BR": [
+              "Retornar linhas modificadas com RETURNING"
+            ],
+            "es": [
+              "Devolver filas modificadas con RETURNING"
+            ]
+          },
+          "prerequisites": [
+            "m07.update"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/returning/README.md",
+            "pt-BR": "modules/m07/returning/README.pt-BR.md",
+            "es": "modules/m07/returning/README.es.md"
+          }
+        },
+        {
+          "id": "m07.transactions",
+          "moduleId": "M07",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Transactions and ACID",
+            "pt-BR": "Transações e ACID",
+            "es": "Transacciones y ACID"
+          },
+          "objectives": {
+            "en": [
+              "Group statements with BEGIN, COMMIT and ROLLBACK and explain ACID"
+            ],
+            "pt-BR": [
+              "Agrupar comandos com BEGIN, COMMIT e ROLLBACK e explicar ACID"
+            ],
+            "es": [
+              "Agrupar sentencias con BEGIN, COMMIT y ROLLBACK y explicar ACID"
+            ]
+          },
+          "prerequisites": [
+            "m07.delete"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/transactions/README.md",
+            "pt-BR": "modules/m07/transactions/README.pt-BR.md",
+            "es": "modules/m07/transactions/README.es.md"
+          }
+        },
+        {
+          "id": "m07.savepoints",
+          "moduleId": "M07",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Savepoints and error recovery",
+            "pt-BR": "Savepoints e recuperação de erros",
+            "es": "Savepoints y recuperación de errores"
+          },
+          "objectives": {
+            "en": [
+              "Use savepoints for partial rollback"
+            ],
+            "pt-BR": [
+              "Usar savepoints para rollback parcial"
+            ],
+            "es": [
+              "Usar savepoints para rollback parcial"
+            ]
+          },
+          "prerequisites": [
+            "m07.transactions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/savepoints/README.md",
+            "pt-BR": "modules/m07/savepoints/README.pt-BR.md",
+            "es": "modules/m07/savepoints/README.es.md"
+          }
+        },
+        {
+          "id": "m07.isolation-levels",
+          "moduleId": "M07",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Isolation levels and anomalies",
+            "pt-BR": "Níveis de isolamento e anomalias",
+            "es": "Niveles de aislamiento y anomalías"
+          },
+          "objectives": {
+            "en": [
+              "Explain dirty, non-repeatable and phantom reads and isolation levels per dialect"
+            ],
+            "pt-BR": [
+              "Explicar leituras sujas, não repetíveis e fantasmas e os níveis de isolamento por dialeto"
+            ],
+            "es": [
+              "Explicar lecturas sucias, no repetibles y fantasma y los niveles de aislamiento por dialecto"
+            ]
+          },
+          "prerequisites": [
+            "m07.transactions"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/isolation-levels/README.md",
+            "pt-BR": "modules/m07/isolation-levels/README.pt-BR.md",
+            "es": "modules/m07/isolation-levels/README.es.md"
+          }
+        },
+        {
+          "id": "m07.locking-concurrency",
+          "moduleId": "M07",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Locking and concurrency",
+            "pt-BR": "Bloqueios e concorrência",
+            "es": "Bloqueos y concurrencia"
+          },
+          "objectives": {
+            "en": [
+              "Explain write contention in SQLite and row-level locking in PostgreSQL"
+            ],
+            "pt-BR": [
+              "Explicar a contenção de escrita no SQLite e o bloqueio por linha no PostgreSQL"
+            ],
+            "es": [
+              "Explicar la contención de escritura en SQLite y el bloqueo por fila en PostgreSQL"
+            ]
+          },
+          "prerequisites": [
+            "m07.isolation-levels"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/locking-concurrency/README.md",
+            "pt-BR": "modules/m07/locking-concurrency/README.pt-BR.md",
+            "es": "modules/m07/locking-concurrency/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "order": 9,
+      "titles": {
+        "en": "Data Modeling & Normalization",
+        "pt-BR": "Modelagem de dados e normalização",
+        "es": "Modelado de datos y normalización"
+      },
+      "prerequisites": [
+        "M06"
+      ],
+      "entries": [
+        {
+          "id": "m08.requirements-to-entities",
+          "moduleId": "M08",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "From requirements to entities",
+            "pt-BR": "Dos requisitos às entidades",
+            "es": "De los requisitos a las entidades"
+          },
+          "objectives": {
+            "en": [
+              "Identify entities, attributes and relationships from requirements"
+            ],
+            "pt-BR": [
+              "Identificar entidades, atributos e relacionamentos a partir de requisitos"
+            ],
+            "es": [
+              "Identificar entidades, atributos y relaciones a partir de requisitos"
+            ]
+          },
+          "prerequisites": [
+            "m06.key-constraints"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/requirements-to-entities/README.md",
+            "pt-BR": "modules/m08/requirements-to-entities/README.pt-BR.md",
+            "es": "modules/m08/requirements-to-entities/README.es.md"
+          }
+        },
+        {
+          "id": "m08.er-diagrams",
+          "moduleId": "M08",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "ER diagrams and cardinality",
+            "pt-BR": "Diagramas ER e cardinalidade",
+            "es": "Diagramas ER y cardinalidad"
+          },
+          "objectives": {
+            "en": [
+              "Draw ER diagrams with cardinality and optionality"
+            ],
+            "pt-BR": [
+              "Desenhar diagramas ER com cardinalidade e opcionalidade"
+            ],
+            "es": [
+              "Dibujar diagramas ER con cardinalidad y opcionalidad"
+            ]
+          },
+          "prerequisites": [
+            "m08.requirements-to-entities"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/er-diagrams/README.md",
+            "pt-BR": "modules/m08/er-diagrams/README.pt-BR.md",
+            "es": "modules/m08/er-diagrams/README.es.md"
+          }
+        },
+        {
+          "id": "m08.many-to-many",
+          "moduleId": "M08",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Many-to-many relationships",
+            "pt-BR": "Relacionamentos muitos-para-muitos",
+            "es": "Relaciones muchos a muchos"
+          },
+          "objectives": {
+            "en": [
+              "Model many-to-many relationships with junction tables"
+            ],
+            "pt-BR": [
+              "Modelar relacionamentos muitos-para-muitos com tabelas associativas"
+            ],
+            "es": [
+              "Modelar relaciones muchos a muchos con tablas intermedias"
+            ]
+          },
+          "prerequisites": [
+            "m08.er-diagrams"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/many-to-many/README.md",
+            "pt-BR": "modules/m08/many-to-many/README.pt-BR.md",
+            "es": "modules/m08/many-to-many/README.es.md"
+          }
+        },
+        {
+          "id": "m08.first-normal-form",
+          "moduleId": "M08",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "First normal form",
+            "pt-BR": "Primeira forma normal",
+            "es": "Primera forma normal"
+          },
+          "objectives": {
+            "en": [
+              "Detect repeating groups and non-atomic values"
+            ],
+            "pt-BR": [
+              "Detectar grupos repetidos e valores não atômicos"
+            ],
+            "es": [
+              "Detectar grupos repetidos y valores no atómicos"
+            ]
+          },
+          "prerequisites": [
+            "m08.er-diagrams"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/first-normal-form/README.md",
+            "pt-BR": "modules/m08/first-normal-form/README.pt-BR.md",
+            "es": "modules/m08/first-normal-form/README.es.md"
+          }
+        },
+        {
+          "id": "m08.second-third-normal-forms",
+          "moduleId": "M08",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Second and third normal forms",
+            "pt-BR": "Segunda e terceira formas normais",
+            "es": "Segunda y tercera formas normales"
+          },
+          "objectives": {
+            "en": [
+              "Remove partial and transitive dependencies"
+            ],
+            "pt-BR": [
+              "Eliminar dependências parciais e transitivas"
+            ],
+            "es": [
+              "Eliminar dependencias parciales y transitivas"
+            ]
+          },
+          "prerequisites": [
+            "m08.first-normal-form"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/second-third-normal-forms/README.md",
+            "pt-BR": "modules/m08/second-third-normal-forms/README.pt-BR.md",
+            "es": "modules/m08/second-third-normal-forms/README.es.md"
+          }
+        },
+        {
+          "id": "m08.bcnf-and-limits",
+          "moduleId": "M08",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "BCNF and when to stop",
+            "pt-BR": "BCNF e quando parar",
+            "es": "BCNF y cuándo detenerse"
+          },
+          "objectives": {
+            "en": [
+              "Explain BCNF and the practical limits of normalization"
+            ],
+            "pt-BR": [
+              "Explicar a BCNF e os limites práticos da normalização"
+            ],
+            "es": [
+              "Explicar la BCNF y los límites prácticos de la normalización"
+            ]
+          },
+          "prerequisites": [
+            "m08.second-third-normal-forms"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/bcnf-and-limits/README.md",
+            "pt-BR": "modules/m08/bcnf-and-limits/README.pt-BR.md",
+            "es": "modules/m08/bcnf-and-limits/README.es.md"
+          }
+        },
+        {
+          "id": "m08.denormalization",
+          "moduleId": "M08",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Denormalization trade-offs",
+            "pt-BR": "Trade-offs da desnormalização",
+            "es": "Compromisos de la desnormalización"
+          },
+          "objectives": {
+            "en": [
+              "Justify controlled denormalization with evidence"
+            ],
+            "pt-BR": [
+              "Justificar desnormalização controlada com evidências"
+            ],
+            "es": [
+              "Justificar una desnormalización controlada con evidencia"
+            ]
+          },
+          "prerequisites": [
+            "m08.bcnf-and-limits"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/denormalization/README.md",
+            "pt-BR": "modules/m08/denormalization/README.pt-BR.md",
+            "es": "modules/m08/denormalization/README.es.md"
+          }
+        },
+        {
+          "id": "m08.model-review",
+          "moduleId": "M08",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Reviewing a data model",
+            "pt-BR": "Revisando um modelo de dados",
+            "es": "Revisar un modelo de datos"
+          },
+          "objectives": {
+            "en": [
+              "Review a schema for integrity, naming and evolution risks"
+            ],
+            "pt-BR": [
+              "Revisar um schema quanto a integridade, nomenclatura e riscos de evolução"
+            ],
+            "es": [
+              "Revisar un esquema en cuanto a integridad, nomenclatura y riesgos de evolución"
+            ]
+          },
+          "prerequisites": [
+            "m08.denormalization"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/model-review/README.md",
+            "pt-BR": "modules/m08/model-review/README.pt-BR.md",
+            "es": "modules/m08/model-review/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "order": 10,
+      "titles": {
+        "en": "Performance & Indexes",
+        "pt-BR": "Desempenho e índices",
+        "es": "Rendimiento e índices"
+      },
+      "prerequisites": [
+        "M05",
+        "M06"
+      ],
+      "entries": [
+        {
+          "id": "m09.query-execution",
+          "moduleId": "M09",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "How a query is executed",
+            "pt-BR": "Como uma consulta é executada",
+            "es": "Cómo se ejecuta una consulta"
+          },
+          "objectives": {
+            "en": [
+              "Describe parsing, planning and execution at a high level"
+            ],
+            "pt-BR": [
+              "Descrever análise, planejamento e execução em alto nível"
+            ],
+            "es": [
+              "Describir el análisis, la planificación y la ejecución a alto nivel"
+            ]
+          },
+          "prerequisites": [
+            "m05.common-table-expressions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/query-execution/README.md",
+            "pt-BR": "modules/m09/query-execution/README.pt-BR.md",
+            "es": "modules/m09/query-execution/README.es.md"
+          }
+        },
+        {
+          "id": "m09.execution-plans",
+          "moduleId": "M09",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Reading execution plans",
+            "pt-BR": "Lendo planos de execução",
+            "es": "Leer planes de ejecución"
+          },
+          "objectives": {
+            "en": [
+              "Read EXPLAIN QUERY PLAN in SQLite and EXPLAIN ANALYZE in PostgreSQL"
+            ],
+            "pt-BR": [
+              "Ler EXPLAIN QUERY PLAN no SQLite e EXPLAIN ANALYZE no PostgreSQL"
+            ],
+            "es": [
+              "Leer EXPLAIN QUERY PLAN en SQLite y EXPLAIN ANALYZE en PostgreSQL"
+            ]
+          },
+          "prerequisites": [
+            "m09.query-execution"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/execution-plans/README.md",
+            "pt-BR": "modules/m09/execution-plans/README.pt-BR.md",
+            "es": "modules/m09/execution-plans/README.es.md"
+          }
+        },
+        {
+          "id": "m09.btree-indexes",
+          "moduleId": "M09",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "B-tree indexes",
+            "pt-BR": "Índices B-tree",
+            "es": "Índices B-tree"
+          },
+          "objectives": {
+            "en": [
+              "Create indexes and explain when they help or hurt"
+            ],
+            "pt-BR": [
+              "Criar índices e explicar quando ajudam ou prejudicam"
+            ],
+            "es": [
+              "Crear índices y explicar cuándo ayudan o perjudican"
+            ]
+          },
+          "prerequisites": [
+            "m09.execution-plans",
+            "m06.create-table"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/btree-indexes/README.md",
+            "pt-BR": "modules/m09/btree-indexes/README.pt-BR.md",
+            "es": "modules/m09/btree-indexes/README.es.md"
+          }
+        },
+        {
+          "id": "m09.composite-indexes",
+          "moduleId": "M09",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Composite and covering indexes",
+            "pt-BR": "Índices compostos e de cobertura",
+            "es": "Índices compuestos y de cobertura"
+          },
+          "objectives": {
+            "en": [
+              "Design multi-column and covering indexes by column order"
+            ],
+            "pt-BR": [
+              "Projetar índices compostos e de cobertura pela ordem das colunas"
+            ],
+            "es": [
+              "Diseñar índices compuestos y de cobertura según el orden de las columnas"
+            ]
+          },
+          "prerequisites": [
+            "m09.btree-indexes"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/composite-indexes/README.md",
+            "pt-BR": "modules/m09/composite-indexes/README.pt-BR.md",
+            "es": "modules/m09/composite-indexes/README.es.md"
+          }
+        },
+        {
+          "id": "m09.index-friendly-predicates",
+          "moduleId": "M09",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Index-friendly predicates",
+            "pt-BR": "Predicados compatíveis com índices",
+            "es": "Predicados compatibles con índices"
+          },
+          "objectives": {
+            "en": [
+              "Rewrite predicates that prevent index use"
+            ],
+            "pt-BR": [
+              "Reescrever predicados que impedem o uso de índices"
+            ],
+            "es": [
+              "Reescribir predicados que impiden el uso de índices"
+            ]
+          },
+          "prerequisites": [
+            "m09.btree-indexes"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/index-friendly-predicates/README.md",
+            "pt-BR": "modules/m09/index-friendly-predicates/README.pt-BR.md",
+            "es": "modules/m09/index-friendly-predicates/README.es.md"
+          }
+        },
+        {
+          "id": "m09.n-plus-one",
+          "moduleId": "M09",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "N+1 queries and batching",
+            "pt-BR": "Consultas N+1 e processamento em lote",
+            "es": "Consultas N+1 y procesamiento por lotes"
+          },
+          "objectives": {
+            "en": [
+              "Detect N+1 access patterns and replace them with set-based queries"
+            ],
+            "pt-BR": [
+              "Detectar padrões de acesso N+1 e substituí-los por consultas baseadas em conjuntos"
+            ],
+            "es": [
+              "Detectar patrones de acceso N+1 y reemplazarlos por consultas basadas en conjuntos"
+            ]
+          },
+          "prerequisites": [
+            "m09.execution-plans",
+            "m04.inner-join"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/n-plus-one/README.md",
+            "pt-BR": "modules/m09/n-plus-one/README.pt-BR.md",
+            "es": "modules/m09/n-plus-one/README.es.md"
+          }
+        },
+        {
+          "id": "m09.keyset-pagination",
+          "moduleId": "M09",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Keyset pagination",
+            "pt-BR": "Paginação por chave",
+            "es": "Paginación por clave"
+          },
+          "objectives": {
+            "en": [
+              "Replace large OFFSET scans with keyset pagination"
+            ],
+            "pt-BR": [
+              "Substituir varreduras com OFFSET grande por paginação por chave"
+            ],
+            "es": [
+              "Reemplazar recorridos con OFFSET grande por paginación por clave"
+            ]
+          },
+          "prerequisites": [
+            "m09.composite-indexes",
+            "m02.limit-offset"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/keyset-pagination/README.md",
+            "pt-BR": "modules/m09/keyset-pagination/README.pt-BR.md",
+            "es": "modules/m09/keyset-pagination/README.es.md"
+          }
+        },
+        {
+          "id": "m09.statistics-maintenance",
+          "moduleId": "M09",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Statistics and maintenance",
+            "pt-BR": "Estatísticas e manutenção",
+            "es": "Estadísticas y mantenimiento"
+          },
+          "objectives": {
+            "en": [
+              "Explain ANALYZE, VACUUM and their effect on plans"
+            ],
+            "pt-BR": [
+              "Explicar ANALYZE, VACUUM e seu efeito nos planos"
+            ],
+            "es": [
+              "Explicar ANALYZE, VACUUM y su efecto en los planes"
+            ]
+          },
+          "prerequisites": [
+            "m09.execution-plans"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/statistics-maintenance/README.md",
+            "pt-BR": "modules/m09/statistics-maintenance/README.pt-BR.md",
+            "es": "modules/m09/statistics-maintenance/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "order": 11,
+      "titles": {
+        "en": "Security & Application Integration",
+        "pt-BR": "Segurança e integração com aplicações",
+        "es": "Seguridad e integración con aplicaciones"
+      },
+      "prerequisites": [
+        "M07"
+      ],
+      "entries": [
+        {
+          "id": "m10.sql-injection",
+          "moduleId": "M10",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "SQL injection",
+            "pt-BR": "SQL injection",
+            "es": "Inyección SQL"
+          },
+          "objectives": {
+            "en": [
+              "Explain how SQL injection happens through a safe, local demonstration"
+            ],
+            "pt-BR": [
+              "Explicar como ocorre SQL injection por meio de uma demonstração local e segura"
+            ],
+            "es": [
+              "Explicar cómo ocurre la inyección SQL mediante una demostración local y segura"
+            ]
+          },
+          "prerequisites": [
+            "m07.insert"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m10/sql-injection/README.md",
+            "pt-BR": "modules/m10/sql-injection/README.pt-BR.md",
+            "es": "modules/m10/sql-injection/README.es.md"
+          }
+        },
+        {
+          "id": "m10.parameterized-queries",
+          "moduleId": "M10",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Parameterized queries",
+            "pt-BR": "Consultas parametrizadas",
+            "es": "Consultas parametrizadas"
+          },
+          "objectives": {
+            "en": [
+              "Use placeholders and bound parameters in application code"
+            ],
+            "pt-BR": [
+              "Usar placeholders e parâmetros vinculados no código da aplicação"
+            ],
+            "es": [
+              "Usar marcadores y parámetros vinculados en el código de la aplicación"
+            ]
+          },
+          "prerequisites": [
+            "m10.sql-injection"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m10/parameterized-queries/README.md",
+            "pt-BR": "modules/m10/parameterized-queries/README.pt-BR.md",
+            "es": "modules/m10/parameterized-queries/README.es.md"
+          }
+        },
+        {
+          "id": "m10.python-sqlite3",
+          "moduleId": "M10",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Python sqlite3 module (optional)",
+            "pt-BR": "Módulo sqlite3 do Python (opcional)",
+            "es": "Módulo sqlite3 de Python (opcional)"
+          },
+          "objectives": {
+            "en": [
+              "Connect, query and manage transactions with Python's sqlite3 module"
+            ],
+            "pt-BR": [
+              "Conectar, consultar e gerenciar transações com o módulo sqlite3 do Python"
+            ],
+            "es": [
+              "Conectar, consultar y gestionar transacciones con el módulo sqlite3 de Python"
+            ]
+          },
+          "prerequisites": [
+            "m10.parameterized-queries",
+            "m07.transactions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m10/python-sqlite3/README.md",
+            "pt-BR": "modules/m10/python-sqlite3/README.pt-BR.md",
+            "es": "modules/m10/python-sqlite3/README.es.md"
+          }
+        },
+        {
+          "id": "m10.psql-scripting",
+          "moduleId": "M10",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Scripting with psql",
+            "pt-BR": "Scripts com psql",
+            "es": "Scripts con psql"
+          },
+          "objectives": {
+            "en": [
+              "Run SQL scripts with psql variables and ON_ERROR_STOP"
+            ],
+            "pt-BR": [
+              "Executar scripts SQL com variáveis do psql e ON_ERROR_STOP"
+            ],
+            "es": [
+              "Ejecutar scripts SQL con variables de psql y ON_ERROR_STOP"
+            ]
+          },
+          "prerequisites": [
+            "m07.transactions",
+            "m00.installing-postgresql"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m10/psql-scripting/README.md",
+            "pt-BR": "modules/m10/psql-scripting/README.pt-BR.md",
+            "es": "modules/m10/psql-scripting/README.es.md"
+          }
+        },
+        {
+          "id": "m10.roles-privileges",
+          "moduleId": "M10",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Roles and privileges",
+            "pt-BR": "Roles e privilégios",
+            "es": "Roles y privilegios"
+          },
+          "objectives": {
+            "en": [
+              "Apply least privilege with roles, GRANT and REVOKE in PostgreSQL"
+            ],
+            "pt-BR": [
+              "Aplicar menor privilégio com roles, GRANT e REVOKE no PostgreSQL"
+            ],
+            "es": [
+              "Aplicar menor privilegio con roles, GRANT y REVOKE en PostgreSQL"
+            ]
+          },
+          "prerequisites": [
+            "m10.psql-scripting"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m10/roles-privileges/README.md",
+            "pt-BR": "modules/m10/roles-privileges/README.pt-BR.md",
+            "es": "modules/m10/roles-privileges/README.es.md"
+          }
+        },
+        {
+          "id": "m10.connection-secrets",
+          "moduleId": "M10",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Connection settings and secrets",
+            "pt-BR": "Configurações de conexão e segredos",
+            "es": "Configuración de conexión y secretos"
+          },
+          "objectives": {
+            "en": [
+              "Keep credentials out of code and version control"
+            ],
+            "pt-BR": [
+              "Manter credenciais fora do código e do controle de versão"
+            ],
+            "es": [
+              "Mantener las credenciales fuera del código y del control de versiones"
+            ]
+          },
+          "prerequisites": [
+            "m10.parameterized-queries"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m10/connection-secrets/README.md",
+            "pt-BR": "modules/m10/connection-secrets/README.pt-BR.md",
+            "es": "modules/m10/connection-secrets/README.es.md"
+          }
+        },
+        {
+          "id": "m10.backup-restore",
+          "moduleId": "M10",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Backup and restore",
+            "pt-BR": "Backup e restauração",
+            "es": "Copia de seguridad y restauración"
+          },
+          "objectives": {
+            "en": [
+              "Back up and restore SQLite and PostgreSQL databases and verify the result"
+            ],
+            "pt-BR": [
+              "Fazer backup e restaurar bancos SQLite e PostgreSQL e verificar o resultado"
+            ],
+            "es": [
+              "Respaldar y restaurar bases SQLite y PostgreSQL y verificar el resultado"
+            ]
+          },
+          "prerequisites": [
+            "m10.psql-scripting"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m10/backup-restore/README.md",
+            "pt-BR": "modules/m10/backup-restore/README.pt-BR.md",
+            "es": "modules/m10/backup-restore/README.es.md"
+          }
+        },
+        {
+          "id": "m10.data-privacy",
+          "moduleId": "M10",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Sensitive data and privacy",
+            "pt-BR": "Dados sensíveis e privacidade",
+            "es": "Datos sensibles y privacidad"
+          },
+          "objectives": {
+            "en": [
+              "Minimize, mask and protect personal data in development databases"
+            ],
+            "pt-BR": [
+              "Minimizar, mascarar e proteger dados pessoais em bancos de desenvolvimento"
+            ],
+            "es": [
+              "Minimizar, enmascarar y proteger datos personales en bases de desarrollo"
+            ]
+          },
+          "prerequisites": [
+            "m10.connection-secrets"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m10/data-privacy/README.md",
+            "pt-BR": "modules/m10/data-privacy/README.pt-BR.md",
+            "es": "modules/m10/data-privacy/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "order": 12,
+      "titles": {
+        "en": "Practical Projects",
+        "pt-BR": "Projetos práticos",
+        "es": "Proyectos prácticos"
+      },
+      "prerequisites": [
+        "M06",
+        "M07"
+      ],
+      "entries": [
+        {
+          "id": "m11.inventory-catalog-database",
+          "moduleId": "M11",
+          "order": 1,
+          "type": "project",
+          "titles": {
+            "en": "Inventory Catalog Database",
+            "pt-BR": "Banco de catálogo de estoque",
+            "es": "Base de catálogo de inventario"
+          },
+          "objectives": {
+            "en": [
+              "Create a constrained inventory schema, load fictional data and answer basic questions"
+            ],
+            "pt-BR": [
+              "Criar um schema de estoque com restrições, carregar dados fictícios e responder perguntas básicas"
+            ],
+            "es": [
+              "Crear un esquema de inventario con restricciones, cargar datos ficticios y responder preguntas básicas"
+            ]
+          },
+          "prerequisites": [
+            "m06.key-constraints",
+            "m03.summary-reports"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/inventory-catalog-database/README.md",
+            "pt-BR": "projects/inventory-catalog-database/README.pt-BR.md",
+            "es": "projects/inventory-catalog-database/README.es.md"
+          }
+        },
+        {
+          "id": "m11.sales-stock-reports",
+          "moduleId": "M11",
+          "order": 2,
+          "type": "project",
+          "titles": {
+            "en": "Sales & Stock Reports",
+            "pt-BR": "Relatórios de vendas e estoque",
+            "es": "Informes de ventas e inventario"
+          },
+          "objectives": {
+            "en": [
+              "Produce verified sales and stock reports with joins and aggregation"
+            ],
+            "pt-BR": [
+              "Produzir relatórios verificados de vendas e estoque com joins e agregação"
+            ],
+            "es": [
+              "Producir informes verificados de ventas e inventario con joins y agregación"
+            ]
+          },
+          "prerequisites": [
+            "m04.left-join",
+            "m03.summary-reports"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/sales-stock-reports/README.md",
+            "pt-BR": "projects/sales-stock-reports/README.pt-BR.md",
+            "es": "projects/sales-stock-reports/README.es.md"
+          }
+        },
+        {
+          "id": "m11.data-cleanup-validation",
+          "moduleId": "M11",
+          "order": 3,
+          "type": "project",
+          "titles": {
+            "en": "Data Cleanup & Validation",
+            "pt-BR": "Limpeza e validação de dados",
+            "es": "Limpieza y validación de datos"
+          },
+          "objectives": {
+            "en": [
+              "Find duplicates, missing values and orphan rows and fix them under constraints"
+            ],
+            "pt-BR": [
+              "Encontrar duplicatas, valores ausentes e linhas órfãs e corrigi-los com restrições"
+            ],
+            "es": [
+              "Encontrar duplicados, valores faltantes y filas huérfanas y corregirlos con restricciones"
+            ]
+          },
+          "prerequisites": [
+            "m04.semi-anti-joins",
+            "m07.update"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/data-cleanup-validation/README.md",
+            "pt-BR": "projects/data-cleanup-validation/README.pt-BR.md",
+            "es": "projects/data-cleanup-validation/README.es.md"
+          }
+        },
+        {
+          "id": "m11.order-processing-transactions",
+          "moduleId": "M11",
+          "order": 4,
+          "type": "project",
+          "titles": {
+            "en": "Order Processing with Transactions",
+            "pt-BR": "Processamento de pedidos com transações",
+            "es": "Procesamiento de pedidos con transacciones"
+          },
+          "objectives": {
+            "en": [
+              "Process orders atomically, decreasing stock and rolling back on failure"
+            ],
+            "pt-BR": [
+              "Processar pedidos de forma atômica, baixando o estoque e revertendo em caso de falha"
+            ],
+            "es": [
+              "Procesar pedidos de forma atómica, descontando inventario y revirtiendo ante fallos"
+            ]
+          },
+          "prerequisites": [
+            "m07.savepoints",
+            "m07.returning"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/order-processing-transactions/README.md",
+            "pt-BR": "projects/order-processing-transactions/README.pt-BR.md",
+            "es": "projects/order-processing-transactions/README.es.md"
+          }
+        },
+        {
+          "id": "m11.window-analytics",
+          "moduleId": "M11",
+          "order": 5,
+          "type": "project",
+          "titles": {
+            "en": "Analytics with Window Functions",
+            "pt-BR": "Análises com window functions",
+            "es": "Análisis con window functions"
+          },
+          "objectives": {
+            "en": [
+              "Build rankings, running totals and period comparisons for inventory data"
+            ],
+            "pt-BR": [
+              "Construir rankings, totais acumulados e comparações entre períodos para dados de estoque"
+            ],
+            "es": [
+              "Construir rankings, totales acumulados y comparaciones entre períodos para datos de inventario"
+            ]
+          },
+          "prerequisites": [
+            "m05.ranking-functions",
+            "m05.running-totals",
+            "m05.lag-lead"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/window-analytics/README.md",
+            "pt-BR": "projects/window-analytics/README.pt-BR.md",
+            "es": "projects/window-analytics/README.es.md"
+          }
+        },
+        {
+          "id": "m11.schema-migration-refactoring",
+          "moduleId": "M11",
+          "order": 6,
+          "type": "project",
+          "titles": {
+            "en": "Schema Migration & Refactoring",
+            "pt-BR": "Migração e refatoração de schema",
+            "es": "Migración y refactorización de esquema"
+          },
+          "objectives": {
+            "en": [
+              "Normalize a flawed schema through ordered migrations with a rollback script"
+            ],
+            "pt-BR": [
+              "Normalizar um schema falho por meio de migrações ordenadas com script de reversão"
+            ],
+            "es": [
+              "Normalizar un esquema defectuoso mediante migraciones ordenadas con script de reversión"
+            ]
+          },
+          "prerequisites": [
+            "m06.schema-migrations",
+            "m08.second-third-normal-forms"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/schema-migration-refactoring/README.md",
+            "pt-BR": "projects/schema-migration-refactoring/README.pt-BR.md",
+            "es": "projects/schema-migration-refactoring/README.es.md"
+          }
+        },
+        {
+          "id": "m11.query-performance-tuning",
+          "moduleId": "M11",
+          "order": 7,
+          "type": "project",
+          "titles": {
+            "en": "Query Performance Tuning",
+            "pt-BR": "Otimização de desempenho de consultas",
+            "es": "Optimización del rendimiento de consultas"
+          },
+          "objectives": {
+            "en": [
+              "Improve slow queries with plans, indexes and before/after evidence"
+            ],
+            "pt-BR": [
+              "Melhorar consultas lentas com planos, índices e evidências de antes e depois"
+            ],
+            "es": [
+              "Mejorar consultas lentas con planes, índices y evidencia de antes y después"
+            ]
+          },
+          "prerequisites": [
+            "m09.composite-indexes",
+            "m09.keyset-pagination"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/query-performance-tuning/README.md",
+            "pt-BR": "projects/query-performance-tuning/README.pt-BR.md",
+            "es": "projects/query-performance-tuning/README.es.md"
+          }
+        },
+        {
+          "id": "m11.secure-data-access-layer",
+          "moduleId": "M11",
+          "order": 8,
+          "type": "project",
+          "titles": {
+            "en": "Secure Data Access Layer",
+            "pt-BR": "Camada segura de acesso a dados",
+            "es": "Capa segura de acceso a datos"
+          },
+          "objectives": {
+            "en": [
+              "Build a parameterized data access layer with least-privilege roles"
+            ],
+            "pt-BR": [
+              "Construir uma camada de acesso a dados parametrizada com roles de menor privilégio"
+            ],
+            "es": [
+              "Construir una capa de acceso a datos parametrizada con roles de menor privilegio"
+            ]
+          },
+          "prerequisites": [
+            "m10.parameterized-queries",
+            "m10.roles-privileges"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/secure-data-access-layer/README.md",
+            "pt-BR": "projects/secure-data-access-layer/README.pt-BR.md",
+            "es": "projects/secure-data-access-layer/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "order": 13,
+      "titles": {
+        "en": "SQL Reference",
+        "pt-BR": "Referência SQL",
+        "es": "Referencia SQL"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m12.querying",
+          "moduleId": "M12",
+          "order": 1,
+          "type": "reference-category",
+          "titles": {
+            "en": "Querying",
+            "pt-BR": "Consultas",
+            "es": "Consultas"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 12 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 12 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 12 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/querying/README.md",
+            "pt-BR": "reference/querying/README.pt-BR.md",
+            "es": "reference/querying/README.es.md"
+          },
+          "targetOperations": 12
+        },
+        {
+          "id": "m12.filtering-operators",
+          "moduleId": "M12",
+          "order": 2,
+          "type": "reference-category",
+          "titles": {
+            "en": "Filtering & Operators",
+            "pt-BR": "Filtros e operadores",
+            "es": "Filtros y operadores"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 8 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 8 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 8 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/filtering-operators/README.md",
+            "pt-BR": "reference/filtering-operators/README.pt-BR.md",
+            "es": "reference/filtering-operators/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m12.text-date-functions",
+          "moduleId": "M12",
+          "order": 3,
+          "type": "reference-category",
+          "titles": {
+            "en": "Text & Date Functions",
+            "pt-BR": "Funções de texto e data",
+            "es": "Funciones de texto y fecha"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 10 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 10 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 10 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/text-date-functions/README.md",
+            "pt-BR": "reference/text-date-functions/README.pt-BR.md",
+            "es": "reference/text-date-functions/README.es.md"
+          },
+          "targetOperations": 10
+        },
+        {
+          "id": "m12.aggregation",
+          "moduleId": "M12",
+          "order": 4,
+          "type": "reference-category",
+          "titles": {
+            "en": "Aggregation",
+            "pt-BR": "Agregação",
+            "es": "Agregación"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 8 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 8 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 8 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/aggregation/README.md",
+            "pt-BR": "reference/aggregation/README.pt-BR.md",
+            "es": "reference/aggregation/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m12.joins-set-operations",
+          "moduleId": "M12",
+          "order": 5,
+          "type": "reference-category",
+          "titles": {
+            "en": "Joins & Set Operations",
+            "pt-BR": "Joins e operações de conjunto",
+            "es": "Joins y operaciones de conjunto"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 10 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 10 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 10 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/joins-set-operations/README.md",
+            "pt-BR": "reference/joins-set-operations/README.pt-BR.md",
+            "es": "reference/joins-set-operations/README.es.md"
+          },
+          "targetOperations": 10
+        },
+        {
+          "id": "m12.subqueries-ctes",
+          "moduleId": "M12",
+          "order": 6,
+          "type": "reference-category",
+          "titles": {
+            "en": "Subqueries & CTEs",
+            "pt-BR": "Subqueries e CTEs",
+            "es": "Subconsultas y CTEs"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 6 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 6 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 6 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/subqueries-ctes/README.md",
+            "pt-BR": "reference/subqueries-ctes/README.pt-BR.md",
+            "es": "reference/subqueries-ctes/README.es.md"
+          },
+          "targetOperations": 6
+        },
+        {
+          "id": "m12.window-functions",
+          "moduleId": "M12",
+          "order": 7,
+          "type": "reference-category",
+          "titles": {
+            "en": "Window Functions",
+            "pt-BR": "Window functions",
+            "es": "Window functions"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 8 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 8 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 8 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/window-functions/README.md",
+            "pt-BR": "reference/window-functions/README.pt-BR.md",
+            "es": "reference/window-functions/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m12.data-definition",
+          "moduleId": "M12",
+          "order": 8,
+          "type": "reference-category",
+          "titles": {
+            "en": "Data Definition",
+            "pt-BR": "Definição de dados",
+            "es": "Definición de datos"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 10 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 10 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 10 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/data-definition/README.md",
+            "pt-BR": "reference/data-definition/README.pt-BR.md",
+            "es": "reference/data-definition/README.es.md"
+          },
+          "targetOperations": 10
+        },
+        {
+          "id": "m12.constraints",
+          "moduleId": "M12",
+          "order": 9,
+          "type": "reference-category",
+          "titles": {
+            "en": "Constraints",
+            "pt-BR": "Restrições",
+            "es": "Restricciones"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 6 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 6 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 6 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/constraints/README.md",
+            "pt-BR": "reference/constraints/README.pt-BR.md",
+            "es": "reference/constraints/README.es.md"
+          },
+          "targetOperations": 6
+        },
+        {
+          "id": "m12.modification-transactions",
+          "moduleId": "M12",
+          "order": 10,
+          "type": "reference-category",
+          "titles": {
+            "en": "Modification & Transactions",
+            "pt-BR": "Modificação e transações",
+            "es": "Modificación y transacciones"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 10 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 10 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 10 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/modification-transactions/README.md",
+            "pt-BR": "reference/modification-transactions/README.pt-BR.md",
+            "es": "reference/modification-transactions/README.es.md"
+          },
+          "targetOperations": 10
+        },
+        {
+          "id": "m12.indexes-performance",
+          "moduleId": "M12",
+          "order": 11,
+          "type": "reference-category",
+          "titles": {
+            "en": "Indexes & Performance",
+            "pt-BR": "Índices e desempenho",
+            "es": "Índices y rendimiento"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 6 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 6 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 6 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/indexes-performance/README.md",
+            "pt-BR": "reference/indexes-performance/README.pt-BR.md",
+            "es": "reference/indexes-performance/README.es.md"
+          },
+          "targetOperations": 6
+        },
+        {
+          "id": "m12.security-administration",
+          "moduleId": "M12",
+          "order": 12,
+          "type": "reference-category",
+          "titles": {
+            "en": "Security & Administration",
+            "pt-BR": "Segurança e administração",
+            "es": "Seguridad y administración"
+          },
+          "objectives": {
+            "en": [
+              "Compare intent, syntax, effect and dialect support for 6 logical operations"
+            ],
+            "pt-BR": [
+              "Comparar intenção, sintaxe, efeito e suporte por dialeto de 6 operações lógicas"
+            ],
+            "es": [
+              "Comparar intención, sintaxis, efecto y soporte por dialecto de 6 operaciones lógicas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/security-administration/README.md",
+            "pt-BR": "reference/security-administration/README.pt-BR.md",
+            "es": "reference/security-administration/README.es.md"
+          },
+          "targetOperations": 6
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "order": 14,
+      "titles": {
+        "en": "Practice & Technical Interviews",
+        "pt-BR": "Prática e entrevistas técnicas",
+        "es": "Práctica y entrevistas técnicas"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m13.quiz-junior",
+          "moduleId": "M13",
+          "order": 1,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior quizzes",
+            "pt-BR": "Quizzes Junior",
+            "es": "Quizzes Junior"
+          },
+          "objectives": {
+            "en": [
+              "Check Junior-level concepts with 64 deterministic quizzes"
+            ],
+            "pt-BR": [
+              "Verificar conceitos de nível Junior com 64 quizzes determinísticos"
+            ],
+            "es": [
+              "Verificar conceptos de nivel Junior con 64 quizzes deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/junior/README.md",
+            "pt-BR": "quizzes/junior/README.pt-BR.md",
+            "es": "quizzes/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m13.quiz-mid",
+          "moduleId": "M13",
+          "order": 2,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level quizzes",
+            "pt-BR": "Quizzes Mid-level",
+            "es": "Quizzes Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Check Mid-level concepts with 64 deterministic quizzes"
+            ],
+            "pt-BR": [
+              "Verificar conceitos de nível Mid-level com 64 quizzes determinísticos"
+            ],
+            "es": [
+              "Verificar conceptos de nivel Mid-level con 64 quizzes deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/mid/README.md",
+            "pt-BR": "quizzes/mid/README.pt-BR.md",
+            "es": "quizzes/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m13.quiz-senior",
+          "moduleId": "M13",
+          "order": 3,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior quizzes",
+            "pt-BR": "Quizzes Senior",
+            "es": "Quizzes Senior"
+          },
+          "objectives": {
+            "en": [
+              "Check Senior-level concepts with 32 deterministic quizzes"
+            ],
+            "pt-BR": [
+              "Verificar conceitos de nível Senior com 32 quizzes determinísticos"
+            ],
+            "es": [
+              "Verificar conceptos de nivel Senior con 32 quizzes deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/senior/README.md",
+            "pt-BR": "quizzes/senior/README.pt-BR.md",
+            "es": "quizzes/senior/README.es.md"
+          }
+        },
+        {
+          "id": "m13.exercises",
+          "moduleId": "M13",
+          "order": 4,
+          "type": "assessment",
+          "titles": {
+            "en": "SQL exercises",
+            "pt-BR": "Exercícios SQL",
+            "es": "Ejercicios SQL"
+          },
+          "objectives": {
+            "en": [
+              "Solve 30 SQL exercises graded by deterministic result comparison"
+            ],
+            "pt-BR": [
+              "Resolver 30 exercícios SQL corrigidos por comparação determinística de resultados"
+            ],
+            "es": [
+              "Resolver 30 ejercicios SQL corregidos por comparación determinista de resultados"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "exercises/README.md",
+            "pt-BR": "exercises/README.pt-BR.md",
+            "es": "exercises/README.es.md"
+          }
+        },
+        {
+          "id": "m13.technical-questions",
+          "moduleId": "M13",
+          "order": 5,
+          "type": "assessment",
+          "titles": {
+            "en": "Technical interview questions",
+            "pt-BR": "Perguntas de entrevista técnica",
+            "es": "Preguntas de entrevista técnica"
+          },
+          "objectives": {
+            "en": [
+              "Prepare answers to 60 technical questions with human rubrics"
+            ],
+            "pt-BR": [
+              "Preparar respostas para 60 perguntas técnicas com rubricas humanas"
+            ],
+            "es": [
+              "Preparar respuestas para 60 preguntas técnicas con rúbricas humanas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/questions/README.md",
+            "pt-BR": "interviews/questions/README.pt-BR.md",
+            "es": "interviews/questions/README.es.md"
+          }
+        },
+        {
+          "id": "m13.mock-junior",
+          "moduleId": "M13",
+          "order": 6,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior mock interview",
+            "pt-BR": "Simulado Junior",
+            "es": "Simulacro Junior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 30-minute Junior mock interview with self-assessment"
+            ],
+            "pt-BR": [
+              "Concluir um simulado Junior de 30 minutos com autoavaliação"
+            ],
+            "es": [
+              "Completar un simulacro Junior de 30 minutos con autoevaluación"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/junior/README.md",
+            "pt-BR": "interviews/mocks/junior/README.pt-BR.md",
+            "es": "interviews/mocks/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m13.mock-mid",
+          "moduleId": "M13",
+          "order": 7,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level mock interview",
+            "pt-BR": "Simulado Mid-level",
+            "es": "Simulacro Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 45-minute Mid-level mock interview with self-assessment"
+            ],
+            "pt-BR": [
+              "Concluir um simulado Mid-level de 45 minutos com autoavaliação"
+            ],
+            "es": [
+              "Completar un simulacro Mid-level de 45 minutos con autoevaluación"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/mid/README.md",
+            "pt-BR": "interviews/mocks/mid/README.pt-BR.md",
+            "es": "interviews/mocks/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m13.mock-senior",
+          "moduleId": "M13",
+          "order": 8,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior mock interview",
+            "pt-BR": "Simulado Senior",
+            "es": "Simulacro Senior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 60-minute Senior mock interview with self-assessment"
+            ],
+            "pt-BR": [
+              "Concluir um simulado Senior de 60 minutos com autoavaliação"
+            ],
+            "es": [
+              "Completar un simulacro Senior de 60 minutos con autoevaluación"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/senior/README.md",
+            "pt-BR": "interviews/mocks/senior/README.pt-BR.md",
+            "es": "interviews/mocks/senior/README.es.md"
+          }
+        }
+      ]
+    }
+  ]
+}

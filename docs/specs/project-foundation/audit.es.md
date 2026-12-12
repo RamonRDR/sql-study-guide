@@ -10,3 +10,13 @@ Base verificada el 2026-12-12: pública, MIT, commit raíz de main con autoría 
 - Profile: Extended
 
 El bootstrap usa la biblioteca estándar de Python solo para mantenedores. Las sentencias de smoke en CI son fijas y se ejecutan en bases desechables: SQLite en memoria en Ubuntu, Windows y macOS; PostgreSQL dentro de una transacción revertida con tabla temporal solo en Ubuntu. PostgreSQL en Windows y macOS, otras versiones de los motores y los entornos de los estudiantes no están certificados.
+
+## Cierre de 01B
+
+PR #1 integrado por squash autorizado: main `d3459f1cc7ae2e2d2f43b85e461c7a043e867dc2`, tree `c50bf908add6d3d490bebd4b013085500da68dd5`, parent `5bd6d9d`, autoría noreply del mantenedor, firma verificada. Codex Review sin hallazgos en el HEAD final exacto; CI-01B.01 (aserción de ruta en Windows) corregido y cerrado antes del merge. CI post-merge con 4/4 jobs aprobados. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/1#issuecomment-7641759744) · [Cierre](https://github.com/RamonRDR/sql-study-guide/pull/1#issuecomment-7641839065) · [CI post-merge](https://github.com/RamonRDR/sql-study-guide/actions/runs/48916240695).
+
+OBS-01B.01: el PostgreSQL preinstalado en el runner Ubuntu es 18.7, por lo que 01B no demostró el mínimo 16. Resolución propuesta en 01D: contenedor de servicio `postgres:16.16` fijado por digest, con verificación exacta de la versión major, manteniendo el servidor preinstalado como dato adicional. Se cierra solo tras la evidencia de CI del PR #2.
+
+## Readback del ruleset (01C)
+
+Ruleset `main protection` (id 29338509), leído el 2026-12-12: activo, objetivo rama por defecto, lista de bypass vacía; bloquea eliminación y actualizaciones non-fast-forward; exige historial lineal y pull requests (0 aprobaciones, resolución de conversaciones, solo squash); checks obligatorios estrictos `Repository Quality (ubuntu-latest)`, `Repository Quality (windows-latest)`, `Repository Quality (macos-latest)` y `PostgreSQL Smoke (ubuntu-latest)` de GitHub Actions. La configuración de permisos de Actions sigue sin poder leerse por la ruta de API de esta sesión; confirmación del mantenedor pendiente.
