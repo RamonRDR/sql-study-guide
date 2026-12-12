@@ -12,16 +12,18 @@ El smoke del M00 carga el dataset dos veces (la recreación debe ser idempotente
 
 ## Criterios de aceptación
 
-- [ ] AC-02.01 · Cierre del Sprint 01 registrado y gobernanza sin cambios
-- [ ] AC-02.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-02.03 · Contrato 0.2.0: estado de publicación de la guía y de las entradas
-- [ ] AC-02.04 · Exactamente ocho lecciones del M00, 24 archivos localizados
-- [ ] AC-02.05 · Estructura controlada de las lecciones y navegación validadas
-- [ ] AC-02.06 · 122 IDs, rutas y dependencias preservados; 114 entradas planificadas
-- [ ] AC-02.07 · Dataset ficticio de inventario portable entre SQLite y PostgreSQL
-- [ ] AC-02.08 · Los ejemplos publicados coinciden con el smoke fijo en ambos motores
-- [ ] AC-02.09 · Práctica desechable, sin datos reales ni credenciales
-- [ ] AC-02.10 · Pruebas negativas de publicación y contrato
-- [ ] AC-02.11 · Tres runners y job PostgreSQL aprobados con logs reales
-- [ ] AC-02.12 · Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-02.13 · Squash autorizado y cierre post-merge
+- [x] AC-02.01 · Cierre del Sprint 01 registrado y gobernanza sin cambios
+- [x] AC-02.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-02.03 · Contrato 0.2.0: estado de publicación de la guía y de las entradas
+- [x] AC-02.04 · Exactamente ocho lecciones del M00, 24 archivos localizados
+- [x] AC-02.05 · Estructura controlada de las lecciones y navegación validadas
+- [x] AC-02.06 · 122 IDs, rutas y dependencias preservados; 114 entradas planificadas
+- [x] AC-02.07 · Dataset ficticio de inventario portable entre SQLite y PostgreSQL
+- [x] AC-02.08 · Los ejemplos publicados coinciden con el smoke fijo en ambos motores
+- [x] AC-02.09 · Práctica desechable, sin datos reales ni credenciales
+- [x] AC-02.10 · Pruebas negativas de publicación y contrato
+- [x] AC-02.11 · Tres runners y job PostgreSQL aprobados con logs reales
+- [x] AC-02.12 · Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-02.13 · Squash autorizado y cierre post-merge
+
+Sprint 02 cerrado, 13/13 aceptados. 2026-12-12 · main `07494f7ece75eca1f5b977294f9d609eae897fbb` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642603523) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759).

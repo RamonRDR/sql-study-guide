@@ -24,3 +24,11 @@ Ruleset `main protection` (id 29338509), read back 2026-12-12: active, target de
 ## 01D closure
 
 PR #2 merged by authorized squash: main `820134ecc2272993a36a13c54e76065f7b77dfeb`, tree `ecb9e621334c1af78e258c965507f67c51ca02be` (identical to the audited HEAD `32e0792`), parent `d3459f1`, verified signature. Codex Review without findings on the exact HEAD; no open findings. Post-merge CI 4/4 passed. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642332097) · [Closure](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642349682) · [Post-merge CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48919185631).
+
+## Actions settings confirmation
+
+Maintainer screenshots, 2026-12-12: workflow permissions set to read repository contents and packages; GitHub Actions cannot create or approve pull requests; actions must be pinned to a full-length commit SHA (enabled after review; [main CI re-run](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759) passed 4/4 with the rule active). Fork pull request workflows require approval for first-time contributors. The earlier pending confirmation is closed.
+
+## Sprint 02 closure
+
+Sprint 02 closed, 13/13 accepted. 2026-12-12 · main `07494f7ece75eca1f5b977294f9d609eae897fbb` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642603523) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759). Squash of the audited HEAD `b7d04ed`; tree `9858d10cc6f03eab2b4cc036204d509d926f048b`, parent `820134e`, verified signature; Codex Review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642568651).

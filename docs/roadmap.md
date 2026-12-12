@@ -4,8 +4,8 @@
 
 - 00 · Discovery & Planning: approved
 - 01 · Project Foundation & Governance: closed
-- 02 · Getting Started & Foundations: candidate, gates pending
-- 03 · Relational Model & Data Types: planned
+- 02 · Getting Started & Foundations: closed
+- 03 · Relational Model & Data Types: candidate, gates pending
 - 04 · Single-Table Queries: planned
 - 05 · Aggregation & Grouping: planned
 - 06 · Joins & Set Operations: planned
@@ -29,3 +29,5 @@
 Sprint 00 discovery approved on 2026-12-12; scope of sprints 00–22 approved in batch, squash authorized per PR. Integration after release requires separate approval.
 
 Sprint 01 (01A–01D) closed, 24/24 accepted. 2026-12-12 · main `820134ecc2272993a36a13c54e76065f7b77dfeb` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642349682) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48919185631).
+
+Sprint 02 closed, 13/13 accepted. 2026-12-12 · main `07494f7ece75eca1f5b977294f9d609eae897fbb` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642603523) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759).
