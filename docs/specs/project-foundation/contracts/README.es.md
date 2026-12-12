@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Estado: 0.1.0 aceptado en el Sprint 01D (PR #2); 0.2.0 propuesto en el Sprint 02. Sin integración activa. Las secciones 1–8 mantienen el diseño 0.1.0; los cambios 0.2.0 de abajo prevalecen donde difieran.
+Estado: 0.1.0 aceptado en el Sprint 01D (PR #2); 0.2.0 aceptado en el Sprint 02 (PR #3); sin cambios en el Sprint 03. Sin integración activa. Las secciones 1–8 mantienen el diseño 0.1.0; los cambios 0.2.0 de abajo prevalecen donde difieran.
 
 ## 1. Manifest del currículo
 Inventario planificado canónico: [manifest](../../../../curriculum/manifest.json) y [schema](../../../../schemas/curriculum-manifest.schema.json). IDs de módulo M00–M13, IDs estables de entrada `mNN.slug-semantico` (reemplaza el formato `SQL-Mnn-nn` esbozado en el discovery del Sprint 00), órdenes explícitos desde uno. Los IDs son independientes de los títulos traducidos; cambiar un ID exige una migración revisada. El orden de las entradas es de navegación, no una afirmación de que toda entrada anterior sea obligatoria. Los prerrequisitos de módulo son dependencias mínimas; los de las entradas son IDs anteriores explícitos, pueden cruzar módulos y no pueden formar ciclos. Títulos y listas de objetivos exigen en, pt-BR y es. Dificultad y seniority recomendada son campos independientes. 14 módulos, 122 entradas: 94 lecciones (M00–M10), 8 proyectos (M11), 12 categorías de referencia (M12), 8 entradas de evaluación (M13). Las rutas planificadas están reservadas, no son documentos existentes; el 01D no entrega placeholders ni lecciones. El schema 0.1.0 solo acepta el estado planificado; se requiere una evolución revisada antes de materializar lecciones.

@@ -24,3 +24,11 @@ Ruleset `main protection` (id 29338509), lido em 2026-12-12: ativo, alvo branch 
 ## Encerramento da 01D
 
 PR #2 integrado por squash autorizado: main `820134ecc2272993a36a13c54e76065f7b77dfeb`, tree `ecb9e621334c1af78e258c965507f67c51ca02be` (idêntica ao HEAD auditado `32e0792`), parent `d3459f1`, assinatura verificada. Codex Review sem achados no HEAD exato; nenhum achado aberto. CI pós-merge 4/4 aprovado. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642332097) · [Encerramento](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642349682) · [CI pós-merge](https://github.com/RamonRDR/sql-study-guide/actions/runs/48919185631).
+
+## Confirmação das configurações do Actions
+
+Capturas de tela do mantenedor, 2026-12-12: permissões de workflow em leitura de conteúdo e pacotes do repositório; o GitHub Actions não pode criar nem aprovar pull requests; actions precisam estar fixadas pelo SHA completo do commit (ativado após revisão; a [nova execução do CI da main](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759) passou 4/4 com a regra ativa). Workflows de pull requests de forks exigem aprovação para quem contribui pela primeira vez. A confirmação pendente anterior está encerrada.
+
+## Encerramento da Sprint 02
+
+Sprint 02 encerrada, 13/13 aceitos. 2026-12-12 · main `07494f7ece75eca1f5b977294f9d609eae897fbb` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642603523) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759). Squash do HEAD auditado `b7d04ed`; tree `9858d10cc6f03eab2b4cc036204d509d926f048b`, parent `820134e`, assinatura verificada; Codex Review sem achados. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642568651).
