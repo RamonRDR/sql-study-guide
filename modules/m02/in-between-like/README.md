@@ -14,7 +14,7 @@ Filter with IN, BETWEEN, LIKE and case-insensitive matching per dialect
 
 IN tests membership in a list of values and replaces a chain of OR equalities. BETWEEN tests an inclusive range: both limits belong to the result. LIKE matches text patterns: the percent sign stands for any sequence of characters and the underscore for exactly one character.
 
-Case sensitivity differs by dialect. In SQLite, LIKE ignores case for ASCII letters by default; in PostgreSQL, LIKE is case-sensitive and ILIKE ignores case. To write a portable case-insensitive match, apply lower to the column and compare with a lowercase pattern.
+Case sensitivity differs by dialect. In SQLite, LIKE ignores case for ASCII letters by default; in PostgreSQL, LIKE is case-sensitive and ILIKE ignores case. For a portable case-insensitive match on ASCII text, apply lower to the column and compare with a lowercase pattern. Stock SQLite lower and LIKE only fold ASCII letters, so lower('ÁRVORE') LIKE 'árvore' is false there; Unicode-aware matching depends on the engine: SQLite needs an extension such as ICU, while PostgreSQL lower and ILIKE follow the database encoding and locale.
 
 ## Examples
 
@@ -52,7 +52,7 @@ Find products whose sku has exactly three letters, a hyphen and the digits 00 fo
 
 ## Summary
 
-IN tests lists, BETWEEN inclusive ranges and LIKE patterns; case-insensitive matching differs by dialect, and lower makes it portable.
+IN tests lists, BETWEEN inclusive ranges and LIKE patterns; case-insensitive matching differs by dialect, and lower makes it portable for ASCII text only.
 
 ## Navigation
 

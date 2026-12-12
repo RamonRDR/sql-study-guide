@@ -14,7 +14,7 @@ Filtrar com IN, BETWEEN, LIKE e comparação sem distinção de maiúsculas por 
 
 IN testa se um valor pertence a uma lista e substitui uma sequência de igualdades com OR. BETWEEN testa um intervalo inclusivo: os dois limites fazem parte do resultado. LIKE compara padrões de texto: o sinal de porcentagem representa qualquer sequência de caracteres e o sublinhado exatamente um caractere.
 
-A diferenciação de maiúsculas muda por dialeto. No SQLite, LIKE ignora maiúsculas em letras ASCII por padrão; no PostgreSQL, LIKE diferencia maiúsculas e ILIKE as ignora. Para uma comparação portável sem diferenciar maiúsculas, aplique lower à coluna e compare com um padrão em minúsculas.
+A diferenciação de maiúsculas muda por dialeto. No SQLite, LIKE ignora maiúsculas em letras ASCII por padrão; no PostgreSQL, LIKE diferencia maiúsculas e ILIKE as ignora. Para uma comparação portável sem diferenciar maiúsculas em texto ASCII, aplique lower à coluna e compare com um padrão em minúsculas. No SQLite padrão, lower e LIKE só convertem letras ASCII, então lower('ÁRVORE') LIKE 'árvore' é falso; comparação com Unicode depende do motor: o SQLite precisa de uma extensão como a ICU, enquanto lower e ILIKE do PostgreSQL seguem a codificação e o locale do banco.
 
 ## Exemplos
 
@@ -52,7 +52,7 @@ Encontre produtos cujo sku tem exatamente três letras, um hífen e os dígitos 
 
 ## Resumo
 
-IN testa listas, BETWEEN intervalos inclusivos e LIKE padrões; a comparação sem diferenciar maiúsculas muda por dialeto, e lower a torna portável.
+IN testa listas, BETWEEN intervalos inclusivos e LIKE padrões; a comparação sem diferenciar maiúsculas muda por dialeto, e lower a torna portável apenas para texto ASCII.
 
 ## Navegação
 
