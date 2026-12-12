@@ -1,17 +1,21 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/RamonRDR/sql-study-guide/blob/main/schemas/curriculum-manifest.schema.json",
-  "title": "SQL Study Guide planned curriculum manifest 0.1.0",
+  "title": "SQL Study Guide curriculum manifest 0.2.0",
   "type": "object",
   "properties": {
     "schemaVersion": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "guideId": {
       "const": "sql-study-guide"
     },
     "status": {
-      "const": "planned"
+      "enum": [
+        "planned",
+        "in-progress",
+        "published"
+      ]
     },
     "locales": {
       "const": [
@@ -254,7 +258,10 @@
                   ]
                 },
                 "status": {
-                  "const": "planned"
+                  "enum": [
+                    "planned",
+                    "published"
+                  ]
                 },
                 "localizedPaths": {
                   "type": "object",

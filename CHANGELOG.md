@@ -6,3 +6,4 @@
 
 - Proposed Sprint 01B foundation documents, repository configuration and bootstrap quality checks (SQLite and PostgreSQL smoke). No release or tag created.
 - Proposed Sprint 01D planned curriculum manifest (14 modules, 122 entries, Extended inventory), schema, curriculum validator with negative fixtures, preliminary contracts and a digest-pinned PostgreSQL 16 CI smoke with an exact-major check. No lessons published.
+- Proposed Sprint 02: eight M00 lessons in English, Portuguese and Spanish, the fictional inventory dataset v1.0.0 for SQLite and PostgreSQL, curriculum contract 0.2.0 and a fixed M00 smoke on both engines. No release or tag created.

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Status: 0.1.0 proposed in Sprint 01D (PR #2); accepted only after review, audit and authorized squash. No active integration.
+Status: 0.1.0 accepted in Sprint 01D (PR #2); 0.2.0 proposed in Sprint 02. No active integration. Sections 1–8 keep the 0.1.0 design; the 0.2.0 changes below take precedence where they differ.
 
 ## 1. Curriculum manifest
 Canonical planned inventory: [manifest](../../../../curriculum/manifest.json) and [schema](../../../../schemas/curriculum-manifest.schema.json). Module IDs M00–M13, stable entry IDs `mNN.semantic-slug` (this replaces the `SQL-Mnn-nn` format sketched in the Sprint 00 discovery), explicit one-based orders. IDs are independent of translated titles; changing an ID requires a reviewed migration. Entry order is navigation order, not a claim that every earlier entry is required. Module prerequisites are minimum module-level dependencies; entry prerequisites are explicit earlier entry IDs, may cross modules and cannot form cycles. Titles and objective arrays require en, pt-BR and es. Difficulty and recommended seniority are independent fields. 14 modules, 122 entries: 94 lessons (M00–M10), 8 projects (M11), 12 reference categories (M12), 8 assessment entries (M13). Planned paths are reserved, not existing documents; no placeholders or lessons ship in 01D. Schema 0.1.0 accepts the planned status only; a reviewed evolution is required before lessons are materialized.
@@ -30,3 +30,7 @@ Independent trusted consumer, versioned contract and exact approved pin/lock; st
 
 ## Verification
 The three runner jobs add the curriculum contract step and all tests; the PostgreSQL job adds the pinned 16.x smoke. Negative fixtures are synthetic mutation cases, not published curriculum. Review on exact HEAD, separate audit, explicit squash authorization, post-merge verification. No closure before evidence.
+
+## Contract evolution 0.2.0
+
+Guide status is planned with zero published entries, in-progress with some, published with all; entry status is planned or published. A published entry requires exact, tracked, regular, nonempty UTF-8 files for the three locales; a published lesson also requires the controlled structure described in the [Sprint 02 specification](../../getting-started/README.md): title, locale row, ten isolated localized sections, objectives matching the manifest and one navigation row. Planned paths must remain absent, including case-insensitive collisions. Published entries may only depend on published entries. IDs, paths, dependencies and the Extended inventory are unchanged. The practice dataset v1.0.0 ships in `dataset/inventory/`; later changes require a reviewed version bump. Published describes repository availability, not a release.

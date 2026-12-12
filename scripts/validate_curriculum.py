@@ -1,7 +1,9 @@
-"""Stdlib-only validation of the planned curriculum contract (not a runtime consumer)."""
+"""Stdlib-only curriculum and localized lesson validation (not a runtime consumer)."""
+import html
 import json
 import re
 import sys
+import posixpath
 
 from scripts.validate import ROOT, tracked_regular_files
 
@@ -133,7 +135,142 @@ def path_prefixes(paths):
     return {parent for path in paths for parent in ancestors(path)}
 
 
-def validate_manifest(manifest, schema, tracked_paths=()):
+LESSON_SECTIONS = {
+    "en": ("Objective", "Prerequisites", "Concepts", "Examples", "Expected results",
+           "Common errors", "Safety", "Guided activity", "Summary", "Navigation"),
+    "pt-BR": ("Objetivo", "Pré-requisitos", "Conceitos", "Exemplos", "Resultados esperados",
+              "Erros comuns", "Segurança", "Atividade guiada", "Resumo", "Navegação"),
+    "es": ("Objetivo", "Prerrequisitos", "Conceptos", "Ejemplos", "Resultados esperados",
+           "Errores comunes", "Seguridad", "Actividad guiada", "Resumen", "Navegación"),
+}
+GUIDE_READMES = {"en": "README.md", "pt-BR": "docs/localized/README.pt-BR.md",
+                 "es": "docs/localized/README.es.md"}
+
+
+# A controlled lesson template, not a general Markdown renderer. Keep
+# navigation in standalone, plain link rows. No raw HTML, block quotes,
+# indented blocks or reference definitions outside fenced code examples.
+PLAIN_LINK = re.compile(r"\[([^\[\]<>\\\x60\r\n]+)\]\(([^()\s<>\\\x60]+)\)")
+FENCE = re.compile(r"^(\x60{3,}|~{3,})(.*)$")
+INLINE = re.compile(r"(?<!\x60)(\x60+)(?!\x60)(.*?)(?<!\x60)\1(?!\x60)")
+
+
+# Match semicolon-terminated character references in the controlled subset.
+# Decode once, after stripping structural markup, as rendered text rather
+# than re-interpreting decoded characters as Markdown syntax.
+ENTITY = re.compile(r"&(?:#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});")
+EMPTY_LIST_PREFIX = re.compile(r"^(?:(?:[0-9]{1,9}[.)]|[-+*])(?:[ \t]+|$))+")
+TASK_PREFIX = re.compile(r"^\[[ xX]\](?:[ \t]+|$)")
+UNSUPPORTED_LINE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u2028\u2029]")
+# These Unicode letters are blank Hangul filler glyphs, not readable labels.
+BLANK_LETTERS = frozenset("\u115f\u1160\u3164\uffa0")
+
+
+def readable_text(text):
+    decoded = ENTITY.sub(lambda match: html.unescape(match[0]), text)
+    return any(c.isalnum() and c not in BLANK_LETTERS for c in decoded)
+
+
+def plain_link_row(line, expected):
+    parts = line.split(" · ")
+    matches = [PLAIN_LINK.fullmatch(part) for part in parts]
+    return (all(match and readable_text(match[1]) for match in matches)
+            and [match[2] for match in matches] == expected)
+
+
+def visible_prose(line):
+    # Inline code is supplementary, not a substitute for required prose.
+    return INLINE.sub("", line)
+
+
+def meaningful_prose(line):
+    text = visible_prose(line)
+    # Image markup and link destinations are not prose; link labels are.
+    text = re.sub(r"!\[[^\]\n]*\]\([^)]+\)", "", text)
+    text = re.sub(r"\[([^\]\n]*)\]\([^)]+\)", r"\1", text)
+    # An empty list/task marker is structural syntax, not visible prose.
+    # Strip markers before decoding entities to avoid treating an encoded
+    # literal number as a list marker.
+    if EMPTY_LIST_PREFIX.match(text):
+        text = EMPTY_LIST_PREFIX.sub("", text, count=1)
+        text = TASK_PREFIX.sub("", text, count=1)
+    return readable_text(text)
+
+
+def lesson_errors(entry, locale, content, neighbors):
+    path = entry["localizedPaths"][locale]
+    if not isinstance(content, str) or not content.strip():
+        return [path + ": empty or unreadable lesson"]
+    errors = []
+    # Preserve physical Markdown lines. Python splitlines() also treats
+    # Unicode separators and several control characters as line breaks.
+    content = content.replace("\r\n", "\n")
+    if UNSUPPORTED_LINE.search(content):
+        return [path + ": unsupported lesson line separator or control"]
+    lines = content.split("\n")
+    if lines[0] != "# " + entry["titles"][locale]:
+        errors.append(path + ": lesson title mismatch")
+    expected = LESSON_SECTIONS[locale]
+    folder = posixpath.dirname(path)
+    locale_targets = [posixpath.relpath(entry["localizedPaths"][loc], folder)
+                      for loc in LOCALES]
+    nav_targets = [posixpath.relpath(GUIDE_READMES[locale], folder)]
+    nav_targets.extend(posixpath.relpath(e["localizedPaths"][locale], folder)
+                       for e in neighbors)
+    # Require an isolated, exact locale row immediately after the title.
+    if (len(lines) < 5 or lines[1] or lines[3]
+            or not plain_link_row(lines[2], locale_targets)):
+        errors.append(path + ": missing lesson locale navigation")
+    sections = []
+    bodies = {}
+    current = None
+    fence = None
+    for index, line in enumerate(lines[4:], 4):
+        marker = FENCE.fullmatch(line)
+        if fence:
+            if re.fullmatch(re.escape(fence[0]) + "{" + str(len(fence)) + ",} *", line):
+                fence = None
+            continue
+        if marker:
+            opening, info = marker.groups()
+            if (index == 0 or lines[index - 1].strip() or
+                    (opening[0] == "\x60" and "\x60" in info)):
+                errors.append(path + ": invalid lesson code fence")
+            fence = opening
+            # Do not count code as an objective, a heading, or prose.
+            continue
+        if not line.strip():
+            continue
+        visible = visible_prose(line)
+        if (line[0].isspace() or line.startswith(">") or
+                "<" in visible or "\x60" in visible or "\\" in visible or
+                re.match(r"^\[[^\]]+\]:", line)):
+            errors.append(path + ": unsupported lesson markup")
+            continue
+        if line.startswith("## "):
+            if lines[index - 1].strip() or index + 1 >= len(lines) or lines[index + 1].strip():
+                errors.append(path + ": lesson heading must be isolated")
+            current = line[3:]
+            sections.append(current)
+            bodies[current] = []
+        elif line.startswith("#") or current is None:
+            errors.append(path + ": unexpected lesson heading or preamble")
+        else:
+            bodies[current].append(line)
+    if fence or tuple(sections) != expected or any(
+            not any(meaningful_prose(line) for line in bodies.get(heading, []))
+            for heading in expected):
+        errors.append(path + ": lesson sections missing, empty or out of order")
+    objective = bodies.get(expected[0], [])
+    if objective != entry["objectives"][locale] or any(visible_prose(line) != line for line in objective):
+        errors.append(path + ": lesson objective mismatch")
+    nav = bodies.get(expected[-1], [])
+    if len(nav) != 1 or not plain_link_row(nav[0], nav_targets):
+        errors.append(path + ": missing lesson navigation")
+    return errors
+
+
+def validate_manifest(manifest, schema, tracked_paths=(), contents=None):
     errors = schema_errors(manifest, schema)
     if errors:
         return errors
@@ -152,10 +289,20 @@ def validate_manifest(manifest, schema, tracked_paths=()):
     ids = [e["id"] for e in entries]
     if len(entries) != TOTAL_ENTRIES or len(set(ids)) != len(ids):
         errors.append("entry count or duplicate ID")
+    published = [e for e in entries if e["status"] == "published"]
+    expected_status = "planned" if not published else "published" if len(published) == len(entries) else "in-progress"
+    if manifest["status"] != expected_status:
+        errors.append("guide status mismatch")
+    published_ids = {e["id"] for e in published}
+    contents = {} if contents is None else contents
     seen_modules = set()
     seen_entries = set()
     paths = set()
-    tracked = {path.casefold() for path in tracked_paths}
+    tracked_names = set(tracked_paths)
+    tracked_by_fold = {}
+    for name in tracked_names:
+        tracked_by_fold.setdefault(name.casefold(), set()).add(name)
+    tracked = set(tracked_by_fold)
     tracked_directories = path_prefixes(tracked)
     planned_directories = set()
     reference_total = 0
@@ -181,6 +328,8 @@ def validate_manifest(manifest, schema, tracked_paths=()):
             if not set(entry["prerequisites"]) <= seen_entries:
                 errors.append(eid + ": unknown, self or forward entry dependency (cycle forbidden)")
             seen_entries.add(eid)
+            if entry["status"] == "published" and not set(entry["prerequisites"]) <= published_ids:
+                errors.append(eid + ": unpublished prerequisite")
             if any(not entry["titles"][loc].strip() or
                    any(not objective.strip() for objective in entry["objectives"][loc])
                    for loc in LOCALES):
@@ -216,8 +365,20 @@ def validate_manifest(manifest, schema, tracked_paths=()):
                     errors.append(eid + ": duplicate localized path")
                 if parents & paths or folded in planned_directories:
                     errors.append(eid + ": planned file/directory conflict: " + path)
-                if folded in tracked:
-                    errors.append(eid + ": planned path already tracked (case-insensitive): " + path)
+                if entry["status"] == "planned":
+                    if folded in tracked:
+                        errors.append(eid + ": planned path already tracked (case-insensitive): " + path)
+                else:
+                    if path not in tracked_names:
+                        errors.append(eid + ": published path missing or wrong case: " + path)
+                    elif tracked_by_fold[folded] != {path}:
+                        errors.append(eid + ": published path case collision: " + path)
+                    elif entry["type"] == "lesson":
+                        neighbors = [e for e in module["entries"][max(0, j-1):j+2]
+                                     if e is not entry and e["status"] == "published"]
+                        errors.extend(lesson_errors(entry, locale, contents.get(path), neighbors))
+                    elif not isinstance(contents.get(path), str) or not contents[path].strip():
+                        errors.append(eid + ": empty published file: " + path)
                 if parents & tracked or folded in tracked_directories:
                     errors.append(eid + ": tracked file/directory conflict: " + path)
                 paths.add(folded)
@@ -236,7 +397,9 @@ def validate_repository(root=ROOT):
     try:
         manifest = parse_json(paths[MANIFEST].read_text(encoding="utf-8"))
         schema = parse_json(paths[SCHEMA].read_text(encoding="utf-8"))
-        return validate_manifest(manifest, schema, paths)
+        contents = {name: path.read_bytes().decode("utf-8") for name, path in paths.items()
+                    if name.endswith(".md")}
+        return validate_manifest(manifest, schema, paths, contents)
     except (ValueError, OSError, KeyError, TypeError, IndexError, re.error) as exc:
         return ["curriculum contract error: " + str(exc)]
 
@@ -245,5 +408,5 @@ if __name__ == "__main__":
     errors = validate_repository()
     for error in errors:
         print(error, file=sys.stderr)
-    print(f"Curriculum: {0 if errors else len(COUNTS)} modules; {0 if errors else TOTAL_ENTRIES} planned entries; {len(errors)} errors.")
+    print(f"Curriculum: {0 if errors else len(COUNTS)} modules; {0 if errors else TOTAL_ENTRIES} entries; {len(errors)} errors.")
     raise SystemExit(bool(errors))
