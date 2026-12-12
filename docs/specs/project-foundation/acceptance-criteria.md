@@ -2,7 +2,7 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-01A, 01B (PR #1) and 01C (ruleset readback) evidence recorded; 01D criteria pending until verified. Do not equate a file or green CI with final acceptance.
+Sprint 01 (01A–01D) closed, 24/24 accepted. 2026-12-12 · main `820134ecc2272993a36a13c54e76065f7b77dfeb` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642349682) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48919185631). Do not equate a file or green CI with final acceptance.
 
 - [x] AC-01.01 · Public repository and correct slug
 - [x] AC-01.02 · MIT license and main branch
@@ -23,8 +23,8 @@
 - [x] AC-01.17 · Ruleset and strict checks verified
 - [x] AC-01.18 · Squash-only and other protections
 - [x] AC-01.19 · Post-merge gates passed
-- [ ] AC-01.20 · Manifest with 14 modules and 122 planned entries
-- [ ] AC-01.21 · Curriculum IDs, objectives and prerequisites
-- [ ] AC-01.22 · Extended profile and target inventory
-- [ ] AC-01.23 · Preliminary contracts, dataset and execution boundaries
-- [ ] AC-01.24 · Final audit and authorized closure
+- [x] AC-01.20 · Manifest with 14 modules and 122 planned entries
+- [x] AC-01.21 · Curriculum IDs, objectives and prerequisites
+- [x] AC-01.22 · Extended profile and target inventory
+- [x] AC-01.23 · Preliminary contracts, dataset and execution boundaries
+- [x] AC-01.24 · Final audit and authorized closure

@@ -15,8 +15,12 @@ O bootstrap usa a biblioteca padrão do Python apenas para mantenedores. Os coma
 
 PR #1 integrado por squash autorizado: main `d3459f1cc7ae2e2d2f43b85e461c7a043e867dc2`, tree `c50bf908add6d3d490bebd4b013085500da68dd5`, parent `5bd6d9d`, autoria noreply do mantenedor, assinatura verificada. Codex Review sem achados no HEAD final exato; CI-01B.01 (asserção de caminho no Windows) corrigido e encerrado antes do merge. CI pós-merge com 4/4 jobs aprovados. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/1#issuecomment-7641759744) · [Encerramento](https://github.com/RamonRDR/sql-study-guide/pull/1#issuecomment-7641839065) · [CI pós-merge](https://github.com/RamonRDR/sql-study-guide/actions/runs/48916240695).
 
-OBS-01B.01: o PostgreSQL pré-instalado no runner Ubuntu é 18.7, então a 01B não comprovou o mínimo 16. Resolução proposta na 01D: container de serviço `postgres:16.16` fixado por digest, com verificação exata da versão major, mantendo o servidor pré-instalado como ponto de dados extra. Encerrado somente após a evidência de CI do PR #2.
+OBS-01B.01: o PostgreSQL pré-instalado no runner Ubuntu é 18.7, então a 01B não comprovou o mínimo 16. Resolução proposta na 01D: container de serviço `postgres:16.16` fixado por digest, com verificação exata da versão major, mantendo o servidor pré-instalado como ponto de dados extra. Encerrado: o CI do PR #2 registrou `server_version_num=160016 (expected major 16)` no container fixado.
 
 ## Readback do ruleset (01C)
 
 Ruleset `main protection` (id 29338509), lido em 2026-12-12: ativo, alvo branch padrão, lista de bypass vazia; bloqueia exclusão e atualizações non-fast-forward; exige histórico linear e pull requests (0 aprovações, resolução de conversas, somente squash); checks obrigatórios estritos `Repository Quality (ubuntu-latest)`, `Repository Quality (windows-latest)`, `Repository Quality (macos-latest)` e `PostgreSQL Smoke (ubuntu-latest)` do GitHub Actions. Configurações de permissão do Actions continuam ilegíveis pelo caminho de API desta sessão; confirmação do mantenedor pendente.
+
+## Encerramento da 01D
+
+PR #2 integrado por squash autorizado: main `820134ecc2272993a36a13c54e76065f7b77dfeb`, tree `ecb9e621334c1af78e258c965507f67c51ca02be` (idêntica ao HEAD auditado `32e0792`), parent `d3459f1`, assinatura verificada. Codex Review sem achados no HEAD exato; nenhum achado aberto. CI pós-merge 4/4 aprovado. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642332097) · [Encerramento](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642349682) · [CI pós-merge](https://github.com/RamonRDR/sql-study-guide/actions/runs/48919185631).

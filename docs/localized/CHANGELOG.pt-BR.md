@@ -6,3 +6,4 @@
 
 - Proposta da Sprint 01B: documentos de fundação, configuração do repositório e checks de qualidade de bootstrap (smoke SQLite e PostgreSQL). Nenhuma release ou tag criada.
 - Proposta da Sprint 01D: manifest do currículo planejado (14 módulos, 122 entradas, inventário Extended), schema, validador curricular com fixtures negativas, contratos preliminares e smoke PostgreSQL 16 no CI fixado por digest, com verificação exata da versão major. Nenhuma aula publicada.
+- Proposta da Sprint 02: oito aulas do M00 em inglês, português e espanhol, o dataset fictício de estoque v1.0.0 para SQLite e PostgreSQL, o contrato curricular 0.2.0 e um smoke fixo do M00 nos dois motores. Nenhuma release ou tag criada.

@@ -15,8 +15,12 @@ El bootstrap usa la biblioteca estándar de Python solo para mantenedores. Las s
 
 PR #1 integrado por squash autorizado: main `d3459f1cc7ae2e2d2f43b85e461c7a043e867dc2`, tree `c50bf908add6d3d490bebd4b013085500da68dd5`, parent `5bd6d9d`, autoría noreply del mantenedor, firma verificada. Codex Review sin hallazgos en el HEAD final exacto; CI-01B.01 (aserción de ruta en Windows) corregido y cerrado antes del merge. CI post-merge con 4/4 jobs aprobados. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/1#issuecomment-7641759744) · [Cierre](https://github.com/RamonRDR/sql-study-guide/pull/1#issuecomment-7641839065) · [CI post-merge](https://github.com/RamonRDR/sql-study-guide/actions/runs/48916240695).
 
-OBS-01B.01: el PostgreSQL preinstalado en el runner Ubuntu es 18.7, por lo que 01B no demostró el mínimo 16. Resolución propuesta en 01D: contenedor de servicio `postgres:16.16` fijado por digest, con verificación exacta de la versión major, manteniendo el servidor preinstalado como dato adicional. Se cierra solo tras la evidencia de CI del PR #2.
+OBS-01B.01: el PostgreSQL preinstalado en el runner Ubuntu es 18.7, por lo que 01B no demostró el mínimo 16. Resolución propuesta en 01D: contenedor de servicio `postgres:16.16` fijado por digest, con verificación exacta de la versión major, manteniendo el servidor preinstalado como dato adicional. Cerrado: el CI del PR #2 registró `server_version_num=160016 (expected major 16)` en el contenedor fijado.
 
 ## Readback del ruleset (01C)
 
 Ruleset `main protection` (id 29338509), leído el 2026-12-12: activo, objetivo rama por defecto, lista de bypass vacía; bloquea eliminación y actualizaciones non-fast-forward; exige historial lineal y pull requests (0 aprobaciones, resolución de conversaciones, solo squash); checks obligatorios estrictos `Repository Quality (ubuntu-latest)`, `Repository Quality (windows-latest)`, `Repository Quality (macos-latest)` y `PostgreSQL Smoke (ubuntu-latest)` de GitHub Actions. La configuración de permisos de Actions sigue sin poder leerse por la ruta de API de esta sesión; confirmación del mantenedor pendiente.
+
+## Cierre de 01D
+
+PR #2 integrado por squash autorizado: main `820134ecc2272993a36a13c54e76065f7b77dfeb`, tree `ecb9e621334c1af78e258c965507f67c51ca02be` (idéntica al HEAD auditado `32e0792`), parent `d3459f1`, firma verificada. Codex Review sin hallazgos en el HEAD exacto; ningún hallazgo abierto. CI post-merge 4/4 aprobado. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642332097) · [Cierre](https://github.com/RamonRDR/sql-study-guide/pull/2#issuecomment-7642349682) · [CI post-merge](https://github.com/RamonRDR/sql-study-guide/actions/runs/48919185631).

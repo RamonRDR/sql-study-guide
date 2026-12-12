@@ -126,7 +126,7 @@
       "status"
     ],
     "value": "published",
-    "expect": "const mismatch"
+    "expect": "published path missing"
   },
   {
     "name": "wrong-type",
@@ -263,5 +263,25 @@
     ],
     "value": "lesson",
     "expect": "module or type mismatch"
+  },
+  {
+    "name": "unknown-status",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "status"
+    ],
+    "value": "draft",
+    "expect": "enum mismatch"
+  },
+  {
+    "name": "unsupported-version",
+    "path": [
+      "schemaVersion"
+    ],
+    "value": "9.0.0",
+    "expect": "const mismatch"
   }
 ]
