@@ -37,7 +37,7 @@ Colocar no WHERE uma condição sobre a tabela da direita e perder as linhas sem
 
 ## Segurança
 
-Joins apenas leem dados. Quando um relatório precisa listar todos os clientes ou produtos, confira se a contagem das linhas bate com a contagem da tabela da esquerda.
+Joins apenas leem dados. Quando um relatório precisa listar todos os clientes ou produtos, confira se o número de chaves distintas da esquerda, como COUNT(DISTINCT c.customer_id), bate com o número de linhas da tabela da esquerda; o número de linhas do join pode ser maior, porque uma linha da esquerda aparece uma vez por correspondência.
 
 ## Atividade guiada
 

@@ -37,7 +37,7 @@ Putting a condition on the right table in WHERE and losing the unmatched rows. T
 
 ## Safety
 
-Joins only read data. When a report must list every customer or product, check that the count of its rows matches the count of the left table.
+Joins only read data. When a report must list every customer or product, check that the number of distinct left-side keys, such as COUNT(DISTINCT c.customer_id), matches the row count of the left table; the joined row count can be larger, because one left row appears once per match.
 
 ## Guided activity
 

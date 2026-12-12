@@ -37,7 +37,7 @@ Poner en WHERE una condición sobre la tabla derecha y perder las filas sin coin
 
 ## Seguridad
 
-Los joins solo leen datos. Cuando un informe debe listar todos los clientes o productos, comprueba que el número de filas coincida con el de la tabla izquierda.
+Los joins solo leen datos. Cuando un informe debe listar todos los clientes o productos, comprueba que el número de claves distintas de la izquierda, como COUNT(DISTINCT c.customer_id), coincida con el número de filas de la tabla izquierda; el número de filas del join puede ser mayor, porque una fila izquierda aparece una vez por cada coincidencia.
 
 ## Actividad guiada
 
