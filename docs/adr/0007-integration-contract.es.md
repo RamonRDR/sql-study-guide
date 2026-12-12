@@ -1,0 +1,9 @@
+# Contrato de integración con el Learning Hub
+
+[English](0007-integration-contract.md) · [Português](0007-integration-contract.pt-BR.md) · [Español](0007-integration-contract.es.md)
+
+Estado: propuesto para aceptación en el PR; sin afirmación de implementación.
+
+Consumidor confiable independiente, versiones exactas de pin/lock/schema, fallo cerrado y rollback; sin ediciones en el registry. Contrato y pruebas negativas finalizados en el Sprint 18, preliminares en 01D.
+
+Revisar mediante un ADR revisado; preservar revisiones anteriores.

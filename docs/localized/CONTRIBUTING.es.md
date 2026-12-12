@@ -1,0 +1,7 @@
+# Contribución
+
+[English](../../CONTRIBUTING.md) · [Português](CONTRIBUTING.pt-BR.md) · [Español](CONTRIBUTING.es.md)
+
+Cada PR: aprobación de alcance, verificación de la base, rama autorizada, implementación/pruebas, PR, logs de Actions, Codex Review en el HEAD exacto, corrección y revalidación de hallazgos, Final Pre-Merge Audit separada, autorización explícita de squash, squash, verificación post-merge de CI/commit/tree/parent/rama/protección de main, cierre. Sin push directo a main, auto-merge, bypass, force push ni hilos de revisión abiertos. Conventional Commits en inglés; autoría noreply del mantenedor; verificar metadatos reales. Señal verde no es autorización. PR de bootstrap antes de los checks obligatorios; el administrador autoriza por separado ruleset activo, checks reales estrictos, historial lineal, conversaciones resueltas, PR obligatorio, solo squash, sin bypass, sin force/eliminación de main, eliminación automática de ramas; readback antes de continuar. Nunca desactivar checks para hacer merge.
+
+Para mantenedores: Python 3.12 y Git; ejecuta `python scripts/validate.py`, `python -m unittest discover -s tests -v` y `python scripts/sqlite_smoke.py` (SQLite 3.35 o superior mediante la biblioteca estándar de Python). `python scripts/postgres_smoke.py` requiere un servidor PostgreSQL 16 o superior local y un rol con login; el CI lo ejecuta en Ubuntu. Documenta plataforma, versiones y limitaciones; usa solo bases de datos desechables. Los estudiantes no necesitan Python para leer o practicar SQL.

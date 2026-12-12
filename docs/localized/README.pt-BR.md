@@ -1,0 +1,15 @@
+# SQL Study Guide
+
+[English](../../README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+Estude. Entenda. Pratique.
+
+Guia gratuito e independente do Ramon Rodriguez Learning Hub. Fundação em desenvolvimento; v1.0.0 é meta, não release publicada. Aprenda modelagem relacional, consultas, integridade, transações, desempenho e acesso seguro a dados com SQLite (principal) e PostgreSQL (secundário), localmente e sem serviços pagos. Aulas, projetos, referência e avaliações estão planejados, ainda não disponíveis.
+
+[Roadmap](../roadmap.pt-BR.md) · [Especificação](../specs/project-foundation/specification.pt-BR.md) · [ADR](../adr/README.pt-BR.md)
+
+Extended: 160 quizzes (64/64/32), 30 exercícios SQL (12/12/6), 60 perguntas técnicas (24/24/12), 8 projetos (3/3/2), 3 simulados (1/1/1; 30/45/60 minutos), na ordem Junior/Mid-level/Senior. 253 registros de avaliação mais 8 projetos; idiomas e variantes de dialeto não multiplicam contagens. Dificuldade e senioridade recomendada são distintas.
+
+[Licença](../../LICENSE) · [Contribuição](CONTRIBUTING.pt-BR.md)
+
+[Ramon Rodriguez](https://ramonrodriguez.com.br/)
