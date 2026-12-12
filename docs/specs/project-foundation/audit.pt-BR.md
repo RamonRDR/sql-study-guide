@@ -36,3 +36,7 @@ Sprint 02 encerrada, 13/13 aceitos. 2026-12-12 · main `07494f7ece75eca1f5b97729
 ## Encerramento da Sprint 03
 
 Sprint 03 encerrada, 12/12 aceitos. 2026-12-12 · main `9046da590d974b096e08003ec998842742449cfe` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643516019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48925752483). Squash do HEAD auditado `9224761`; tree `a693a9ce5899d2e420f5f8dedec518b248ed06ce`, parent `07494f7`, assinatura verificada; Codex Review sem achados. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643492437).
+
+## Encerramento da Sprint 04
+
+Sprint 04 encerrada, 11/11 aceitos. 2026-12-12 · main `1ee039f48b013bc989117585d2083bebee88820b` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7644032623) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48928652303). Squash do HEAD auditado `afda9bc`; tree `328049b189b7c7ea8860f2c7e2b2b25f142f04ad`, parent `9046da5`, assinatura verificada; dois achados P2 do Codex (fórmula do OFFSET com páginas a partir de um, comparação com lower só para ASCII) corrigidos e resolvidos antes da revisão final sem achados. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7643960254).

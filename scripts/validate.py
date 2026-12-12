@@ -33,7 +33,8 @@ def required_groups():
                  "docs/specs/project-foundation/contracts/README",
                  "docs/specs/getting-started/README",
                  "docs/specs/relational-model/README",
-                 "docs/specs/single-table-queries/README"] + [
+                 "docs/specs/single-table-queries/README",
+                 "docs/specs/aggregation-grouping/README"] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
@@ -51,6 +52,7 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/sql_cases.py",
                   "scripts/m01_smoke.py",
                   "scripts/m02_smoke.py",
+                  "scripts/m03_smoke.py",
                   "dataset/inventory/schema.sql",
                   "dataset/inventory/seed.sql")
 
