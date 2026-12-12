@@ -32,3 +32,7 @@ Capturas de pantalla del mantenedor, 2026-12-12: permisos de workflow en lectura
 ## Cierre del Sprint 02
 
 Sprint 02 cerrado, 13/13 aceptados. 2026-12-12 · main `07494f7ece75eca1f5b977294f9d609eae897fbb` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642603523) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48920653759). Squash del HEAD auditado `b7d04ed`; tree `9858d10cc6f03eab2b4cc036204d509d926f048b`, parent `820134e`, firma verificada; Codex Review sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/3#issuecomment-7642568651).
+
+## Cierre del Sprint 03
+
+Sprint 03 cerrado, 12/12 aceptados. 2026-12-12 · main `9046da590d974b096e08003ec998842742449cfe` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643516019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48925752483). Squash del HEAD auditado `9224761`; tree `a693a9ce5899d2e420f5f8dedec518b248ed06ce`, parent `07494f7`, firma verificada; Codex Review sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643492437).
