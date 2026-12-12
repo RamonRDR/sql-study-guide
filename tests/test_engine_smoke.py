@@ -80,6 +80,20 @@ class PostgresSmokeTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "unexpected PostgreSQL result"):
             postgres_smoke.parse("160015\nA-1|5|1\nB-2|3|2\n2\n")
 
+    def test_expected_major_is_enforced(self):
+        self.assertEqual(postgres_smoke.parse(self.VALID, 16), 160015)
+        with self.assertRaisesRegex(RuntimeError, "does not match expected 16"):
+            postgres_smoke.parse(self.VALID.replace("160015", "180007"), 16)
+
+    def test_expected_major_variable(self):
+        name = postgres_smoke.EXPECT_MAJOR_VARIABLE
+        self.assertIsNone(postgres_smoke.expected_major({}))
+        self.assertIsNone(postgres_smoke.expected_major({name: ""}))
+        self.assertEqual(postgres_smoke.expected_major({name: "16"}), 16)
+        for bad in ("16.4", "x", "-16"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(RuntimeError, "integer major"):
+                postgres_smoke.expected_major({name: bad})
+
     def test_script_is_rolled_back_and_fail_fast(self):
         statements = postgres_smoke.SCRIPT.strip().splitlines()
         self.assertEqual(statements[0], "\\set ON_ERROR_STOP on")
@@ -106,6 +120,7 @@ class PostgresSmokeTests(unittest.TestCase):
         responses = [subprocess.CompletedProcess([], 0, "psql (PostgreSQL) 16.4\n", ""),
                      subprocess.CompletedProcess([], 0, self.VALID, "")]
         with patch("scripts.postgres_smoke.shutil.which", return_value="/usr/bin/psql"), \
+             patch.dict("os.environ", {postgres_smoke.EXPECT_MAJOR_VARIABLE: "16"}), \
              patch("scripts.postgres_smoke.subprocess.run", side_effect=responses) as invoke, \
              patch("scripts.postgres_smoke.platform.platform", return_value="fixture-OS"), \
              patch("builtins.print"):

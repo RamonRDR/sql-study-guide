@@ -10,3 +10,13 @@ Baseline verified 2026-12-12: public MIT, main root commit authored with maintai
 - Profile: Extended
 
 Bootstrap uses the Python standard library for maintainers only. CI smoke statements are fixed and run on disposable databases: SQLite in memory on Ubuntu, Windows and macOS; PostgreSQL inside a rolled-back transaction with a temporary table on Ubuntu only. PostgreSQL on Windows and macOS, other engine versions and learner environments are not certified.
+
+## 01B closure
+
+PR #1 merged by authorized squash: main `d3459f1cc7ae2e2d2f43b85e461c7a043e867dc2`, tree `c50bf908add6d3d490bebd4b013085500da68dd5`, parent `5bd6d9d`, maintainer noreply authorship, verified signature. Codex Review without findings on the exact final HEAD; CI-01B.01 (Windows path assertion) fixed and closed before merge. Post-merge CI 4/4 jobs passed. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/1#issuecomment-7641759744) · [Closure](https://github.com/RamonRDR/sql-study-guide/pull/1#issuecomment-7641839065) · [Post-merge CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48916240695).
+
+OBS-01B.01: the Ubuntu runner's preinstalled PostgreSQL is 18.7, so 01B did not prove the 16 minimum. Resolution proposed in 01D: a digest-pinned `postgres:16.16` service container with an exact-major check, keeping the preinstalled server as an extra data point. Closed only after PR #2 CI evidence.
+
+## 01C ruleset readback
+
+Ruleset `main protection` (id 29338509), read back 2026-12-12: active, target default branch, empty bypass list; blocks deletion and non-fast-forward updates; requires linear history and pull requests (0 approvals, conversation resolution, squash only); strict required checks `Repository Quality (ubuntu-latest)`, `Repository Quality (windows-latest)`, `Repository Quality (macos-latest)` and `PostgreSQL Smoke (ubuntu-latest)` from GitHub Actions. Actions permission settings remain unreadable through this session's API path; maintainer confirmation pending.

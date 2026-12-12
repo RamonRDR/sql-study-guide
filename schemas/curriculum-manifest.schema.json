@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RamonRDR/sql-study-guide/blob/main/schemas/curriculum-manifest.schema.json",
+  "title": "SQL Study Guide planned curriculum manifest 0.1.0",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "guideId": {
+      "const": "sql-study-guide"
+    },
+    "status": {
+      "const": "planned"
+    },
+    "locales": {
+      "const": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "profile": {
+      "const": "Extended"
+    },
+    "inventory": {
+      "type": "object",
+      "properties": {
+        "quizzes": {
+          "const": [
+            64,
+            64,
+            32
+          ]
+        },
+        "exercises": {
+          "const": [
+            12,
+            12,
+            6
+          ]
+        },
+        "technicalQuestions": {
+          "const": [
+            24,
+            24,
+            12
+          ]
+        },
+        "projects": {
+          "const": [
+            3,
+            3,
+            2
+          ]
+        },
+        "mocks": {
+          "const": [
+            1,
+            1,
+            1
+          ]
+        },
+        "mockMinutes": {
+          "const": [
+            30,
+            45,
+            60
+          ]
+        },
+        "seniorityOrder": {
+          "const": [
+            "junior",
+            "mid-level",
+            "senior"
+          ]
+        },
+        "assessmentRecords": {
+          "const": 253
+        },
+        "referenceOperations": {
+          "const": 100
+        },
+        "referenceCategories": {
+          "const": 12
+        }
+      },
+      "required": [
+        "quizzes",
+        "exercises",
+        "technicalQuestions",
+        "projects",
+        "mocks",
+        "mockMinutes",
+        "seniorityOrder",
+        "assessmentRecords",
+        "referenceOperations",
+        "referenceCategories"
+      ],
+      "additionalProperties": false
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^M(?:0[0-9]|1[0-3])$"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "titles": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pt-BR": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "additionalProperties": false
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^M(?:0[0-9]|1[0-3])$"
+            },
+            "uniqueItems": true
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^m(?:0[0-9]|1[0-3])\\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                },
+                "moduleId": {
+                  "type": "string",
+                  "pattern": "^M(?:0[0-9]|1[0-3])$"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "type": {
+                  "enum": [
+                    "lesson",
+                    "project",
+                    "reference-category",
+                    "assessment"
+                  ]
+                },
+                "titles": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pt-BR": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "es": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "en",
+                    "pt-BR",
+                    "es"
+                  ],
+                  "additionalProperties": false
+                },
+                "objectives": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "pt-BR": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "es": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "en",
+                    "pt-BR",
+                    "es"
+                  ],
+                  "additionalProperties": false
+                },
+                "prerequisites": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^m(?:0[0-9]|1[0-3])\\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                  },
+                  "uniqueItems": true
+                },
+                "difficulty": {
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced",
+                    "mixed"
+                  ]
+                },
+                "recommendedSeniority": {
+                  "enum": [
+                    "junior",
+                    "mid-level",
+                    "senior",
+                    "all"
+                  ]
+                },
+                "status": {
+                  "const": "planned"
+                },
+                "localizedPaths": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+(?:/[a-z0-9-]+)*/README(?:\\.pt-BR|\\.es)?\\.md$"
+                    },
+                    "pt-BR": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+(?:/[a-z0-9-]+)*/README(?:\\.pt-BR|\\.es)?\\.md$"
+                    },
+                    "es": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+(?:/[a-z0-9-]+)*/README(?:\\.pt-BR|\\.es)?\\.md$"
+                    }
+                  },
+                  "required": [
+                    "en",
+                    "pt-BR",
+                    "es"
+                  ],
+                  "additionalProperties": false
+                },
+                "targetOperations": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "id",
+                "moduleId",
+                "order",
+                "type",
+                "titles",
+                "objectives",
+                "prerequisites",
+                "difficulty",
+                "recommendedSeniority",
+                "status",
+                "localizedPaths"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "order",
+          "titles",
+          "prerequisites",
+          "entries"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 14,
+      "maxItems": 14
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "guideId",
+    "status",
+    "locales",
+    "profile",
+    "inventory",
+    "modules"
+  ],
+  "additionalProperties": false
+}
