@@ -12,15 +12,17 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-03.01 · Sprint 02 closure and Actions settings confirmation recorded
-- [ ] AC-03.02 · Trilingual specification and evidence scope
-- [ ] AC-03.03 · Exactly eight M01 lessons, 24 localized files
-- [ ] AC-03.04 · Controlled structure, objectives and navigation validated
-- [ ] AC-03.05 · 122 IDs, paths and dependencies preserved; 106 entries planned
-- [ ] AC-03.06 · Keys and referential integrity demonstrated with expected failures
-- [ ] AC-03.07 · Type differences between SQLite and PostgreSQL made explicit
-- [ ] AC-03.08 · NULL and three-valued logic examples verified on both engines
-- [ ] AC-03.09 · Every published statement verified and present in all locales
-- [ ] AC-03.10 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-03.11 · Codex Review on exact HEAD and independent audit
-- [ ] AC-03.12 · Authorized squash and post-merge closure
+- [x] AC-03.01 · Sprint 02 closure and Actions settings confirmation recorded
+- [x] AC-03.02 · Trilingual specification and evidence scope
+- [x] AC-03.03 · Exactly eight M01 lessons, 24 localized files
+- [x] AC-03.04 · Controlled structure, objectives and navigation validated
+- [x] AC-03.05 · 122 IDs, paths and dependencies preserved; 106 entries planned
+- [x] AC-03.06 · Keys and referential integrity demonstrated with expected failures
+- [x] AC-03.07 · Type differences between SQLite and PostgreSQL made explicit
+- [x] AC-03.08 · NULL and three-valued logic examples verified on both engines
+- [x] AC-03.09 · Every published statement verified and present in all locales
+- [x] AC-03.10 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-03.11 · Codex Review on exact HEAD and independent audit
+- [x] AC-03.12 · Authorized squash and post-merge closure
+
+Sprint 03 closed, 12/12 accepted. 2026-12-12 · main `9046da590d974b096e08003ec998842742449cfe` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643516019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48925752483).

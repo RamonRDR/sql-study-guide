@@ -12,15 +12,17 @@ Secuencia: especificación → casos fijos → contenido → validación y prueb
 
 ## Criterios de aceptación
 
-- [ ] AC-03.01 · Cierre del Sprint 02 y confirmación de la configuración de Actions registrados
-- [ ] AC-03.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-03.03 · Exactamente ocho lecciones del M01, 24 archivos localizados
-- [ ] AC-03.04 · Estructura controlada, objetivos y navegación validados
-- [ ] AC-03.05 · 122 IDs, rutas y dependencias preservados; 106 entradas planificadas
-- [ ] AC-03.06 · Claves e integridad referencial demostradas con fallos esperados
-- [ ] AC-03.07 · Diferencias de tipos entre SQLite y PostgreSQL explícitas
-- [ ] AC-03.08 · Ejemplos de NULL y lógica de tres valores verificados en ambos motores
-- [ ] AC-03.09 · Toda sentencia publicada verificada y presente en los tres idiomas
-- [ ] AC-03.10 · Tres runners y job PostgreSQL aprobados con logs reales
-- [ ] AC-03.11 · Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-03.12 · Squash autorizado y cierre post-merge
+- [x] AC-03.01 · Cierre del Sprint 02 y confirmación de la configuración de Actions registrados
+- [x] AC-03.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-03.03 · Exactamente ocho lecciones del M01, 24 archivos localizados
+- [x] AC-03.04 · Estructura controlada, objetivos y navegación validados
+- [x] AC-03.05 · 122 IDs, rutas y dependencias preservados; 106 entradas planificadas
+- [x] AC-03.06 · Claves e integridad referencial demostradas con fallos esperados
+- [x] AC-03.07 · Diferencias de tipos entre SQLite y PostgreSQL explícitas
+- [x] AC-03.08 · Ejemplos de NULL y lógica de tres valores verificados en ambos motores
+- [x] AC-03.09 · Toda sentencia publicada verificada y presente en los tres idiomas
+- [x] AC-03.10 · Tres runners y job PostgreSQL aprobados con logs reales
+- [x] AC-03.11 · Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-03.12 · Squash autorizado y cierre post-merge
+
+Sprint 03 cerrado, 12/12 aceptados. 2026-12-12 · main `9046da590d974b096e08003ec998842742449cfe` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643516019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48925752483).

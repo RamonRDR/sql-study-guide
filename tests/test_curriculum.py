@@ -8,8 +8,8 @@ from scripts.validate_curriculum import (
 )
 
 
-# Modules whose eight lessons are published; extend once per module sprint.
-PUBLISHED_MODULES = ("M00", "M01")
+# Modules whose lessons are all published; extend once per module sprint.
+PUBLISHED_MODULES = ("M00", "M01", "M02")
 
 class CurriculumTests(unittest.TestCase):
     @classmethod
@@ -129,7 +129,9 @@ class CurriculumTests(unittest.TestCase):
 
     def test_published_trilingual_files(self):
         paths, contents = self.publication_data()
-        self.assertEqual(len(paths), 24 * len(PUBLISHED_MODULES))
+        expected = sum(3 * len(m["entries"]) for m in self.published["modules"]
+                       if m["id"] in PUBLISHED_MODULES)
+        self.assertEqual(len(paths), expected)
         self.assertEqual(validate_manifest(self.published, self.schema, paths, contents), [])
 
     def test_missing_published_locale_and_wrong_case(self):
