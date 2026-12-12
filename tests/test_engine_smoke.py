@@ -1,6 +1,7 @@
 import sqlite3
 import subprocess
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from scripts import postgres_smoke, sqlite_smoke
@@ -111,8 +112,11 @@ class PostgresSmokeTests(unittest.TestCase):
             postgres_smoke.run()
         self.assertEqual(invoke.call_count, 2)
         first, second = invoke.call_args_list
-        self.assertEqual(first.args[0][0], "/usr/bin/psql")
-        self.assertEqual(second.args[0][0], "/usr/bin/psql")
+        # Absolute but unresolved: the invoked name survives (no symlink resolution).
+        expected = str(Path("/usr/bin/psql").absolute())
+        self.assertEqual(first.args[0][0], expected)
+        self.assertEqual(second.args[0][0], expected)
+        self.assertEqual(Path(expected).name, "psql")
         self.assertEqual(second.kwargs["input"], postgres_smoke.SCRIPT)
         self.assertTrue(second.kwargs["check"])
 
