@@ -200,10 +200,12 @@ CASES = (
          **both([("1", "2", "2"), ("2", "2", "2"), ("3", "1", "1"), ("4", "1", "1"), ("5", "0", "1")])),
     case("revenue-by-category",
          "SELECT c.name AS category, SUM(oi.quantity * oi.unit_price_cents) AS revenue_cents"
-         " FROM order_items AS oi JOIN products AS p ON p.product_id = oi.product_id"
-         " JOIN categories AS c ON c.category_id = p.category_id GROUP BY c.name ORDER BY revenue_cents DESC",
-         **both([("Storage", "13720"), ("Office Supplies", "9600"), ("Cables", "7750"),
-                 ("Hand Tools", "5790")])),
+         " FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id"
+         " JOIN products AS p ON p.product_id = oi.product_id"
+         " JOIN categories AS c ON c.category_id = p.category_id WHERE o.status <> 'cancelled'"
+         " GROUP BY c.name ORDER BY revenue_cents DESC",
+         **both([("Office Supplies", "9600"), ("Cables", "7750"), ("Hand Tools", "5790"),
+                 ("Storage", "5760")])),
     case("double-counting",
          "SELECT p.sku, SUM(oi.quantity) AS units_ordered, COUNT(*) AS joined_rows FROM products AS p"
          " JOIN order_items AS oi ON oi.product_id = p.product_id"
