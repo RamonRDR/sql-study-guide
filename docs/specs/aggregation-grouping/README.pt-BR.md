@@ -12,14 +12,16 @@ Sequência: especificação → casos fixos → conteúdo → validação e test
 
 ## Critérios de aceite
 
-- [ ] AC-05.01 · Encerramento da Sprint 04 registrado
-- [ ] AC-05.02 · Especificação trilíngue e escopo de evidências
-- [ ] AC-05.03 · Exatamente sete aulas do M03, 21 arquivos localizados
-- [ ] AC-05.04 · Estrutura controlada, objetivos e navegação validados
-- [ ] AC-05.05 · 122 IDs, caminhos e dependências preservados; 89 entradas planejadas
-- [ ] AC-05.06 · Agregações, tratamento de NULL, GROUP BY, HAVING e formas de COUNT verificados nos dois motores
-- [ ] AC-05.07 · Diferenças de dialeto em tipos de AVG, colunas soltas e alias no HAVING explícitas
-- [ ] AC-05.08 · Todo comando publicado verificado e presente nos três idiomas
-- [ ] AC-05.09 · Três runners e job PostgreSQL aprovados com logs reais
-- [ ] AC-05.10 · Codex Review no HEAD exato e auditoria independente
-- [ ] AC-05.11 · Squash autorizado e encerramento pós-merge
+- [x] AC-05.01 · Encerramento da Sprint 04 registrado
+- [x] AC-05.02 · Especificação trilíngue e escopo de evidências
+- [x] AC-05.03 · Exatamente sete aulas do M03, 21 arquivos localizados
+- [x] AC-05.04 · Estrutura controlada, objetivos e navegação validados
+- [x] AC-05.05 · 122 IDs, caminhos e dependências preservados; 89 entradas planejadas
+- [x] AC-05.06 · Agregações, tratamento de NULL, GROUP BY, HAVING e formas de COUNT verificados nos dois motores
+- [x] AC-05.07 · Diferenças de dialeto em tipos de AVG, colunas soltas e alias no HAVING explícitas
+- [x] AC-05.08 · Todo comando publicado verificado e presente nos três idiomas
+- [x] AC-05.09 · Três runners e job PostgreSQL aprovados com logs reais
+- [x] AC-05.10 · Codex Review no HEAD exato e auditoria independente
+- [x] AC-05.11 · Squash autorizado e encerramento pós-merge
+
+Sprint 05 encerrada, 11/11 aceitos. 2026-12-12 · main `27f802b53ee5ed5be210033eb7c4340c8db34d4a` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644302114) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48930209471).

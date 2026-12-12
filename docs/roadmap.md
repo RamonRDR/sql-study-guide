@@ -7,8 +7,8 @@
 - 02 · Getting Started & Foundations: closed
 - 03 · Relational Model & Data Types: closed
 - 04 · Single-Table Queries: closed
-- 05 · Aggregation & Grouping: candidate, gates pending
-- 06 · Joins & Set Operations: planned
+- 05 · Aggregation & Grouping: closed
+- 06 · Joins & Set Operations: candidate, gates pending
 - 07 · Subqueries, CTEs & Window Functions: planned
 - 08 · Data Definition & Integrity: planned
 - 09 · Data Modification & Transactions: planned
@@ -35,3 +35,5 @@ Sprint 02 closed, 13/13 accepted. 2026-12-12 · main `07494f7ece75eca1f5b977294f
 Sprint 03 closed, 12/12 accepted. 2026-12-12 · main `9046da590d974b096e08003ec998842742449cfe` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643516019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48925752483).
 
 Sprint 04 closed, 11/11 accepted. 2026-12-12 · main `1ee039f48b013bc989117585d2083bebee88820b` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7644032623) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48928652303).
+
+Sprint 05 closed, 11/11 accepted. 2026-12-12 · main `27f802b53ee5ed5be210033eb7c4340c8db34d4a` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644302114) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48930209471).
