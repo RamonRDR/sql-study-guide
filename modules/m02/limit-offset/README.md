@@ -33,7 +33,7 @@ Page two returns OFF-002, OFF-003, STO-001 and STO-002. Page three returns STO-0
 
 ## Common errors
 
-Paginating without ORDER BY. Ordering only by a column with repeated values, such as quantity, and getting unstable pages. Computing OFFSET as the page number instead of page number times page size.
+Paginating without ORDER BY. Ordering only by a column with repeated values, such as quantity, and getting unstable pages. Computing OFFSET as page number times page size; with pages numbered from one, OFFSET is (page number - 1) times page size, so page two of four rows uses OFFSET 4.
 
 ## Safety
 
@@ -41,7 +41,7 @@ LIMIT is not a safety net for UPDATE or DELETE; those statements need a correct 
 
 ## Guided activity
 
-Write the query for page three of orders, three per page, ordered by ordered_on and order_id. Then rewrite it as a keyset query using the last row of page two.
+Write the query for page three of orders, two per page, ordered by ordered_on and order_id. Then rewrite it as a keyset query using the last row of page two.
 
 ## Summary
 

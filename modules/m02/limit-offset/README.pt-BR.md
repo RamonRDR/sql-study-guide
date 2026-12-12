@@ -33,7 +33,7 @@ A página dois devolve OFF-002, OFF-003, STO-001 e STO-002. A página três devo
 
 ## Erros comuns
 
-Paginar sem ORDER BY. Ordenar só por uma coluna com valores repetidos, como quantity, e obter páginas instáveis. Calcular o OFFSET como o número da página em vez de número da página vezes o tamanho da página.
+Paginar sem ORDER BY. Ordenar só por uma coluna com valores repetidos, como quantity, e obter páginas instáveis. Calcular o OFFSET como número da página vezes o tamanho da página; com páginas numeradas a partir de um, o OFFSET é (número da página - 1) vezes o tamanho da página, então a página dois de quatro linhas usa OFFSET 4.
 
 ## Segurança
 
@@ -41,7 +41,7 @@ LIMIT não é rede de proteção para UPDATE ou DELETE; esses comandos precisam 
 
 ## Atividade guiada
 
-Escreva a consulta da página três de pedidos, três por página, ordenados por ordered_on e order_id. Depois reescreva-a como consulta por chave usando a última linha da página dois.
+Escreva a consulta da página três de pedidos, dois por página, ordenados por ordered_on e order_id. Depois reescreva-a como consulta por chave usando a última linha da página dois.
 
 ## Resumo
 
