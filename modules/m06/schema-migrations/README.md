@@ -14,7 +14,7 @@ Write ordered, reversible migration scripts and record schema versions
 
 A migration is a numbered script that moves a schema from one version to the next. Applying the scripts in order rebuilds the same schema on any database: a developer laptop, a test server or production. Each migration has an up part, which makes the change, and, where possible, a down part, which reverts it.
 
-Record what has been applied in a version table, such as schema_migrations with a primary key on version. Insert the version in the same transaction as the change; both engines support transactional DDL, so a failure rolls back both. The primary key makes a second application of the same version fail instead of silently changing the schema twice.
+Record what has been applied in a version table, such as schema_migrations with a primary key on version. Insert the version in the same transaction as the change; both engines support transactional DDL, so ROLLBACK undoes the change and the record together. Stop at the first error and run ROLLBACK yourself. PostgreSQL refuses to commit a transaction after an error, and its COMMIT then rolls back; SQLite undoes only the failing statement and keeps the transaction open, so a COMMIT would keep the successful statements, for example a new column without its version record. The primary key makes a second application of the same version fail instead of silently changing the schema twice.
 
 Keep migrations small, never edit one that has already been applied elsewhere, and add a new one instead. Some changes are not reversible: a down migration cannot recover the data of a dropped column.
 
@@ -82,7 +82,7 @@ After migration 2, schema_migrations lists 1 create supplier_notes and 2 add sup
 
 ## Common errors
 
-Applying migrations by hand in a different order on each database. Editing a migration that has already run. Recording the version outside the transaction that makes the change. Writing a down migration that claims to restore data it cannot recover.
+Applying migrations by hand in a different order on each database. Editing a migration that has already run. Recording the version outside the transaction that makes the change. Running COMMIT in SQLite after a statement of the migration failed. Writing a down migration that claims to restore data it cannot recover.
 
 ## Safety
 

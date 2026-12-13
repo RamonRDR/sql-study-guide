@@ -14,7 +14,7 @@ Escrever scripts de migração ordenados e reversíveis e registrar versões do 
 
 Uma migração é um script numerado que leva um schema de uma versão para a próxima. Aplicar os scripts em ordem reconstrói o mesmo schema em qualquer banco: o notebook de quem desenvolve, um servidor de testes ou a produção. Cada migração tem uma parte up, que faz a mudança, e, quando possível, uma parte down, que a reverte.
 
-Registre o que foi aplicado em uma tabela de versões, como schema_migrations com chave primária em version. Insira a versão na mesma transação da mudança; os dois motores suportam DDL transacional, então uma falha desfaz as duas coisas. A chave primária faz uma segunda aplicação da mesma versão falhar em vez de mudar o schema duas vezes em silêncio.
+Registre o que foi aplicado em uma tabela de versões, como schema_migrations com chave primária em version. Insira a versão na mesma transação da mudança; os dois motores suportam DDL transacional, então ROLLBACK desfaz a mudança e o registro juntos. Pare no primeiro erro e execute ROLLBACK você mesmo. O PostgreSQL se recusa a confirmar uma transação depois de um erro, e o COMMIT dele então desfaz tudo; o SQLite desfaz só o comando que falhou e mantém a transação aberta, então um COMMIT manteria os comandos bem-sucedidos, por exemplo uma coluna nova sem o registro da versão. A chave primária faz uma segunda aplicação da mesma versão falhar em vez de mudar o schema duas vezes em silêncio.
 
 Mantenha migrações pequenas, nunca edite uma que já foi aplicada em outro lugar e crie uma nova no lugar. Algumas mudanças não são reversíveis: uma migração down não recupera os dados de uma coluna removida.
 
@@ -82,7 +82,7 @@ Depois da migração 2, schema_migrations lista 1 create supplier_notes e 2 add 
 
 ## Erros comuns
 
-Aplicar migrações à mão em uma ordem diferente em cada banco. Editar uma migração que já rodou. Registrar a versão fora da transação que faz a mudança. Escrever uma migração down que promete restaurar dados que não consegue recuperar.
+Aplicar migrações à mão em uma ordem diferente em cada banco. Editar uma migração que já rodou. Registrar a versão fora da transação que faz a mudança. Executar COMMIT no SQLite depois que um comando da migração falhou. Escrever uma migração down que promete restaurar dados que não consegue recuperar.
 
 ## Segurança
 
