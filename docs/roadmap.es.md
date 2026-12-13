@@ -10,7 +10,7 @@
 - 05 · Agregación y agrupamiento: cerrado
 - 06 · Joins y operaciones de conjunto: candidato, gates pendientes
 - 07 · Subconsultas, CTEs y window functions: candidato, gates pendientes
-- 08 · Definición de datos e integridad: planificado
+- 08 · Definición de datos e integridad: candidato, gates pendientes
 - 09 · Modificación de datos y transacciones: planificado
 - 10 · Modelado de datos y normalización: planificado
 - 11 · Rendimiento e índices: planificado

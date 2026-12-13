@@ -10,7 +10,7 @@
 - 05 · Aggregation & Grouping: closed
 - 06 · Joins & Set Operations: candidate, gates pending
 - 07 · Subqueries, CTEs & Window Functions: candidate, gates pending
-- 08 · Data Definition & Integrity: planned
+- 08 · Data Definition & Integrity: candidate, gates pending
 - 09 · Data Modification & Transactions: planned
 - 10 · Data Modeling & Normalization: planned
 - 11 · Performance & Indexes: planned
