@@ -78,10 +78,24 @@ SHIFTS = (
 SUPERVISOR_CHECK = ("SELECT supervisor, COUNT(DISTINCT warehouse_code) AS warehouses FROM shift_plan"
                     " GROUP BY supervisor HAVING COUNT(DISTINCT warehouse_code) > 1")
 SUPERVISORS = (
+    "DROP TABLE IF EXISTS shift_assignments",
     "DROP TABLE IF EXISTS supervisors",
     "CREATE TEMP TABLE supervisors (supervisor TEXT PRIMARY KEY, warehouse_code TEXT NOT NULL)",
     "INSERT INTO supervisors (supervisor, warehouse_code) SELECT DISTINCT supervisor, warehouse_code FROM shift_plan",
+    "CREATE TEMP TABLE shift_assignments (shift TEXT NOT NULL,"
+    " supervisor TEXT NOT NULL REFERENCES supervisors (supervisor), PRIMARY KEY (shift, supervisor))",
+    "INSERT INTO shift_assignments (shift, supervisor) SELECT DISTINCT shift, supervisor FROM shift_plan",
+    "DROP TABLE shift_plan",
 )
+SHIFT_JOIN = ("SELECT s.warehouse_code, a.shift, a.supervisor FROM shift_assignments AS a"
+              " JOIN supervisors AS s ON s.supervisor = a.supervisor ORDER BY s.warehouse_code, a.shift")
+LOST_DEPENDENCY = (
+    "INSERT INTO supervisors (supervisor, warehouse_code) VALUES ('Lena', 'WH-N')",
+    "INSERT INTO shift_assignments (shift, supervisor) VALUES ('morning', 'Lena')",
+)
+SLOT_CHECK = ("SELECT s.warehouse_code, a.shift, COUNT(*) AS supervisors FROM shift_assignments AS a"
+              " JOIN supervisors AS s ON s.supervisor = a.supervisor"
+              " GROUP BY s.warehouse_code, a.shift HAVING COUNT(*) > 1")
 SUMMARY = (
     "DROP TABLE IF EXISTS line_copy",
     "DROP TABLE IF EXISTS order_summaries",
@@ -180,6 +194,10 @@ CASES = (
     case("bcnf-decomposed", "INSERT INTO supervisors (supervisor, warehouse_code) VALUES ('Rita', 'WH-S')",
          (*SHIFTS, *SUPERVISORS),
          **errors("UNIQUE constraint failed: supervisors.supervisor", "duplicate key value violates unique constraint")),
+    case("bcnf-lossless-join", SHIFT_JOIN, (*SHIFTS, *SUPERVISORS),
+         **both([("WH-N", "evening", "Rita"), ("WH-N", "morning", "Rita"), ("WH-S", "morning", "Omar")])),
+    case("bcnf-lost-dependency", SLOT_CHECK, (*SHIFTS, *SUPERVISORS, *LOST_DEPENDENCY),
+         **both([("WH-N", "morning", "2")])),
     # denormalization
     case("summary-matches", DRIFT_CHECK, SUMMARY, **both([])),
     case("summary-drift", DRIFT_CHECK, (*SUMMARY, LINE_CHANGE), **both([("2", "8470", "11960")])),
