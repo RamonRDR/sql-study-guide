@@ -12,7 +12,7 @@
 - 07 · Subqueries, CTEs e window functions: candidata, gates pendentes
 - 08 · Definição de dados e integridade: candidata, gates pendentes
 - 09 · Modificação de dados e transações: candidata, gates pendentes
-- 10 · Modelagem de dados e normalização: planejado
+- 10 · Modelagem de dados e normalização: candidata, gates pendentes
 - 11 · Desempenho e índices: planejado
 - 12 · Segurança e integração com aplicações: planejado
 - 13 · Projetos práticos: planejado

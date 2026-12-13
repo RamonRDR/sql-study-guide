@@ -2520,7 +2520,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/requirements-to-entities/README.md",
             "pt-BR": "modules/m08/requirements-to-entities/README.pt-BR.md",
@@ -2553,7 +2553,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/er-diagrams/README.md",
             "pt-BR": "modules/m08/er-diagrams/README.pt-BR.md",
@@ -2586,7 +2586,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/many-to-many/README.md",
             "pt-BR": "modules/m08/many-to-many/README.pt-BR.md",
@@ -2619,7 +2619,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/first-normal-form/README.md",
             "pt-BR": "modules/m08/first-normal-form/README.pt-BR.md",
@@ -2652,7 +2652,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/second-third-normal-forms/README.md",
             "pt-BR": "modules/m08/second-third-normal-forms/README.pt-BR.md",
@@ -2685,7 +2685,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/bcnf-and-limits/README.md",
             "pt-BR": "modules/m08/bcnf-and-limits/README.pt-BR.md",
@@ -2718,7 +2718,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/denormalization/README.md",
             "pt-BR": "modules/m08/denormalization/README.pt-BR.md",
@@ -2751,7 +2751,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/model-review/README.md",
             "pt-BR": "modules/m08/model-review/README.pt-BR.md",

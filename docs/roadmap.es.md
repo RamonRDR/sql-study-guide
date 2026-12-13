@@ -12,7 +12,7 @@
 - 07 · Subconsultas, CTEs y window functions: candidato, gates pendientes
 - 08 · Definición de datos e integridad: candidato, gates pendientes
 - 09 · Modificación de datos y transacciones: candidato, gates pendientes
-- 10 · Modelado de datos y normalización: planificado
+- 10 · Modelado de datos y normalización: candidato, gates pendientes
 - 11 · Rendimiento e índices: planificado
 - 12 · Seguridad e integración con aplicaciones: planificado
 - 13 · Proyectos prácticos: planificado
