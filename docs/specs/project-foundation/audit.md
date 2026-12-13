@@ -40,3 +40,7 @@ Sprint 03 closed, 12/12 accepted. 2026-12-12 · main `9046da590d974b096e08003ec9
 ## Sprint 04 closure
 
 Sprint 04 closed, 11/11 accepted. 2026-12-12 · main `1ee039f48b013bc989117585d2083bebee88820b` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7644032623) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48928652303). Squash of the audited HEAD `afda9bc`; tree `328049b189b7c7ea8860f2c7e2b2b25f142f04ad`, parent `9046da5`, verified signature; two Codex P2 findings (one-based OFFSET formula, ASCII-only lower matching) fixed and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7643960254).
+
+## Sprint 05 closure
+
+Sprint 05 closed, 11/11 accepted. 2026-12-12 · main `27f802b53ee5ed5be210033eb7c4340c8db34d4a` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644302114) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48930209471). Squash of the audited HEAD `a207db4`; tree `99e9af29675887bafd3c5cbe7ce1ed5bfd97d2aa`, parent `1ee039f`, verified signature; one Codex P2 finding (temporary-table setup not rerunnable after M02 in the same connection) fixed and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644276536).

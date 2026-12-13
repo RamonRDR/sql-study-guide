@@ -40,3 +40,7 @@ Sprint 03 cerrado, 12/12 aceptados. 2026-12-12 · main `9046da590d974b096e08003e
 ## Cierre del Sprint 04
 
 Sprint 04 cerrado, 11/11 aceptados. 2026-12-12 · main `1ee039f48b013bc989117585d2083bebee88820b` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7644032623) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48928652303). Squash del HEAD auditado `afda9bc`; tree `328049b189b7c7ea8860f2c7e2b2b25f142f04ad`, parent `9046da5`, firma verificada; dos hallazgos P2 de Codex (fórmula de OFFSET con páginas desde uno, comparación con lower solo para ASCII) corregidos y resueltos antes de la revisión final sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7643960254).
+
+## Cierre del Sprint 05
+
+Sprint 05 cerrado, 11/11 aceptados. 2026-12-12 · main `27f802b53ee5ed5be210033eb7c4340c8db34d4a` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644302114) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48930209471). Squash del HEAD auditado `a207db4`; tree `99e9af29675887bafd3c5cbe7ce1ed5bfd97d2aa`, parent `1ee039f`, firma verificada; un hallazgo P2 de Codex (preparación de la tabla temporal no reejecutable después del M02 en la misma conexión) corregido y resuelto antes de la revisión final sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644276536).
