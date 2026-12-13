@@ -39,6 +39,12 @@ DROP TABLE draft_products;
 SELECT sku FROM draft_prices;
 ```
 
+Remova a view quebrada antes de continuar, para que as próximas aulas sigam funcionando na mesma conexão. No PostgreSQL a view ainda existe e também é removida:
+
+```sql
+DROP VIEW IF EXISTS draft_prices;
+```
+
 Só no PostgreSQL, CASCADE remove a view também (execute a preparação da view de novo antes):
 
 ```sql

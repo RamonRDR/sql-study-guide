@@ -39,6 +39,12 @@ DROP TABLE draft_products;
 SELECT sku FROM draft_prices;
 ```
 
+Elimina la vista rota antes de continuar, para que las lecciones siguientes sigan funcionando en la misma conexión. En PostgreSQL la vista todavía existe y también se elimina:
+
+```sql
+DROP VIEW IF EXISTS draft_prices;
+```
+
 Solo en PostgreSQL, CASCADE elimina también la vista (ejecuta antes la preparación de la vista otra vez):
 
 ```sql

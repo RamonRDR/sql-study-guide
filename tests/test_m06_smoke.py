@@ -18,6 +18,9 @@ class M06SmokeTests(unittest.TestCase):
         with patch("builtins.print"):
             sql_cases.run_sqlite(m06_smoke.CASES, "M06")
 
+    def test_cases_continue_in_one_sqlite_connection(self):
+        sql_cases.sqlite_sequence(m06_smoke.CASES)
+
     def test_case_names_are_unique_and_cover_an_engine(self):
         names = [case["name"] for case in m06_smoke.CASES]
         self.assertEqual(len(names), len(set(names)))

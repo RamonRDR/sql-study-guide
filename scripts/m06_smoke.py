@@ -230,6 +230,8 @@ CASES = (
          sqlite=[], postgresql=Error("because other objects depend on it")),
     case("sqlite-broken-view", "SELECT sku FROM draft_prices", (*PRICE_VIEW, "DROP TABLE draft_products"),
          sqlite=Error("no such table"), postgresql=None),
+    case("sqlite-drop-broken-view", "DROP VIEW IF EXISTS draft_prices",
+         (*PRICE_VIEW, "DROP TABLE draft_products"), sqlite=[], postgresql=None),
     case("postgresql-drop-cascade", "SELECT COUNT(*) AS remaining_views FROM pg_views WHERE viewname = 'draft_prices'",
          (*PRICE_VIEW, "DROP TABLE draft_products CASCADE"), sqlite=None, postgresql=[("0",)]),
     case("drop-referenced-parent", "DROP TABLE draft_orders", (*DRAFT_ORDERS, *PAYMENTS),

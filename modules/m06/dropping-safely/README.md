@@ -39,6 +39,12 @@ DROP TABLE draft_products;
 SELECT sku FROM draft_prices;
 ```
 
+Remove the broken view before you continue, so later lessons keep working in the same connection. In PostgreSQL the view still exists and is removed too:
+
+```sql
+DROP VIEW IF EXISTS draft_prices;
+```
+
 PostgreSQL only, CASCADE removes the view too (rerun the view setup first):
 
 ```sql
