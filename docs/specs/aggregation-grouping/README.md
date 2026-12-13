@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-05.01 · Sprint 04 closure recorded
-- [ ] AC-05.02 · Trilingual specification and evidence scope
-- [ ] AC-05.03 · Exactly seven M03 lessons, 21 localized files
-- [ ] AC-05.04 · Controlled structure, objectives and navigation validated
-- [ ] AC-05.05 · 122 IDs, paths and dependencies preserved; 89 entries planned
-- [ ] AC-05.06 · Aggregates, NULL handling, GROUP BY, HAVING and COUNT forms verified on both engines
-- [ ] AC-05.07 · Dialect differences in AVG types, bare columns and aliases in HAVING made explicit
-- [ ] AC-05.08 · Every published statement verified and present in all locales
-- [ ] AC-05.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-05.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-05.11 · Authorized squash and post-merge closure
+- [x] AC-05.01 · Sprint 04 closure recorded
+- [x] AC-05.02 · Trilingual specification and evidence scope
+- [x] AC-05.03 · Exactly seven M03 lessons, 21 localized files
+- [x] AC-05.04 · Controlled structure, objectives and navigation validated
+- [x] AC-05.05 · 122 IDs, paths and dependencies preserved; 89 entries planned
+- [x] AC-05.06 · Aggregates, NULL handling, GROUP BY, HAVING and COUNT forms verified on both engines
+- [x] AC-05.07 · Dialect differences in AVG types, bare columns and aliases in HAVING made explicit
+- [x] AC-05.08 · Every published statement verified and present in all locales
+- [x] AC-05.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-05.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-05.11 · Authorized squash and post-merge closure
+
+Sprint 05 closed, 11/11 accepted. 2026-12-12 · main `27f802b53ee5ed5be210033eb7c4340c8db34d4a` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644302114) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48930209471).

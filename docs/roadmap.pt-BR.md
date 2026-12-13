@@ -7,8 +7,8 @@
 - 02 · Primeiros passos e fundamentos: encerrada
 - 03 · Modelo relacional e tipos de dados: encerrada
 - 04 · Consultas em uma tabela: encerrada
-- 05 · Agregação e agrupamento: candidata, gates pendentes
-- 06 · Joins e operações de conjunto: planejado
+- 05 · Agregação e agrupamento: encerrada
+- 06 · Joins e operações de conjunto: candidata, gates pendentes
 - 07 · Subqueries, CTEs e window functions: planejado
 - 08 · Definição de dados e integridade: planejado
 - 09 · Modificação de dados e transações: planejado
@@ -35,3 +35,5 @@ Sprint 02 encerrada, 13/13 aceitos. 2026-12-12 · main `07494f7ece75eca1f5b97729
 Sprint 03 encerrada, 12/12 aceitos. 2026-12-12 · main `9046da590d974b096e08003ec998842742449cfe` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/4#issuecomment-7643516019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48925752483).
 
 Sprint 04 encerrada, 11/11 aceitos. 2026-12-12 · main `1ee039f48b013bc989117585d2083bebee88820b` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/5#issuecomment-7644032623) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48928652303).
+
+Sprint 05 encerrada, 11/11 aceitos. 2026-12-12 · main `27f802b53ee5ed5be210033eb7c4340c8db34d4a` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644302114) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48930209471).
