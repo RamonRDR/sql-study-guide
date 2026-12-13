@@ -58,7 +58,9 @@ ROLLBACK;
 A savepoint that was never created:
 
 ```sql
+BEGIN;
 ROLLBACK TO SAVEPOINT never_created;
+ROLLBACK;
 ```
 
 ## Expected results

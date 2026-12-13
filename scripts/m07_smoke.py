@@ -214,6 +214,13 @@ POSTGRESQL_SESSIONS = (
       "ROLLBACK TO SAVEPOINT before_move_in", MOVE_IN, STOCK_BY_WAREHOUSE),
      AFTER_TRANSFER, ("violates foreign key constraint",)),
 )
+# Bare session scripts run without the dataset prelude, exactly as a lesson
+# publishes them, for statements whose behaviour depends on an open transaction.
+POSTGRESQL_BARE_SESSIONS = (
+    ("postgresql-missing-savepoint-in-transaction",
+     ("BEGIN", "ROLLBACK TO SAVEPOINT never_created", "ROLLBACK"),
+     [], ('savepoint "never_created" does not exist',)),
+)
 POSTGRESQL_ISOLATION = (
     ("BEGIN ISOLATION LEVEL REPEATABLE READ", "repeatable read"),
     ("BEGIN ISOLATION LEVEL SERIALIZABLE", "serializable"),
@@ -262,8 +269,13 @@ def run_postgres_sessions(prefix):
     if located is None:
         raise RuntimeError("required client missing: psql")
     executable = str(Path(located).absolute())
-    for name, statements, expected_rows, expected_errors in POSTGRESQL_SESSIONS:
-        script = postgres_prelude() + ["\\set ON_ERROR_STOP off"] + [s + ";" for s in statements] + ["ROLLBACK;"]
+    sessions = [(name, statements, rows, errors, True) for name, statements, rows, errors in POSTGRESQL_SESSIONS]
+    sessions += [(name, statements, rows, errors, False) for name, statements, rows, errors in POSTGRESQL_BARE_SESSIONS]
+    for name, statements, expected_rows, expected_errors, with_dataset in sessions:
+        if with_dataset:
+            script = postgres_prelude() + ["\\set ON_ERROR_STOP off"] + [s + ";" for s in statements] + ["ROLLBACK;"]
+        else:
+            script = ["\\set ON_ERROR_STOP off"] + [s + ";" for s in statements]
         result = psql(executable, "\n".join(script) + "\n")
         rows = session_rows(result.stdout)
         position = 0

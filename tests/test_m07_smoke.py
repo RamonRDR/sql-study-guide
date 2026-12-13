@@ -25,6 +25,9 @@ def published_statements():
         for statement in statements:
             if statement not in HARNESS_ONLY:
                 yield name, statement
+    for name, statements, _, _ in m07_smoke.POSTGRESQL_BARE_SESSIONS:
+        for statement in statements:
+            yield name, statement
     for begin, _ in m07_smoke.POSTGRESQL_ISOLATION:
         yield "isolation", begin
     yield "isolation", m07_smoke.ISOLATION_QUERY
@@ -42,6 +45,7 @@ class M07SmokeTests(unittest.TestCase):
     def test_case_names_are_unique_and_cover_an_engine(self):
         names = [case["name"] for case in m07_smoke.CASES] + [name for name, _ in m07_smoke.SQLITE_SESSIONS]
         names += [name for name, *_ in m07_smoke.POSTGRESQL_SESSIONS]
+        names += [name for name, *_ in m07_smoke.POSTGRESQL_BARE_SESSIONS]
         self.assertEqual(len(names), len(set(names)))
         for case in m07_smoke.CASES:
             self.assertFalse(case["sqlite"] is None and case["postgresql"] is None, case["name"])
