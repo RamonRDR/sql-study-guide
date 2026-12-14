@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-07.01 · Sprint 06 closure recorded after its merge
-- [ ] AC-07.02 · Trilingual specification and evidence scope
-- [ ] AC-07.03 · Exactly ten M05 lessons, 30 localized files
-- [ ] AC-07.04 · Controlled structure, objectives and navigation validated
-- [ ] AC-07.05 · 122 IDs, paths and dependencies preserved; 70 entries planned
-- [ ] AC-07.06 · Subqueries, CTEs, recursion and window functions verified on both engines
-- [ ] AC-07.07 · Dialect differences in scalar subqueries, AVG types, window errors and date arithmetic made explicit
-- [ ] AC-07.08 · Every published statement verified and present in all locales
-- [ ] AC-07.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-07.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-07.11 · Authorized squash and post-merge closure
+- [x] AC-07.01 · Sprint 06 closure recorded after its merge
+- [x] AC-07.02 · Trilingual specification and evidence scope
+- [x] AC-07.03 · Exactly ten M05 lessons, 30 localized files
+- [x] AC-07.04 · Controlled structure, objectives and navigation validated
+- [x] AC-07.05 · 122 IDs, paths and dependencies preserved; 70 entries planned
+- [x] AC-07.06 · Subqueries, CTEs, recursion and window functions verified on both engines
+- [x] AC-07.07 · Dialect differences in scalar subqueries, AVG types, window errors and date arithmetic made explicit
+- [x] AC-07.08 · Every published statement verified and present in all locales
+- [x] AC-07.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-07.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-07.11 · Authorized squash and post-merge closure
+
+Sprint 07 closed, 11/11 accepted. 2026-12-14 · main `27e5d773e3e9eba9633c0fc4e8b462e4fbc53794` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/8#issuecomment-7717807558) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49420864972).
