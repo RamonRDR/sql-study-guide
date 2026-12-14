@@ -1895,7 +1895,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/create-table/README.md",
             "pt-BR": "modules/m06/create-table/README.pt-BR.md",
@@ -1928,7 +1928,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/not-null-default/README.md",
             "pt-BR": "modules/m06/not-null-default/README.pt-BR.md",
@@ -1961,7 +1961,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/unique-and-check/README.md",
             "pt-BR": "modules/m06/unique-and-check/README.pt-BR.md",
@@ -1995,7 +1995,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/key-constraints/README.md",
             "pt-BR": "modules/m06/key-constraints/README.pt-BR.md",
@@ -2028,7 +2028,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/alter-table/README.md",
             "pt-BR": "modules/m06/alter-table/README.pt-BR.md",
@@ -2061,7 +2061,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/dropping-safely/README.md",
             "pt-BR": "modules/m06/dropping-safely/README.pt-BR.md",
@@ -2095,7 +2095,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/views/README.md",
             "pt-BR": "modules/m06/views/README.pt-BR.md",
@@ -2128,7 +2128,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/generated-columns/README.md",
             "pt-BR": "modules/m06/generated-columns/README.pt-BR.md",
@@ -2161,7 +2161,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/schema-migrations/README.md",
             "pt-BR": "modules/m06/schema-migrations/README.pt-BR.md",

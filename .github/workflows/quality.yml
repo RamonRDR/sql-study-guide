@@ -55,6 +55,8 @@ jobs:
         run: python -m scripts.m04_smoke
       - name: M05 examples (SQLite)
         run: python -m scripts.m05_smoke
+      - name: M06 examples (SQLite)
+        run: python -m scripts.m06_smoke
 
   postgresql:
     name: PostgreSQL Smoke (ubuntu-latest)
@@ -97,6 +99,7 @@ jobs:
           python -m scripts.m03_smoke --postgres
           python -m scripts.m04_smoke --postgres
           python -m scripts.m05_smoke --postgres
+          python -m scripts.m06_smoke --postgres
       - name: Start preinstalled PostgreSQL and create login role
         run: |
           sudo systemctl start postgresql.service
@@ -114,3 +117,4 @@ jobs:
           python -m scripts.m03_smoke --postgres
           python -m scripts.m04_smoke --postgres
           python -m scripts.m05_smoke --postgres
+          python -m scripts.m06_smoke --postgres
