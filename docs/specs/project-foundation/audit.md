@@ -44,3 +44,15 @@ Sprint 04 closed, 11/11 accepted. 2026-12-12 · main `1ee039f48b013bc989117585d2
 ## Sprint 05 closure
 
 Sprint 05 closed, 11/11 accepted. 2026-12-12 · main `27f802b53ee5ed5be210033eb7c4340c8db34d4a` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644302114) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48930209471). Squash of the audited HEAD `a207db4`; tree `99e9af29675887bafd3c5cbe7ce1ed5bfd97d2aa`, parent `1ee039f`, verified signature; one Codex P2 finding (temporary-table setup not rerunnable after M02 in the same connection) fixed and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644276536).
+
+## Sprint 06 closure
+
+Sprint 06 closed, 11/11 accepted. 2026-12-13 · main `ca1d3ac728ce85738b603cc7df89b55e891c447b` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/7#issuecomment-7677447308) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49143911401). Squash of the audited HEAD `5336c71`; tree `50ecc010891f98bd447af0d208292ba22a0bf9cb`, parent `27f802b`, verified signature; two Codex P2 findings (the left-join count check and cancelled orders in category revenue) fixed and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/7#issuecomment-7644603855).
+
+## Sprint 07 closure
+
+Sprint 07 closed, 11/11 accepted. 2026-12-14 · main `27e5d773e3e9eba9633c0fc4e8b462e4fbc53794` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/8#issuecomment-7717807558) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49420864972). Squash of the audited HEAD `af30d99`; tree `386d77fe91b16e1c4f32e6002d7646168b625dfc`, parent `ca1d3ac`, verified signature; no Codex findings on the stacked HEAD or the updated HEAD. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/8#issuecomment-7677640386).
+
+## Sprint 08 closure
+
+Sprint 08 closed, 11/11 accepted. 2026-12-14 · main `a265c00746c122c7802932546d85e1360c0f0304` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717920297) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49423300608). Squash of the audited HEAD `b311e84`; tree `786aea64c6d46356ceb8b33b72235890363b935d`, parent `27e5d77`, verified signature; two Codex P2 findings (the broken SQLite view leaking into later lessons and the explicit rollback after a failed migration step) fixed and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717853907).

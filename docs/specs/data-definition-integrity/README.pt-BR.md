@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Escopo: nove aulas do M06 (27 documentos Markdown) sobre CREATE TABLE, NOT NULL e DEFAULT, restrições UNIQUE e CHECK, chaves primárias e estrangeiras com ações ON DELETE, ALTER TABLE, remoção segura de objetos, views, colunas geradas e fundamentos de migração de schema. O contrato 0.2.0 e o dataset v1.0.0 não mudam; IDs, pré-requisitos, o inventário Extended e os 183 caminhos reservados restantes são preservados. Todo objeto que uma aula cria é uma tabela ou view temporária cuja preparação a remove antes, as chaves estrangeiras referenciam apenas outras tabelas temporárias, e os dois exemplos que mudam linhas do dataset rodam dentro de BEGIN e ROLLBACK. Resultados e erros específicos de um motor são indicados. Este PR está empilhado sobre o PR da Sprint 07 e não registra encerramento: o encerramento da Sprint 07 é registrado aqui depois do merge da Sprint 07. Sem alterações em release, catálogo de referência, banco de avaliações ou integração.
+Escopo: nove aulas do M06 (27 documentos Markdown) sobre CREATE TABLE, NOT NULL e DEFAULT, restrições UNIQUE e CHECK, chaves primárias e estrangeiras com ações ON DELETE, ALTER TABLE, remoção segura de objetos, views, colunas geradas e fundamentos de migração de schema. O contrato 0.2.0 e o dataset v1.0.0 não mudam; IDs, pré-requisitos, o inventário Extended e os 183 caminhos reservados restantes são preservados. Todo objeto que uma aula cria é uma tabela ou view temporária cuja preparação a remove antes, as chaves estrangeiras referenciam apenas outras tabelas temporárias, e os dois exemplos que mudam linhas do dataset rodam dentro de BEGIN e ROLLBACK. Resultados e erros específicos de um motor são indicados. O encerramento da Sprint 07 é registrado aqui. Sem alterações em release, catálogo de referência, banco de avaliações ou integração.
 
 Sequência: especificação → casos fixos → conteúdo → validação e testes → CI/Codex → auditoria → squash autorizado → encerramento pós-merge. Nenhum gate é declarado antes da evidência.
 
@@ -12,14 +12,16 @@ Sequência: especificação → casos fixos → conteúdo → validação e test
 
 ## Critérios de aceite
 
-- [ ] AC-08.01 · Encerramento da Sprint 07 registrado depois do seu merge
-- [ ] AC-08.02 · Especificação trilíngue e escopo de evidências
-- [ ] AC-08.03 · Exatamente nove aulas do M06, 27 arquivos localizados
-- [ ] AC-08.04 · Estrutura controlada, objetivos e navegação validados
-- [ ] AC-08.05 · 122 IDs, caminhos e dependências preservados; 61 entradas planejadas
-- [ ] AC-08.06 · Restrições, chaves, ALTER, DROP, views, colunas geradas e migrações verificadas nos dois motores
-- [ ] AC-08.07 · Diferenças de dialeto em tipos, chaves, ALTER TABLE, dependências, views e colunas geradas explícitas
-- [ ] AC-08.08 · Todo comando publicado verificado e presente nos três idiomas
-- [ ] AC-08.09 · Três runners e job PostgreSQL aprovados com logs reais
-- [ ] AC-08.10 · Codex Review no HEAD exato e auditoria independente
-- [ ] AC-08.11 · Squash autorizado e encerramento pós-merge
+- [x] AC-08.01 · Encerramento da Sprint 07 registrado depois do seu merge
+- [x] AC-08.02 · Especificação trilíngue e escopo de evidências
+- [x] AC-08.03 · Exatamente nove aulas do M06, 27 arquivos localizados
+- [x] AC-08.04 · Estrutura controlada, objetivos e navegação validados
+- [x] AC-08.05 · 122 IDs, caminhos e dependências preservados; 61 entradas planejadas
+- [x] AC-08.06 · Restrições, chaves, ALTER, DROP, views, colunas geradas e migrações verificadas nos dois motores
+- [x] AC-08.07 · Diferenças de dialeto em tipos, chaves, ALTER TABLE, dependências, views e colunas geradas explícitas
+- [x] AC-08.08 · Todo comando publicado verificado e presente nos três idiomas
+- [x] AC-08.09 · Três runners e job PostgreSQL aprovados com logs reais
+- [x] AC-08.10 · Codex Review no HEAD exato e auditoria independente
+- [x] AC-08.11 · Squash autorizado e encerramento pós-merge
+
+Sprint 08 encerrada, 11/11 aceitos. 2026-12-14 · main `a265c00746c122c7802932546d85e1360c0f0304` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717920297) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49423300608).

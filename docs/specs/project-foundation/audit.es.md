@@ -44,3 +44,15 @@ Sprint 04 cerrado, 11/11 aceptados. 2026-12-12 · main `1ee039f48b013bc989117585
 ## Cierre del Sprint 05
 
 Sprint 05 cerrado, 11/11 aceptados. 2026-12-12 · main `27f802b53ee5ed5be210033eb7c4340c8db34d4a` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644302114) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48930209471). Squash del HEAD auditado `a207db4`; tree `99e9af29675887bafd3c5cbe7ce1ed5bfd97d2aa`, parent `1ee039f`, firma verificada; un hallazgo P2 de Codex (preparación de la tabla temporal no reejecutable después del M02 en la misma conexión) corregido y resuelto antes de la revisión final sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644276536).
+
+## Cierre del Sprint 06
+
+Sprint 06 cerrado, 11/11 aceptados. 2026-12-13 · main `ca1d3ac728ce85738b603cc7df89b55e891c447b` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/7#issuecomment-7677447308) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49143911401). Squash del HEAD auditado `5336c71`; tree `50ecc010891f98bd447af0d208292ba22a0bf9cb`, parent `27f802b`, firma verificada; dos hallazgos P2 de Codex (la comprobación de conteo del left join y los pedidos cancelados en los ingresos por categoría) corregidos y resueltos antes de la revisión final sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/7#issuecomment-7644603855).
+
+## Cierre del Sprint 07
+
+Sprint 07 cerrado, 11/11 aceptados. 2026-12-14 · main `27e5d773e3e9eba9633c0fc4e8b462e4fbc53794` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/8#issuecomment-7717807558) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49420864972). Squash del HEAD auditado `af30d99`; tree `386d77fe91b16e1c4f32e6002d7646168b625dfc`, parent `ca1d3ac`, firma verificada; ningún hallazgo de Codex en el HEAD apilado ni en el HEAD actualizado. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/8#issuecomment-7677640386).
+
+## Cierre del Sprint 08
+
+Sprint 08 cerrado, 11/11 aceptados. 2026-12-14 · main `a265c00746c122c7802932546d85e1360c0f0304` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717920297) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49423300608). Squash del HEAD auditado `b311e84`; tree `786aea64c6d46356ceb8b33b72235890363b935d`, parent `27e5d77`, firma verificada; dos hallazgos P2 de Codex (la vista rota de SQLite que se filtraba a lecciones posteriores y el rollback explícito tras un paso de migración fallido) corregidos y resueltos antes de la revisión final sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717853907).
