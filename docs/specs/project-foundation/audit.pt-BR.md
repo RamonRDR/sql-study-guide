@@ -52,3 +52,7 @@ Sprint 06 encerrada, 11/11 aceitos. 2026-12-13 · main `ca1d3ac728ce85738b603cc7
 ## Encerramento da Sprint 07
 
 Sprint 07 encerrada, 11/11 aceitos. 2026-12-14 · main `27e5d773e3e9eba9633c0fc4e8b462e4fbc53794` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/8#issuecomment-7717807558) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49420864972). Squash do HEAD auditado `af30d99`; tree `386d77fe91b16e1c4f32e6002d7646168b625dfc`, parent `ca1d3ac`, assinatura verificada; nenhum achado do Codex no HEAD empilhado nem no HEAD atualizado. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/8#issuecomment-7677640386).
+
+## Encerramento da Sprint 08
+
+Sprint 08 encerrada, 11/11 aceitos. 2026-12-14 · main `a265c00746c122c7802932546d85e1360c0f0304` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717920297) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49423300608). Squash do HEAD auditado `b311e84`; tree `786aea64c6d46356ceb8b33b72235890363b935d`, parent `27e5d77`, assinatura verificada; dois achados P2 do Codex (a view quebrada do SQLite vazando para aulas seguintes e o rollback explícito após uma etapa de migração com falha) corrigidos e resolvidos antes da revisão final sem achados. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717853907).
