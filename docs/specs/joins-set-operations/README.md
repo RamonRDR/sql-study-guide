@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-06.01 · Sprint 05 closure recorded
-- [ ] AC-06.02 · Trilingual specification and evidence scope
-- [ ] AC-06.03 · Exactly nine M04 lessons, 27 localized files
-- [ ] AC-06.04 · Controlled structure, objectives and navigation validated
-- [ ] AC-06.05 · 122 IDs, paths and dependencies preserved; 80 entries planned
-- [ ] AC-06.06 · Inner, outer, self, cross, semi and anti joins and set operations verified on both engines
-- [ ] AC-06.07 · Dialect differences in outer join support, INTERSECT ALL and error messages made explicit
-- [ ] AC-06.08 · Every published statement verified and present in all locales
-- [ ] AC-06.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-06.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-06.11 · Authorized squash and post-merge closure
+- [x] AC-06.01 · Sprint 05 closure recorded
+- [x] AC-06.02 · Trilingual specification and evidence scope
+- [x] AC-06.03 · Exactly nine M04 lessons, 27 localized files
+- [x] AC-06.04 · Controlled structure, objectives and navigation validated
+- [x] AC-06.05 · 122 IDs, paths and dependencies preserved; 80 entries planned
+- [x] AC-06.06 · Inner, outer, self, cross, semi and anti joins and set operations verified on both engines
+- [x] AC-06.07 · Dialect differences in outer join support, INTERSECT ALL and error messages made explicit
+- [x] AC-06.08 · Every published statement verified and present in all locales
+- [x] AC-06.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-06.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-06.11 · Authorized squash and post-merge closure
+
+Sprint 06 closed, 11/11 accepted. 2026-12-13 · main `ca1d3ac728ce85738b603cc7df89b55e891c447b` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/7#issuecomment-7677447308) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49143911401).

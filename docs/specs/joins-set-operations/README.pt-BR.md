@@ -12,14 +12,16 @@ Sequência: especificação → casos fixos → conteúdo → validação e test
 
 ## Critérios de aceite
 
-- [ ] AC-06.01 · Encerramento da Sprint 05 registrado
-- [ ] AC-06.02 · Especificação trilíngue e escopo de evidências
-- [ ] AC-06.03 · Exatamente nove aulas do M04, 27 arquivos localizados
-- [ ] AC-06.04 · Estrutura controlada, objetivos e navegação validados
-- [ ] AC-06.05 · 122 IDs, caminhos e dependências preservados; 80 entradas planejadas
-- [ ] AC-06.06 · Joins inner, outer, self, cross, semi e anti e operações de conjunto verificados nos dois motores
-- [ ] AC-06.07 · Diferenças de dialeto no suporte a outer joins, INTERSECT ALL e mensagens de erro explícitas
-- [ ] AC-06.08 · Todo comando publicado verificado e presente nos três idiomas
-- [ ] AC-06.09 · Três runners e job PostgreSQL aprovados com logs reais
-- [ ] AC-06.10 · Codex Review no HEAD exato e auditoria independente
-- [ ] AC-06.11 · Squash autorizado e encerramento pós-merge
+- [x] AC-06.01 · Encerramento da Sprint 05 registrado
+- [x] AC-06.02 · Especificação trilíngue e escopo de evidências
+- [x] AC-06.03 · Exatamente nove aulas do M04, 27 arquivos localizados
+- [x] AC-06.04 · Estrutura controlada, objetivos e navegação validados
+- [x] AC-06.05 · 122 IDs, caminhos e dependências preservados; 80 entradas planejadas
+- [x] AC-06.06 · Joins inner, outer, self, cross, semi e anti e operações de conjunto verificados nos dois motores
+- [x] AC-06.07 · Diferenças de dialeto no suporte a outer joins, INTERSECT ALL e mensagens de erro explícitas
+- [x] AC-06.08 · Todo comando publicado verificado e presente nos três idiomas
+- [x] AC-06.09 · Três runners e job PostgreSQL aprovados com logs reais
+- [x] AC-06.10 · Codex Review no HEAD exato e auditoria independente
+- [x] AC-06.11 · Squash autorizado e encerramento pós-merge
+
+Sprint 06 encerrada, 11/11 aceitos. 2026-12-13 · main `ca1d3ac728ce85738b603cc7df89b55e891c447b` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/7#issuecomment-7677447308) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49143911401).
