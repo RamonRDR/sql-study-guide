@@ -9,8 +9,8 @@
 - 04 · Consultas en una tabla: cerrado
 - 05 · Agregación y agrupamiento: cerrado
 - 06 · Joins y operaciones de conjunto: cerrado
-- 07 · Subconsultas, CTEs y window functions: candidato, gates pendientes
-- 08 · Definición de datos e integridad: planificado
+- 07 · Subconsultas, CTEs y window functions: cerrado
+- 08 · Definición de datos e integridad: candidato, gates pendientes
 - 09 · Modificación de datos y transacciones: planificado
 - 10 · Modelado de datos y normalización: planificado
 - 11 · Rendimiento e índices: planificado
@@ -39,3 +39,5 @@ Sprint 04 cerrado, 11/11 aceptados. 2026-12-12 · main `1ee039f48b013bc989117585
 Sprint 05 cerrado, 11/11 aceptados. 2026-12-12 · main `27f802b53ee5ed5be210033eb7c4340c8db34d4a` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/6#issuecomment-7644302114) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/48930209471).
 
 Sprint 06 cerrado, 11/11 aceptados. 2026-12-13 · main `ca1d3ac728ce85738b603cc7df89b55e891c447b` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/7#issuecomment-7677447308) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49143911401).
+
+Sprint 07 cerrado, 11/11 aceptados. 2026-12-14 · main `27e5d773e3e9eba9633c0fc4e8b462e4fbc53794` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/8#issuecomment-7717807558) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49420864972).

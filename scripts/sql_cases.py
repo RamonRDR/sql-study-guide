@@ -56,6 +56,31 @@ def sqlite_case(case):
         connection.close()
 
 
+def sqlite_sequence(cases):
+    """Run the SQLite cases in order in one connection, as a learner would."""
+    connection = sqlite3.connect(":memory:")
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+        for script in dataset_sql():
+            connection.executescript(script)
+        for case in cases:
+            expected = case.get("sqlite")
+            if expected is None:
+                continue
+            try:
+                for statement in case.get("setup", ()):
+                    connection.execute(statement)
+                rows = text_rows(connection.execute(case["sql"]).fetchall())
+            except sqlite3.Error as exc:
+                if isinstance(expected, Error) and expected.text in str(exc):
+                    continue
+                raise RuntimeError(f"SQLite sequence {case['name']}: unexpected error {exc}") from exc
+            if rows != expected:
+                raise RuntimeError(f"SQLite sequence {case['name']}: unexpected result {rows!r}")
+    finally:
+        connection.close()
+
+
 def run_sqlite(cases, prefix):
     for case in cases:
         if case.get("sqlite") is None:
