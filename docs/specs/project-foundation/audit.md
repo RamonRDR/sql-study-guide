@@ -92,3 +92,7 @@ Sprint 16 closed, 11/11 accepted. 2026-12-15 · main `497f09937a209e6aa256cd860d
 ## Sprint 17 closure
 
 Sprint 17 closed, 11/11 accepted. 2026-12-15 · main `711f4c9cb4dfdfb12d079996c107b9077f29d63d` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/18#issuecomment-7738637271) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49563300611). Squash of the audited HEAD `9cbae12`; tree `59cdbbd926af25fa16da4581543dece2d8ff3567`, parent `497f099`, verified signature; the Codex review completed without findings on the first round; [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/18#issuecomment-7738149630).
+
+## Sprint 18 closure
+
+Sprint 18 closed, 11/11 accepted. 2026-12-15 · main `4d83a4988cc883602226e7c4afc22adcc441784d` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/19#issuecomment-7740197646) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49574316155). Squash of the audited HEAD `b14172e`; tree `a32a760b0bc66a924b984891f19a378933f338f6`, parent `711f4c9`, verified signature; six valid Codex P2 findings across five review rounds and one Windows-only fixture failure were fixed, answered and resolved, and the final review completed without findings; [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/19#issuecomment-7739700345).

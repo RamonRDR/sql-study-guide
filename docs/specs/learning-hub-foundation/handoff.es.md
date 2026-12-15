@@ -15,4 +15,6 @@ Ejecútelo desde herramientas aprobadas por separado, con un repositorio local e
 python -m scripts.learning_hub_consumer --repository PATH --lock PATH
 ```
 
+Mantenimiento: el consumidor comprueba un snapshot fijado con los validadores y renderizadores de confianza actuales. Un cambio en la salida generada, en un esquema o en un validador, por tanto, hace que un pin antiguo dé HOLD (content). Planifique ese cambio junto con una actualización revisada aparte del lock de referencia a una revisión que las nuevas herramientas acepten; el lock nunca puede apuntar al propio commit del cambio.
+
 Próximos pasos fuera de este sprint, cada uno con su propia aprobación: la identidad visual del repositorio, el social preview y una release con etiqueta; después, un cambio revisado en el registro que añada un adaptador sql, incluya esta guía después de las guías ya publicadas con el pin de la release aprobada y añada enlaces recíprocos en los README del Learning Hub.

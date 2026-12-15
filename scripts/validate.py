@@ -80,6 +80,7 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/learning_hub_consumer.py",
                   "schemas/revision-lock.schema.json",
                   "tests/fixtures/learning-hub/reference-lock.json",
+                  "scripts/final_qa.py",
                   "dataset/inventory/schema.sql",
                   "dataset/inventory/seed.sql")
 

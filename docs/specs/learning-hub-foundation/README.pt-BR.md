@@ -12,14 +12,16 @@ tests/test_learning_hub_consumer.py roda o consumidor neste repositório e num c
 
 ## Critérios de aceite
 
-- [ ] AC-18.01 · Encerramento da Sprint 17 registrado
-- [ ] AC-18.02 · Especificação, contrato de integração e handoff trilíngues
-- [ ] AC-18.03 · Schema do lock de revisão 1.0.0 com forma estrita, versões exatas e 12 caminhos fixados
-- [ ] AC-18.04 · O lock de referência fixa o commit e a tree de encerramento da Sprint 17; não é ativo nem autorreferente
-- [ ] AC-18.05 · Consumidor offline e somente leitura: schemas confiáveis, identidade de objetos brutos, sem fetch, checkout, replacement nem execução
-- [ ] AC-18.06 · Checagens da tree completa: só arquivos regulares, caminhos seguros sem colisão e limites de tamanho
-- [ ] AC-18.07 · Validadores confiáveis e páginas geradas byte a byte em memória; links locais resolvidos
-- [ ] AC-18.08 · Testes negativos discriminantes, repositório que não muda e rollback local ao teste
-- [ ] AC-18.09 · Currículo, catálogos, schemas e outros repositórios inalterados; sem registro, release nem tag
-- [ ] AC-18.10 · Três runners e job PostgreSQL aprovados com logs reais; Codex Review no HEAD exato e auditoria independente
-- [ ] AC-18.11 · Squash autorizado e encerramento pós-merge
+- [x] AC-18.01 · Encerramento da Sprint 17 registrado
+- [x] AC-18.02 · Especificação, contrato de integração e handoff trilíngues
+- [x] AC-18.03 · Schema do lock de revisão 1.0.0 com forma estrita, versões exatas e 12 caminhos fixados
+- [x] AC-18.04 · O lock de referência fixa o commit e a tree de encerramento da Sprint 17; não é ativo nem autorreferente
+- [x] AC-18.05 · Consumidor offline e somente leitura: schemas confiáveis, identidade de objetos brutos, sem fetch, checkout, replacement nem execução
+- [x] AC-18.06 · Checagens da tree completa: só arquivos regulares, caminhos seguros sem colisão e limites de tamanho
+- [x] AC-18.07 · Validadores confiáveis e páginas geradas byte a byte em memória; links locais resolvidos
+- [x] AC-18.08 · Testes negativos discriminantes, repositório que não muda e rollback local ao teste
+- [x] AC-18.09 · Currículo, catálogos, schemas e outros repositórios inalterados; sem registro, release nem tag
+- [x] AC-18.10 · Três runners e job PostgreSQL aprovados com logs reais; Codex Review no HEAD exato e auditoria independente
+- [x] AC-18.11 · Squash autorizado e encerramento pós-merge
+
+Sprint 18 encerrada, 11/11 aceitos. 2026-12-15 · main `4d83a4988cc883602226e7c4afc22adcc441784d` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/19#issuecomment-7740197646) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49574316155).
