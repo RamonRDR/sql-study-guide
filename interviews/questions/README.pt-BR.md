@@ -815,7 +815,7 @@ Referências curriculares: [Segunda e terceira formas normais](../../modules/m08
 
 **Pergunta:** Uma tabela order_items também guarda customer_name e category_name. Explique as anomalias que isso causa e como a normalização as corrige.
 
-**Resposta modelo:** customer_name depende do pedido, não da linha do pedido, e category_name depende do produto: são dependências parciais e transitivas. Renomear um cliente exige atualizar muitas linhas (anomalia de atualização), uma categoria sem produtos não pode ser guardada (anomalia de inserção) e excluir a última linha perde informação (anomalia de exclusão). Mover cada fato para a tabela cuja chave o determina, orders e categories, as elimina; os joins reconstroem o relatório.
+**Resposta modelo:** customer_name é determinado pelo cliente (order_id → customer_id → customer_name) e category_name pela categoria do produto (product_id → category_id → category_name): nenhum depende da linha do pedido em si, então são dependências parciais e transitivas. Renomear um cliente exige atualizar muitas linhas (anomalia de atualização), uma categoria sem produtos não pode ser guardada (anomalia de inserção) e excluir a última linha perde informação (anomalia de exclusão). Mover cada fato para a tabela cuja chave o determina as elimina: o nome para customers, com orders guardando só customer_id, e o nome da categoria para categories, com products guardando só category_id. Mover customer_name para orders não bastaria, porque um cliente com vários pedidos ainda repetiria o nome. Os joins reconstroem o relatório.
 
 **Âncoras de avaliação (0–2 pontos cada)**
 
@@ -827,6 +827,7 @@ Referências curriculares: [Segunda e terceira formas normais](../../modules/m08
 **Erros comuns**
 
 - Recitar definições de formas normais sem exemplo
+- Mover customer_name para orders, o que ainda o repete em cada pedido do mesmo cliente
 
 **Aprofundamento:** Quando você manteria um valor copiado de propósito?
 

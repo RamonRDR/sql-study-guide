@@ -815,7 +815,7 @@ Referencias curriculares: [Segunda y tercera formas normales](../../modules/m08/
 
 **Pregunta:** Una tabla order_items también guarda customer_name y category_name. Explique las anomalías que causa y cómo las corrige la normalización.
 
-**Respuesta modelo:** customer_name depende del pedido, no de la línea del pedido, y category_name depende del producto: son dependencias parciales y transitivas. Renombrar un cliente exige actualizar muchas filas (anomalía de actualización), una categoría sin productos no se puede guardar (anomalía de inserción) y borrar la última línea pierde información (anomalía de borrado). Mover cada hecho a la tabla cuya clave lo determina, orders y categories, las elimina; los joins reconstruyen el informe.
+**Respuesta modelo:** customer_name lo determina el cliente (order_id → customer_id → customer_name) y category_name la categoría del producto (product_id → category_id → category_name): ninguno depende de la línea del pedido en sí, así que son dependencias parciales y transitivas. Renombrar un cliente exige actualizar muchas filas (anomalía de actualización), una categoría sin productos no se puede guardar (anomalía de inserción) y borrar la última línea pierde información (anomalía de borrado). Mover cada hecho a la tabla cuya clave lo determina las elimina: el nombre a customers, con orders guardando solo customer_id, y el nombre de la categoría a categories, con products guardando solo category_id. Mover customer_name a orders no bastaría, porque un cliente con varios pedidos seguiría repitiendo el nombre. Los joins reconstruyen el informe.
 
 **Anclas de evaluación (0–2 puntos cada una)**
 
@@ -827,6 +827,7 @@ Referencias curriculares: [Segunda y tercera formas normales](../../modules/m08/
 **Errores comunes**
 
 - Recitar definiciones de formas normales sin ejemplo
+- Mover customer_name a orders, lo que aún lo repite en cada pedido del mismo cliente
 
 **Profundización:** ¿Cuándo mantendría un valor copiado a propósito?
 

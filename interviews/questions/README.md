@@ -815,7 +815,7 @@ Curriculum references: [Second and third normal forms](../../modules/m08/second-
 
 **Question:** An order_items table also stores customer_name and category_name. Explain the anomalies this causes and how normalization fixes them.
 
-**Model answer:** customer_name depends on the order, not on the order line, and category_name depends on the product: these are partial and transitive dependencies. Renaming a customer requires updating many rows (update anomaly), a category without products cannot be stored (insert anomaly), and deleting the last line loses information (delete anomaly). Moving each fact to the table whose key determines it, orders and categories, removes them; joins rebuild the report.
+**Model answer:** customer_name is determined by the customer (order_id → customer_id → customer_name) and category_name by the product's category (product_id → category_id → category_name): neither depends on the order line itself, so these are partial and transitive dependencies. Renaming a customer requires updating many rows (update anomaly), a category without products cannot be stored (insert anomaly), and deleting the last line loses information (delete anomaly). Moving each fact to the table whose key determines it removes them: the name to customers, with orders keeping only customer_id, and the category name to categories, with products keeping only category_id. Moving customer_name to orders would not be enough, because a customer with several orders would still repeat the name. Joins rebuild the report.
 
 **Evaluation anchors (0–2 points each)**
 
@@ -827,6 +827,7 @@ Curriculum references: [Second and third normal forms](../../modules/m08/second-
 **Common errors**
 
 - Recite normal form definitions without an example
+- Move customer_name to orders, which still repeats it for every order of the same customer
 
 **Follow-up:** When would you keep a copied value on purpose?
 

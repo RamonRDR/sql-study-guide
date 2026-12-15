@@ -2189,9 +2189,9 @@
         "es": "Una tabla order_items también guarda customer_name y category_name. Explique las anomalías que causa y cómo las corrige la normalización."
       },
       "modelAnswer": {
-        "en": "customer_name depends on the order, not on the order line, and category_name depends on the product: these are partial and transitive dependencies. Renaming a customer requires updating many rows (update anomaly), a category without products cannot be stored (insert anomaly), and deleting the last line loses information (delete anomaly). Moving each fact to the table whose key determines it, orders and categories, removes them; joins rebuild the report.",
-        "pt-BR": "customer_name depende do pedido, não da linha do pedido, e category_name depende do produto: são dependências parciais e transitivas. Renomear um cliente exige atualizar muitas linhas (anomalia de atualização), uma categoria sem produtos não pode ser guardada (anomalia de inserção) e excluir a última linha perde informação (anomalia de exclusão). Mover cada fato para a tabela cuja chave o determina, orders e categories, as elimina; os joins reconstroem o relatório.",
-        "es": "customer_name depende del pedido, no de la línea del pedido, y category_name depende del producto: son dependencias parciales y transitivas. Renombrar un cliente exige actualizar muchas filas (anomalía de actualización), una categoría sin productos no se puede guardar (anomalía de inserción) y borrar la última línea pierde información (anomalía de borrado). Mover cada hecho a la tabla cuya clave lo determina, orders y categories, las elimina; los joins reconstruyen el informe."
+        "en": "customer_name is determined by the customer (order_id → customer_id → customer_name) and category_name by the product's category (product_id → category_id → category_name): neither depends on the order line itself, so these are partial and transitive dependencies. Renaming a customer requires updating many rows (update anomaly), a category without products cannot be stored (insert anomaly), and deleting the last line loses information (delete anomaly). Moving each fact to the table whose key determines it removes them: the name to customers, with orders keeping only customer_id, and the category name to categories, with products keeping only category_id. Moving customer_name to orders would not be enough, because a customer with several orders would still repeat the name. Joins rebuild the report.",
+        "pt-BR": "customer_name é determinado pelo cliente (order_id → customer_id → customer_name) e category_name pela categoria do produto (product_id → category_id → category_name): nenhum depende da linha do pedido em si, então são dependências parciais e transitivas. Renomear um cliente exige atualizar muitas linhas (anomalia de atualização), uma categoria sem produtos não pode ser guardada (anomalia de inserção) e excluir a última linha perde informação (anomalia de exclusão). Mover cada fato para a tabela cuja chave o determina as elimina: o nome para customers, com orders guardando só customer_id, e o nome da categoria para categories, com products guardando só category_id. Mover customer_name para orders não bastaria, porque um cliente com vários pedidos ainda repetiria o nome. Os joins reconstroem o relatório.",
+        "es": "customer_name lo determina el cliente (order_id → customer_id → customer_name) y category_name la categoría del producto (product_id → category_id → category_name): ninguno depende de la línea del pedido en sí, así que son dependencias parciales y transitivas. Renombrar un cliente exige actualizar muchas filas (anomalía de actualización), una categoría sin productos no se puede guardar (anomalía de inserción) y borrar la última línea pierde información (anomalía de borrado). Mover cada hecho a la tabla cuya clave lo determina las elimina: el nombre a customers, con orders guardando solo customer_id, y el nombre de la categoría a categories, con products guardando solo category_id. Mover customer_name a orders no bastaría, porque un cliente con varios pedidos seguiría repitiendo el nombre. Los joins reconstruyen el informe."
       },
       "evaluationAnchors": {
         "C": {
@@ -2220,6 +2220,11 @@
           "en": "Recite normal form definitions without an example",
           "pt-BR": "Recitar definições de formas normais sem exemplo",
           "es": "Recitar definiciones de formas normales sin ejemplo"
+        },
+        {
+          "en": "Move customer_name to orders, which still repeats it for every order of the same customer",
+          "pt-BR": "Mover customer_name para orders, o que ainda o repete em cada pedido do mesmo cliente",
+          "es": "Mover customer_name a orders, lo que aún lo repite en cada pedido del mismo cliente"
         }
       ],
       "followUp": {
