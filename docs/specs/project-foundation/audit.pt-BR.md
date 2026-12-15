@@ -100,3 +100,7 @@ Sprint 18 encerrada, 11/11 aceitos. 2026-12-15 · main `4d83a4988cc883602226e7c4
 ## Encerramento da Sprint 19
 
 Sprint 19 encerrada, 11/11 aceitos. 2026-12-15 · main `f702ae62602e56c8871efad20053881a78816104` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7741606235) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49583060310). Squash do HEAD auditado `0584926`; tree `6ec84b1261ad0c435c68396e724c057ec8ee5563`, parent `4d83a49`, assinatura verificada; seis apontamentos P2 válidos do Codex em cinco rodadas de revisão e uma falha de revisão do lado do Codex foram corrigidos, respondidos, resolvidos ou solicitados de novo, e a revisão final terminou sem apontamentos; [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7740900084).
+
+## Encerramento da Sprint 20
+
+Sprint 20 encerrada, 11/11 aceitos. 2026-12-15 · main `a850d0cb41a10117ed8d00bbe05f93196db20892` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7745063407) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756). Squash do HEAD auditado `36c3214`; tree `fd0cc4f3f31530b0cc78f2a47cea2f2023b01100`, parent `f702ae6`, assinatura verificada; a Codex Review no HEAD exato terminou sem apontamentos, e o mantenedor escolheu o símbolo e a cor e aprovou a arte; [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7744210386).

@@ -100,3 +100,7 @@ Sprint 18 closed, 11/11 accepted. 2026-12-15 · main `4d83a4988cc883602226e7c4af
 ## Sprint 19 closure
 
 Sprint 19 closed, 11/11 accepted. 2026-12-15 · main `f702ae62602e56c8871efad20053881a78816104` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7741606235) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49583060310). Squash of the audited HEAD `0584926`; tree `6ec84b1261ad0c435c68396e724c057ec8ee5563`, parent `4d83a49`, verified signature; six valid Codex P2 findings across five review rounds and one Codex-side review failure were fixed, answered, resolved or re-requested, and the final review completed without findings; [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7740900084).
+
+## Sprint 20 closure
+
+Sprint 20 closed, 11/11 accepted. 2026-12-15 · main `a850d0cb41a10117ed8d00bbe05f93196db20892` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7745063407) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756). Squash of the audited HEAD `36c3214`; tree `fd0cc4f3f31530b0cc78f2a47cea2f2023b01100`, parent `f702ae6`, verified signature; the Codex Review on the exact HEAD completed without findings, and the maintainer chose the symbol and color and approved the art; [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7744210386).
