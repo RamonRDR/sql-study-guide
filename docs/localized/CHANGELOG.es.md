@@ -2,7 +2,11 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## Sin publicar
+## 1.0.0
+
+Primera release: 14 módulos y 122 entradas publicadas en inglés, portugués y español, con SQLite como motor principal y PostgreSQL como secundario; la referencia SQL del M12 (100 operaciones), los proyectos prácticos del M11 (8) y las evaluaciones del M13 (160 quizzes, 30 ejercicios SQL, 60 preguntas técnicas y 3 simulacros de entrevista). Consulta las [notas de la release](../releases/v1.0.0.es.md).
+
+### Historial de desarrollo
 
 - Propuesta del Sprint 01B: documentos de fundación, configuración del repositorio y checks de calidad de bootstrap (smoke SQLite y PostgreSQL). Ninguna release ni tag creada.
 - Propuesta del Sprint 01D: manifest del currículo planificado (14 módulos, 122 entradas, inventario Extended), schema, validador del currículo con fixtures negativos, contratos preliminares y smoke PostgreSQL 16 en el CI fijado por digest, con verificación exacta de la versión major. Ninguna lección publicada.
@@ -26,3 +30,4 @@
 - Propuesta del Sprint 19: el QA final del currículo, con una comprobación de QA final de paridad de idiomas, anclas de título, enlaces en el mismo idioma y paridad estructural de cada página Markdown rastreada, sus pruebas y un paso de CI. La página PT/ES del proyecto de migración de esquema usa ahora el marcador localizado de resultado vacío; no cambió ningún catálogo, renderizador, esquema ni lock.
 - Propuesta del Sprint 20: la identidad visual V1, con un símbolo de cilindro de base de datos en ámbar aprobado por el mantenedor, un logo, variantes del símbolo, un banner, una vista previa social, una tarjeta, badges Estudia SQL en tres idiomas, exports PNG, nueve badges compartidos copiados byte a byte, un README de assets trilingüe y pruebas de los assets. No cambió ningún catálogo, renderizador, esquema ni lock.
 - Propuesta del Sprint 21: la presentación del README en tres idiomas con el patrón de guía de estudio del Learning Hub, con el banner, badges de idioma, el bloque del Learning Hub, enlaces del mantenedor, badges técnicos de un snapshot de CI verificado y una tabla de ruta a partir del manifest; el QA final ahora sigue enlaces e imágenes HTML simples con reglas de variantes localizadas. No cambió ningún catálogo, renderizador, esquema ni lock.
+- Sprint 22: preparación de la release v1.0.0, con esta sección del changelog, las notas de la release en tres idiomas y el estado y el snapshot de calidad del README. La tag y la release en GitHub se crean después del merge, con autorización separada del mantenedor.
