@@ -55,7 +55,7 @@ SELECT DISTINCT p.name FROM shop_sales AS s JOIN shop_products AS p ON p.product
 ```text
 3 | 3 | 5
 
-(no rows)
+(ninguna fila)
 
 Tea kettle 1.5 L
 ```

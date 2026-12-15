@@ -12,14 +12,16 @@ tests/test_learning_hub_consumer.py runs the consumer on this repository and on 
 
 ## Acceptance criteria
 
-- [ ] AC-18.01 · Sprint 17 closure recorded
-- [ ] AC-18.02 · Trilingual specification, integration contract and handoff
-- [ ] AC-18.03 · Revision lock schema 1.0.0 with strict shape, exact versions and 12 locked paths
-- [ ] AC-18.04 · Reference lock pins the Sprint 17 closure commit and tree; not active or self-referential
-- [ ] AC-18.05 · Offline read-only consumer: trusted schemas, raw object identity, no fetch, checkout, replacement or execution
-- [ ] AC-18.06 · Full tree checks: regular files only, safe collision-free paths and size limits
-- [ ] AC-18.07 · Trusted validators and byte-exact generated pages run in memory; local links resolved
-- [ ] AC-18.08 · Discriminating negative tests, a repository that is not changed, and test-local rollback
-- [ ] AC-18.09 · Curriculum, catalogs, schemas and other repositories unchanged; no registry, release or tag
-- [ ] AC-18.10 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
-- [ ] AC-18.11 · Authorized squash and post-merge closure
+- [x] AC-18.01 · Sprint 17 closure recorded
+- [x] AC-18.02 · Trilingual specification, integration contract and handoff
+- [x] AC-18.03 · Revision lock schema 1.0.0 with strict shape, exact versions and 12 locked paths
+- [x] AC-18.04 · Reference lock pins the Sprint 17 closure commit and tree; not active or self-referential
+- [x] AC-18.05 · Offline read-only consumer: trusted schemas, raw object identity, no fetch, checkout, replacement or execution
+- [x] AC-18.06 · Full tree checks: regular files only, safe collision-free paths and size limits
+- [x] AC-18.07 · Trusted validators and byte-exact generated pages run in memory; local links resolved
+- [x] AC-18.08 · Discriminating negative tests, a repository that is not changed, and test-local rollback
+- [x] AC-18.09 · Curriculum, catalogs, schemas and other repositories unchanged; no registry, release or tag
+- [x] AC-18.10 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
+- [x] AC-18.11 · Authorized squash and post-merge closure
+
+Sprint 18 closed, 11/11 accepted. 2026-12-15 · main `4d83a4988cc883602226e7c4afc22adcc441784d` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/19#issuecomment-7740197646) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49574316155).
