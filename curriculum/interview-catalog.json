@@ -1567,9 +1567,9 @@
           "es": "Separa legibilidad de rendimiento y menciona las opciones de materialización"
         },
         "V": {
-          "en": "Compares old and new results, for example with EXCEPT both ways",
-          "pt-BR": "Compara resultados antigos e novos, por exemplo com EXCEPT nos dois sentidos",
-          "es": "Compara resultados antiguos y nuevos, por ejemplo con EXCEPT en ambos sentidos"
+          "en": "Compares old and new results keeping duplicates, for example EXCEPT ALL both ways on PostgreSQL or grouped counts with EXCEPT on either engine",
+          "pt-BR": "Compara resultados antigos e novos preservando duplicatas, por exemplo EXCEPT ALL nos dois sentidos no PostgreSQL ou contagens agrupadas com EXCEPT em qualquer motor",
+          "es": "Compara resultados antiguos y nuevos conservando los duplicados, por ejemplo EXCEPT ALL en ambos sentidos en PostgreSQL o recuentos agrupados con EXCEPT en cualquier motor"
         },
         "S": {
           "en": "Proposes the refactor in a reviewable change rather than rewriting in place",

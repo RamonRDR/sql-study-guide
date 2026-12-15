@@ -589,7 +589,7 @@ Curriculum references: [Common table expressions](../../modules/m05/common-table
 
 - C: Explains named steps, reuse and that semantics do not change
 - J: Separates readability from performance and mentions materialization choices
-- V: Compares old and new results, for example with EXCEPT both ways
+- V: Compares old and new results keeping duplicates, for example EXCEPT ALL both ways on PostgreSQL or grouped counts with EXCEPT on either engine
 - S: Proposes the refactor in a reviewable change rather than rewriting in place
 
 **Common errors**

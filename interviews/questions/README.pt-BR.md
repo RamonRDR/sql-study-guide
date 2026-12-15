@@ -589,7 +589,7 @@ Referências curriculares: [Common table expressions](../../modules/m05/common-t
 
 - C: Explica etapas nomeadas, reutilização e que a semântica não muda
 - J: Separa legibilidade de desempenho e menciona as opções de materialização
-- V: Compara resultados antigos e novos, por exemplo com EXCEPT nos dois sentidos
+- V: Compara resultados antigos e novos preservando duplicatas, por exemplo EXCEPT ALL nos dois sentidos no PostgreSQL ou contagens agrupadas com EXCEPT em qualquer motor
 - S: Propõe a refatoração numa mudança revisável em vez de reescrever no lugar
 
 **Erros comuns**
