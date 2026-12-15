@@ -12,14 +12,16 @@ tests/test_visual_identity.py requires the exact asset inventory. Every original
 
 ## Acceptance criteria
 
-- [ ] AC-20.01 · Sprint 19 closure recorded
-- [ ] AC-20.02 · Trilingual specification
-- [ ] AC-20.03 · Symbol and accent color chosen by the maintainer from drawn options
-- [ ] AC-20.04 · Full art approved by the maintainer on a review sheet
-- [ ] AC-20.05 · Logo, symbol variants, banner, social preview, card and Study SQL badges in SVG with native-size PNG exports
-- [ ] AC-20.06 · Shared badges copied byte for byte from released versions
-- [ ] AC-20.07 · Trilingual assets README with license, font and trademark notes and no private link
-- [ ] AC-20.08 · Tests for inventory, SVG safety, sizes, colors, localized labels and catalog counts; the repository passes
-- [ ] AC-20.09 · Renderers, catalogs and the reference lock unchanged and the consumer still passes
-- [ ] AC-20.10 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
-- [ ] AC-20.11 · Authorized squash and post-merge closure
+- [x] AC-20.01 · Sprint 19 closure recorded
+- [x] AC-20.02 · Trilingual specification
+- [x] AC-20.03 · Symbol and accent color chosen by the maintainer from drawn options
+- [x] AC-20.04 · Full art approved by the maintainer on a review sheet
+- [x] AC-20.05 · Logo, symbol variants, banner, social preview, card and Study SQL badges in SVG with native-size PNG exports
+- [x] AC-20.06 · Shared badges copied byte for byte from released versions
+- [x] AC-20.07 · Trilingual assets README with license, font and trademark notes and no private link
+- [x] AC-20.08 · Tests for inventory, SVG safety, sizes, colors, localized labels and catalog counts; the repository passes
+- [x] AC-20.09 · Renderers, catalogs and the reference lock unchanged and the consumer still passes
+- [x] AC-20.10 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
+- [x] AC-20.11 · Authorized squash and post-merge closure
+
+Sprint 20 closed, 11/11 accepted. 2026-12-15 · main `a850d0cb41a10117ed8d00bbe05f93196db20892` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7745063407) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756).

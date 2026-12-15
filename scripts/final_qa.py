@@ -30,7 +30,17 @@ IMAGE = re.compile(r"!\[[^\]\n]*\]\(([^)\s]+)\)")
 CODE_SPAN = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
 # Indented code blocks are not compared as code, so prose indented by four spaces or a tab is refused.
 QUOTE = re.compile(r"(?: {0,3}> ?)*")
-LEFTOVER = re.compile(r"\]\s*[(\[:]|<(?:https?|mailto|ftp):|<a\s|\bhref\s*=", re.I)
+LEFTOVER = re.compile(r"\]\s*[(\[:]|<(?:https?|mailto|ftp):|<a\s|<img\b|\b(?:href|src)\s*=", re.I)
+# The centered README presentation blocks use plain HTML: <a href="..."> with an optional title, and <img> with
+# only src, alt, width and height in double quotes. These are checked like Markdown links and images; any
+# other HTML link or image form is left over and refused.
+HTML_LINK = re.compile(r'<a\s+href="([^"\s<>]+)"(?:\s+title="[^"<>]*")?\s*>', re.I)
+HTML_IMAGE = re.compile(r'<img((?:\s+(?:src|alt|width|height)="[^"<>]*")+)\s*/?>', re.I)
+HTML_SRC = re.compile(r'\ssrc="([^"\s<>]+)"')
+# Localized variants count as one target in structure parity: an asset named name-en/-pt-br/-es, and the
+# README or community page of another GitHub repository in its root or docs/localized/ form.
+ASSET_VARIANT = re.compile(r"-(?:en|pt-br|es)(\.(?:svg|png))$")
+GITHUB_PAGE = re.compile(r"(https://github\.com/[^/]+/[^/]+/blob/[^/]+/)([^?#]+\.md)$")
 LIST_ITEM = re.compile(r"[ \t]*(?:[-*+]|\d{1,9}[.)])(?:[ \t]|$)")
 # The one translated line allowed inside a code block: the empty-result marker of a text result block.
 NO_ROWS = {locale: LABELS[locale]["no_rows"] for locale in LOCALES}
@@ -102,11 +112,25 @@ def prose_lines(text):
 
 
 def links(text):
-    return [target for line in prose_lines(text) for target in LINK.findall(line)]
+    return [target for line in prose_lines(text) for target in LINK.findall(line) + HTML_LINK.findall(line)]
+
+
+def html_image_sources(line):
+    """The src of each supported <img> tag; a tag without exactly one src yields None."""
+    found = []
+    for attributes in HTML_IMAGE.findall(line):
+        sources = HTML_SRC.findall(attributes)
+        found.append(sources[0] if len(sources) == 1 else None)
+    return found
 
 
 def images(text):
-    return [target for line in prose_lines(text) for target in IMAGE.findall(line)]
+    return [target for line in prose_lines(text)
+            for target in IMAGE.findall(line) + html_image_sources(line) if target is not None]
+
+
+def stripped(line):
+    return HTML_IMAGE.sub("", HTML_LINK.sub("", IMAGE.sub("", LINK.sub("", line))))
 
 
 def form_errors(texts, files):
@@ -118,7 +142,7 @@ def form_errors(texts, files):
             if rest.startswith(("    ", "\t")) and rest.strip():
                 errors.append(f"{path}: indented code or deep indentation, use a fenced block: {rest.strip()[:40]}")
         for line in prose_lines(texts[path]):
-            if LEFTOVER.search(IMAGE.sub("", LINK.sub("", line))):
+            if LEFTOVER.search(stripped(line)) or None in html_image_sources(line):
                 errors.append(f"{path}: unsupported link form: {line.strip()[:60]}")
         for target in links(texts[path]) + images(texts[path]):
             if target.startswith("<"):
@@ -186,6 +210,32 @@ def locale_link_errors(texts):
     return errors
 
 
+def variant_errors(texts, files):
+    """A localized page uses its own locale variant of a localized asset when that variant exists."""
+    errors = []
+    for path in sorted(texts):
+        locale = split(path)[1].lower()
+        if path.startswith(EXEMPT_PREFIX) or locale == "en":
+            continue
+        for target in images(texts[path]):
+            destination, _ = resolve(path, target)
+            if destination is not None and ASSET_VARIANT.search(destination):
+                own = ASSET_VARIANT.sub(f"-{locale}\\1", destination)
+                if own != destination and own in files:
+                    errors.append(f"{path}: uses another locale's image {target}")
+    return errors
+
+
+def canonical_external(target):
+    match = GITHUB_PAGE.fullmatch(target)
+    return match.group(1) + split(match.group(2))[0] if match else target
+
+
+def canonical_image(path, target):
+    destination = resolve(path, target)[0]
+    return ASSET_VARIANT.sub(r"-en\1", destination) if destination is not None else target
+
+
 def canonical_result(body, locale):
     """Map a localized empty-result marker to English; an untranslated English marker stays distinct."""
     lines = []
@@ -210,7 +260,7 @@ def shape(path, text, locale="en"):
     for target in links(text):
         destination, _ = resolve(path, target)
         if destination is None:
-            external[target] += 1
+            external[canonical_external(target)] += 1
         else:
             local[split(destination)[0] if destination.endswith(".md") else destination] += 1
     return {
@@ -222,7 +272,7 @@ def shape(path, text, locale="en"):
         "list items": sum(bool(LIST_ITEM.match(unquoted(line))) for line in prose),
         "local link targets": local,
         "external links": external,
-        "images": collections.Counter(resolve(path, t)[0] or t for t in images(text)),
+        "images": collections.Counter(canonical_image(path, t) for t in images(text)),
     }
 
 
@@ -247,7 +297,7 @@ def structure_errors(texts):
 def qa_errors(texts, files=None):
     files = set(texts) if files is None else set(files)
     return (parity_errors(texts) + anchor_errors(texts) + locale_link_errors(texts) + form_errors(texts, files)
-            + structure_errors(texts))
+            + variant_errors(texts, files) + structure_errors(texts))
 
 
 def validate_repository(root=ROOT):
@@ -265,6 +315,7 @@ if __name__ == "__main__":
     errors, count = validate_repository()
     for error in errors:
         print(error, file=sys.stderr)
-    print(f"Final QA: {count} Markdown files; locale parity, anchors, locale links, link forms and structure; "
+    print(f"Final QA: {count} Markdown files; locale parity, anchors, locale links, link forms, image variants "
+          f"and structure; "
           f"{len(errors)} errors.")
     raise SystemExit(bool(errors))

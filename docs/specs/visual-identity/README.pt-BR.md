@@ -12,14 +12,16 @@ tests/test_visual_identity.py exige o inventário exato de assets. Todo SVG orig
 
 ## Critérios de aceite
 
-- [ ] AC-20.01 · Encerramento da Sprint 19 registrado
-- [ ] AC-20.02 · Especificação trilíngue
-- [ ] AC-20.03 · Símbolo e cor de acento escolhidos pelo mantenedor entre opções desenhadas
-- [ ] AC-20.04 · Arte completa aprovada pelo mantenedor numa prancha de revisão
-- [ ] AC-20.05 · Logo, variantes do símbolo, banner, prévia social, card e badges Estude SQL em SVG com exports PNG em tamanho nativo
-- [ ] AC-20.06 · Badges compartilhados copiados byte a byte de versões publicadas
-- [ ] AC-20.07 · README de assets trilíngue com notas de licença, fonte e marca e nenhum link privado
-- [ ] AC-20.08 · Testes de inventário, segurança dos SVGs, tamanhos, cores, rótulos localizados e números dos catálogos; o repositório passa
-- [ ] AC-20.09 · Renderizadores, catálogos e o lock de referência inalterados e o consumidor continua passando
-- [ ] AC-20.10 · Três runners e job PostgreSQL aprovados com logs reais; Codex Review no HEAD exato e auditoria independente
-- [ ] AC-20.11 · Squash autorizado e encerramento pós-merge
+- [x] AC-20.01 · Encerramento da Sprint 19 registrado
+- [x] AC-20.02 · Especificação trilíngue
+- [x] AC-20.03 · Símbolo e cor de acento escolhidos pelo mantenedor entre opções desenhadas
+- [x] AC-20.04 · Arte completa aprovada pelo mantenedor numa prancha de revisão
+- [x] AC-20.05 · Logo, variantes do símbolo, banner, prévia social, card e badges Estude SQL em SVG com exports PNG em tamanho nativo
+- [x] AC-20.06 · Badges compartilhados copiados byte a byte de versões publicadas
+- [x] AC-20.07 · README de assets trilíngue com notas de licença, fonte e marca e nenhum link privado
+- [x] AC-20.08 · Testes de inventário, segurança dos SVGs, tamanhos, cores, rótulos localizados e números dos catálogos; o repositório passa
+- [x] AC-20.09 · Renderizadores, catálogos e o lock de referência inalterados e o consumidor continua passando
+- [x] AC-20.10 · Três runners e job PostgreSQL aprovados com logs reais; Codex Review no HEAD exato e auditoria independente
+- [x] AC-20.11 · Squash autorizado e encerramento pós-merge
+
+Sprint 20 encerrada, 11/11 aceitos. 2026-12-15 · main `a850d0cb41a10117ed8d00bbe05f93196db20892` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7745063407) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756).
