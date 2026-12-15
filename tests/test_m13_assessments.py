@@ -80,6 +80,15 @@ class M13AssessmentTests(unittest.TestCase):
                 self.assertEqual(pages[path].count(f"### {record['id']} · "), 1)
                 self.assertEqual(pages[path].count(f"**{record['id']} · "), 1)
 
+    def test_psql_meta_commands_keep_one_backslash(self):
+        records = {r["id"]: r for r in self.catalog["records"]}
+        self.assertEqual(records["QJ05"]["options"][3]["code"], "\\q")
+        self.assertEqual(records["QM57"]["options"][0]["code"], "\\set ON_ERROR_STOP on")
+        pages = render_all(self.catalog, self.manifest)
+        self.assertIn("- D. `\\q`\n", pages["quizzes/junior/README.md"])
+        self.assertIn("- A. `\\set ON_ERROR_STOP on`\n", pages["quizzes/mid/README.md"])
+        self.assertNotIn("\\\\", "".join(pages.values()))
+
     def mutated(self, change):
         data = copy.deepcopy(self.catalog)
         change(data)
