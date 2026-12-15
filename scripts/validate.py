@@ -18,6 +18,21 @@ ADR_SLUGS = (
     "integration-contract", "runtime-boundaries", "repository-governance",
 )
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^)\s]+)\)")
+# A page may open its title inside a centered block, as the Learning Hub README presentation does.
+CENTERED = '<div align="center">\n\n'
+# Targets of plain HTML links and images, as used by the centered README presentation blocks.
+HTML_TARGET = re.compile(r"<(?:a|img)\s[^<>]*?\b(?:href|src)=\"([^\"\s<>]+)\"", re.I)
+
+
+def link_targets(content):
+    """Targets of Markdown links and of plain HTML links and images."""
+    return LINK.findall(content) + HTML_TARGET.findall(content)
+
+
+def starts_with_title(content):
+    return content.removeprefix(CENTERED).startswith("# ")
+
+
 # Narrow heuristics, not an exhaustive secret scanner.
 SECRET = re.compile(
     r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"
@@ -220,10 +235,10 @@ def validate(root=ROOT):
                 continue
             path = paths[relative]
             content = contents[relative]
-            if not content.startswith("# ") or not content.strip():
+            if not starts_with_title(content):
                 errors.append("missing heading: " + relative)
             destinations = set()
-            for target in LINK.findall(content):
+            for target in link_targets(content):
                 try:
                     parsed = urlsplit(target)
                     if not parsed.scheme and parsed.path and safe_target(root, path, target):
@@ -238,7 +253,7 @@ def validate(root=ROOT):
         errors.append("expected MIT license")
     for relative in markdown:
         content = contents.get(relative, "")
-        for target in LINK.findall(content):
+        for target in link_targets(content):
             if not safe_target(root, paths[relative], target):
                 errors.append("invalid local link: " + relative + " -> " + target)
         if PRIVATE_DRIVE.search(content):

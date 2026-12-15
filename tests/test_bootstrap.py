@@ -5,7 +5,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 from scripts.validate import (SECRET, PRIVATE_DRIVE, required_groups, safe_target,
-                              validate, confined_regular, tracked_regular_files)
+                              validate, confined_regular, tracked_regular_files, link_targets, starts_with_title)
 
 class BootstrapTests(unittest.TestCase):
     def test_repository(self):
@@ -34,6 +34,16 @@ class BootstrapTests(unittest.TestCase):
             self.assertFalse(safe_target(root, source, "/README.md"))
             self.assertFalse(safe_target(root, source, "file:///tmp/test"))
             self.assertTrue(safe_target(root, source, "https://example.com"))
+
+    def test_link_targets_and_titles(self):
+        page = ('<div align="center">\n\n# Title\n\n[Doc](a.md) <a href="b.md" title="t"><img src="c.svg" alt="C" /></a>'
+                ' <img alt="D" src="https://example.com/d.svg" />\n</div>\n')
+        self.assertEqual(link_targets(page), ["a.md", "b.md", "c.svg", "https://example.com/d.svg"])
+        self.assertTrue(starts_with_title(page))
+        self.assertTrue(starts_with_title("# Title\n"))
+        for bad in ("Title\n", '<div align="center">\n# Title', '<div>\n\n# Title', "\n# Title"):
+            with self.subTest(bad=bad):
+                self.assertFalse(starts_with_title(bad))
 
     def test_secret_heuristic(self):
         self.assertIsNotNone(SECRET.search("ghp_" + "a" * 36))

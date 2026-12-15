@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.final_qa import (NO_ROWS, anchor_errors, blocks, form_errors, locale_link_errors, parity_errors,
-                              qa_errors, slugs, split, structure_errors, validate_repository)
+                              qa_errors, slugs, split, structure_errors, validate_repository, variant_errors)
 from scripts.validate import ROOT
 
 EN = """# Guide
@@ -149,7 +149,10 @@ class FinalQaTests(unittest.TestCase):
                  "collapsed reference": "[o][]",
                  "titled link": '[Wrong](other.md#missing "See more")', "spaced title": "[Wrong] (other.md)",
                  "angle destination": "[Wrong](<other.md>)", "link across lines": "[Wrong\nlocale](other.md)",
-                 "autolink": "See <https://example.com/>.", "html link": '<a href="x.md">x</a>'}
+                 "autolink": "See <https://example.com/>.", "html link with other attribute": '<a class="c" href="x.md">x</a>',
+                 "single-quoted html link": "<a href='x.md'>x</a>", "html image with handler": '<img src="a.png" onerror="x" />',
+                 "html image without src": '<img alt="x" />', "html image with two src": '<img src="a.png" src="b.png" />',
+                 "html image with handler and no src": '<img alt="x" onerror="y" />'}
         for name, line in forms.items():
             with self.subTest(name=name):
                 texts = tree()
@@ -165,6 +168,44 @@ class FinalQaTests(unittest.TestCase):
         self.assertEqual(qa_errors(texts), [f"guide{s}.md: missing image logo.png" for s in (".es", "", ".pt-BR")])
         texts["guide.es.md"] = texts["guide.es.md"].replace("logo.png", "logo-es.png")
         self.assertEqual(structure_errors(texts), ["guide.es.md: images differ from guide.md"])
+
+    def test_html_presentation_blocks(self):
+        hub = "https://github.com/RamonRDR/learning-hub/blob/main/"
+        pages = {"en": hub + "README.md", "pt-BR": hub + "docs/localized/README.pt-BR.md",
+                 "es": hub + "docs/localized/README.es.md"}
+        block = ('<p align="center"><a href="{page}"><img src="badge-{asset}.svg" alt="Hub" width="207" height="34" />'
+                 '</a> <a href="{other}" title="Current"><img alt="Banner" src="banner.png" /></a></p>\n')
+        files = {"badge-en.svg", "badge-pt-br.svg", "badge-es.svg", "banner.png"}
+
+        def presentation(edit=None):
+            texts = tree()
+            for path in [p for p in texts if p.startswith("guide")]:
+                locale = split(path)[1]
+                other = "other.md" if locale == "en" else f"other.{locale}.md"
+                texts[path] += "\n" + block.format(page=pages[locale], asset=locale.lower(), other=other)
+            if edit:
+                texts["guide.pt-BR.md"] = edit(texts["guide.pt-BR.md"])
+            return texts
+
+        files_for = lambda texts: set(texts) | files
+        texts = presentation()
+        self.assertEqual(qa_errors(texts, files_for(texts)), [])
+        texts = presentation(lambda t: t.replace("badge-pt-br.svg", "badge-en.svg"))
+        self.assertEqual(qa_errors(texts, files_for(texts)),
+                         ["guide.pt-BR.md: uses another locale's image badge-en.svg"])
+        self.assertEqual(variant_errors(texts, files_for(texts) - {"badge-pt-br.svg"}), [])
+        texts = presentation(lambda t: t.replace("banner.png", "banner-dark.png"))
+        self.assertEqual(qa_errors(texts, files_for(texts) | {"banner-dark.png"}),
+                         ["guide.pt-BR.md: images differ from guide.md"])
+        self.assertIn("guide.pt-BR.md: missing image banner-dark.png", qa_errors(texts, files_for(texts)))
+        texts = presentation(lambda t: t.replace("learning-hub/blob", "python-study-guide/blob"))
+        self.assertEqual(structure_errors(texts), ["guide.pt-BR.md: external links differ from guide.md"])
+        texts = presentation(lambda t: t.replace('href="other.pt-BR.md"', 'href="other.md"'))
+        self.assertEqual(locale_link_errors(texts), ["guide.pt-BR.md: links to the en page other.md"])
+        texts = presentation(lambda t: t.replace('href="other.pt-BR.md"', 'href="guide.pt-BR.md"'))
+        self.assertEqual(structure_errors(texts), ["guide.pt-BR.md: local link targets differ from guide.md"])
+        texts = presentation(lambda t: t.replace('<a href="other.pt-BR.md" title="Current">', '<a href="other.pt-BR.md#nope">'))
+        self.assertEqual(anchor_errors(texts), ["guide.pt-BR.md: missing anchor other.pt-BR.md#nope"])
 
     def test_indented_fences_are_code(self):
         self.assertEqual(blocks("  ```sql\n  SELECT 1;\n  ```\n# After\n")[1], [("sql", "  SELECT 1;")])

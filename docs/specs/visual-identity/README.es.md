@@ -12,14 +12,16 @@ tests/test_visual_identity.py exige el inventario exacto de assets. Cada SVG ori
 
 ## Criterios de aceptación
 
-- [ ] AC-20.01 · Cierre del Sprint 19 registrado
-- [ ] AC-20.02 · Especificación trilingüe
-- [ ] AC-20.03 · Símbolo y color de acento elegidos por el mantenedor entre opciones dibujadas
-- [ ] AC-20.04 · Arte completo aprobado por el mantenedor en una hoja de revisión
-- [ ] AC-20.05 · Logo, variantes del símbolo, banner, vista previa social, tarjeta y badges Estudia SQL en SVG con exports PNG a tamaño nativo
-- [ ] AC-20.06 · Badges compartidos copiados byte a byte de versiones publicadas
-- [ ] AC-20.07 · README de assets trilingüe con notas de licencia, fuente y marca y ningún enlace privado
-- [ ] AC-20.08 · Pruebas de inventario, seguridad de los SVG, tamaños, colores, etiquetas localizadas y números de los catálogos; el repositorio pasa
-- [ ] AC-20.09 · Renderizadores, catálogos y el lock de referencia sin cambios y el consumidor sigue pasando
-- [ ] AC-20.10 · Tres runners y job PostgreSQL aprobados con logs reales; Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-20.11 · Squash autorizado y cierre post-merge
+- [x] AC-20.01 · Cierre del Sprint 19 registrado
+- [x] AC-20.02 · Especificación trilingüe
+- [x] AC-20.03 · Símbolo y color de acento elegidos por el mantenedor entre opciones dibujadas
+- [x] AC-20.04 · Arte completo aprobado por el mantenedor en una hoja de revisión
+- [x] AC-20.05 · Logo, variantes del símbolo, banner, vista previa social, tarjeta y badges Estudia SQL en SVG con exports PNG a tamaño nativo
+- [x] AC-20.06 · Badges compartidos copiados byte a byte de versiones publicadas
+- [x] AC-20.07 · README de assets trilingüe con notas de licencia, fuente y marca y ningún enlace privado
+- [x] AC-20.08 · Pruebas de inventario, seguridad de los SVG, tamaños, colores, etiquetas localizadas y números de los catálogos; el repositorio pasa
+- [x] AC-20.09 · Renderizadores, catálogos y el lock de referencia sin cambios y el consumidor sigue pasando
+- [x] AC-20.10 · Tres runners y job PostgreSQL aprobados con logs reales; Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-20.11 · Squash autorizado y cierre post-merge
+
+Sprint 20 cerrado, 11/11 aceptados. 2026-12-15 · main `a850d0cb41a10117ed8d00bbe05f93196db20892` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7745063407) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756).
