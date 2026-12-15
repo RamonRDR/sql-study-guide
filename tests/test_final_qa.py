@@ -101,8 +101,8 @@ class FinalQaTests(unittest.TestCase):
         mutations = {
             "heading levels": ("## Notes\n\n## Notes", "### Notes\n\n## Notes"),
             "code blocks": ("SELECT 1;", "SELECT 2;"),
-            "table rows": ("| --- | --- |\n", ""),
-            "list items": ("- two\n", ""),
+            "table rows": ("| --- | --- |\n", "--- ---\n"),
+            "list items": ("- two\n", "two\n"),
             "local link targets": ("[Again](#notes-1)", "[Again](other.pt-BR.md)"),
             "external links": ("https://example.com/", "https://example.org/"),
         }
@@ -112,6 +112,17 @@ class FinalQaTests(unittest.TestCase):
                 self.assertIn(old, texts["guide.pt-BR.md"])
                 texts["guide.pt-BR.md"] = texts["guide.pt-BR.md"].replace(old, new, 1)
                 self.assertEqual(structure_errors(texts), [f"guide.pt-BR.md: {key} differ from guide.md"])
+
+    def test_removed_line_in_any_list_form_is_reported(self):
+        for items in ("1) First step\n2) Second step\n", "> - First step\n> - Second step\n",
+                      "-\tFirst step\n-\tSecond step\n", "First step\n\nSecond step\n"):
+            with self.subTest(items=items):
+                texts = tree()
+                for path in [p for p in texts if p.startswith("guide")]:
+                    texts[path] += "\n" + items
+                self.assertEqual(qa_errors(texts), [])
+                texts["guide.es.md"] = texts["guide.es.md"].replace(items.split("\n")[-2] + "\n", "")
+                self.assertIn("guide.es.md: prose lines differ from guide.md", structure_errors(texts))
 
     def test_empty_result_marker_is_the_only_translated_code_line(self):
         texts = tree()
@@ -128,8 +139,9 @@ class FinalQaTests(unittest.TestCase):
         self.assertEqual(slugs("   ## Indented ##\nTitle\n=====\nSub title\n---\n\n---\n- item\n---\n"),
                          {"indented", "title", "sub-title"})
         texts = tree()
-        texts["guide.pt-BR.md"] = texts["guide.pt-BR.md"].replace("## Notes\n\n## Notes", "## Notes\n\nNotes\n=====")
-        self.assertEqual(structure_errors(texts), ["guide.pt-BR.md: heading levels differ from guide.md"])
+        texts["guide.pt-BR.md"] = texts["guide.pt-BR.md"].replace("## Notes\n\n## Notes", "## Notes\nNotes\n=====")
+        self.assertEqual(structure_errors(texts), ["guide.pt-BR.md: heading levels differ from guide.md",
+                                                   "guide.pt-BR.md: prose lines differ from guide.md"])
 
     def test_unsupported_link_forms_and_images(self):
         forms = {"reference definition": "[site]: https://example.com/", "definition without space": "[o]:other.md#x",

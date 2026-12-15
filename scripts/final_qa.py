@@ -31,7 +31,7 @@ CODE_SPAN = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
 # Indented code blocks are not compared as code, so prose indented by four spaces or a tab is refused.
 QUOTE = re.compile(r"(?: {0,3}> ?)*")
 LEFTOVER = re.compile(r"\]\s*[(\[:]|<(?:https?|mailto|ftp):|<a\s|\bhref\s*=", re.I)
-LIST_ITEM = re.compile(r"^ *(?:[-*+]|\d+\.) ")
+LIST_ITEM = re.compile(r"[ \t]*(?:[-*+]|\d{1,9}[.)])(?:[ \t]|$)")
 # The one translated line allowed inside a code block: the empty-result marker of a text result block.
 NO_ROWS = {locale: LABELS[locale]["no_rows"] for locale in LOCALES}
 
@@ -198,6 +198,10 @@ def canonical_result(body, locale):
     return "\n".join(lines)
 
 
+def unquoted(line):
+    return line[QUOTE.match(line).end():]
+
+
 def shape(path, text, locale="en"):
     """Locale-independent outline of a page: what translation must not change."""
     prose, code = blocks(text)
@@ -212,8 +216,10 @@ def shape(path, text, locale="en"):
     return {
         "heading levels": [level for level, _ in headings(prose)],
         "code blocks": code,
-        "table rows": sum(line.lstrip().startswith("|") for line in prose),
-        "list items": sum(bool(LIST_ITEM.match(line)) for line in prose),
+        # Counted after any blockquote prefix. "prose lines" catches a removed line whatever its Markdown form.
+        "prose lines": sum(bool(line.strip()) for line in prose),
+        "table rows": sum(unquoted(line).lstrip().startswith("|") for line in prose),
+        "list items": sum(bool(LIST_ITEM.match(unquoted(line))) for line in prose),
         "local link targets": local,
         "external links": external,
         "images": collections.Counter(resolve(path, t)[0] or t for t in images(text)),
