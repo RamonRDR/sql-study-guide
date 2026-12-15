@@ -62,6 +62,7 @@ SELECT customer_id, name, email FROM clean_customers ORDER BY customer_id;
 SELECT order_id, customer_id, total_cents FROM clean_orders ORDER BY order_id;
 SELECT source, raw_id, reason FROM import_rejects ORDER BY source, raw_id;
 INSERT INTO clean_customers (customer_id, name, email) VALUES (7, 'Mo Draft', 'Mo@example.com');
+INSERT INTO clean_customers (customer_id, name, email) VALUES (7, 'Mo Draft', '');
 ```
 
 ```text
@@ -80,7 +81,7 @@ order | 3 | unknown customer
 
 ## Validação
 
-A limpeza é aprovada quando as tabelas limpas contêm exatamente as linhas acima, a tabela de rejeitados explica cada linha que ficou de fora e o último comando falha porque Mo@example.com não está em minúsculas. Nenhum pedido pode se perder em silêncio: o pedido 5 pertencia à segunda cópia da Iris e agora aponta para o cliente 1.
+A limpeza é aprovada quando as tabelas limpas contêm exatamente as linhas acima, a tabela de rejeitados explica cada linha que ficou de fora e os dois últimos comandos falham: Mo@example.com não está em minúsculas, e um email vazio conta como ausente. Nenhum pedido pode se perder em silêncio: o pedido 5 pertencia à segunda cópia da Iris e agora aponta para o cliente 1.
 
 ## Solução de referência
 
@@ -95,7 +96,7 @@ INSERT INTO import_rejects (source, raw_id, reason) SELECT 'customer', raw_id, '
 INSERT INTO import_rejects (source, raw_id, reason) SELECT 'order', o.raw_order_id, 'unknown customer' FROM import_orders AS o WHERE NOT EXISTS (SELECT 1 FROM import_customers AS c WHERE c.raw_id = o.raw_customer_id);
 DELETE FROM import_orders WHERE raw_order_id IN (SELECT raw_id FROM import_rejects WHERE source = 'order');
 DELETE FROM import_customers WHERE raw_id IN (SELECT raw_id FROM import_rejects WHERE source = 'customer');
-CREATE TABLE clean_customers (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE CHECK (email = lower(trim(email))));
+CREATE TABLE clean_customers (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE CHECK (email <> '' AND email = lower(trim(email))));
 CREATE TABLE clean_orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES clean_customers (customer_id), total_cents INTEGER NOT NULL CHECK (total_cents >= 0));
 INSERT INTO clean_customers (customer_id, name, email) SELECT raw_id, name, email FROM import_customers;
 INSERT INTO clean_orders (order_id, customer_id, total_cents) SELECT raw_order_id, raw_customer_id, total_cents FROM import_orders;

@@ -83,7 +83,11 @@ O script inicial e as duas transações acima são a solução de referência. C
 
 ## Segurança
 
-Trabalhe apenas no seu banco de prática descartável. O pedido bem-sucedido altera orders, order_items e stock_movements; recarregue o dataset depois para recomeçar.
+Trabalhe apenas no seu banco de prática descartável. O pedido bem-sucedido altera orders, order_items e stock_movements. Para recomeçar, remova primeiro stock_levels, porque a sua chave estrangeira impediria o schema.sql de remover products, e depois recarregue schema.sql e seed.sql:
+
+```sql
+DROP TABLE IF EXISTS stock_levels;
+```
 
 ## Navegação
 

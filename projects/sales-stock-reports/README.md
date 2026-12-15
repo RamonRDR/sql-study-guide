@@ -79,7 +79,13 @@ CREATE VIEW report_stock_on_hand AS SELECT p.sku, p.name, COALESCE(SUM(m.quantit
 
 ## Safety
 
-Work only in your disposable practice database. The project only reads the dataset and creates three views, dropped first.
+Work only in your disposable practice database. The project only reads the dataset and creates three views, dropped first. The views depend on dataset tables, so drop them before you reload schema.sql and seed.sql:
+
+```sql
+DROP VIEW IF EXISTS report_category_sales;
+DROP VIEW IF EXISTS report_customer_revenue;
+DROP VIEW IF EXISTS report_stock_on_hand;
+```
 
 ## Navigation
 

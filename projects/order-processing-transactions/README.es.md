@@ -83,7 +83,11 @@ El script inicial y las dos transacciones de arriba son la solución de referenc
 
 ## Seguridad
 
-Trabaja solo en tu base de práctica desechable. El pedido correcto modifica orders, order_items y stock_movements; vuelve a cargar el dataset después para empezar de nuevo.
+Trabaja solo en tu base de práctica desechable. El pedido correcto modifica orders, order_items y stock_movements. Para empezar de nuevo, elimina primero stock_levels, porque su clave foránea impediría que schema.sql elimine products, y luego vuelve a cargar schema.sql y seed.sql:
+
+```sql
+DROP TABLE IF EXISTS stock_levels;
+```
 
 ## Navegación
 

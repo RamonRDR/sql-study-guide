@@ -42,6 +42,10 @@ class M11SmokeTests(unittest.TestCase):
         with patch("builtins.print"):
             m11_smoke.run_order_sessions("M11")
 
+    def test_sqlite_resets_pass(self):
+        with patch("builtins.print"):
+            m11_smoke.run_sqlite_resets("M11")
+
     def test_python_access_layer_passes(self):
         with patch("builtins.print"):
             m11_smoke.run_access_layer("M11")
@@ -81,6 +85,7 @@ class M11SmokeTests(unittest.TestCase):
             examples.append(check["postgresql_statement"] + ";")
         examples.extend(statement + ";" for statement, _ in m11_smoke.ORDER_SESSION)
         examples.extend(statement + ";" for statement in m11_smoke.APP_ROLES)
+        examples.extend(statement + ";" for _, _, cleanup in m11_smoke.RESETS for statement in cleanup)
         examples.extend(content for _, content in m11_smoke.ACCESS_FILES)
         examples.append(m11_smoke.ACCESS_OUTPUT)
         for locale in SECTIONS:

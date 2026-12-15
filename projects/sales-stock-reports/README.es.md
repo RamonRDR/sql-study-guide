@@ -79,7 +79,13 @@ CREATE VIEW report_stock_on_hand AS SELECT p.sku, p.name, COALESCE(SUM(m.quantit
 
 ## Seguridad
 
-Trabaja solo en tu base de práctica desechable. El proyecto solo lee el dataset y crea tres vistas, eliminadas primero.
+Trabaja solo en tu base de práctica desechable. El proyecto solo lee el dataset y crea tres vistas, eliminadas primero. Las vistas dependen de tablas del dataset, así que elimínalas antes de volver a cargar schema.sql y seed.sql:
+
+```sql
+DROP VIEW IF EXISTS report_category_sales;
+DROP VIEW IF EXISTS report_customer_revenue;
+DROP VIEW IF EXISTS report_stock_on_hand;
+```
 
 ## Navegación
 

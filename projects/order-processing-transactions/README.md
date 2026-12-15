@@ -83,7 +83,11 @@ The starting script and the two transactions above are the reference solution. A
 
 ## Safety
 
-Work only in your disposable practice database. The successful order changes orders, order_items and stock_movements; reload the dataset afterwards to start again.
+Work only in your disposable practice database. The successful order changes orders, order_items and stock_movements. To start again, drop stock_levels first, because its foreign key would stop schema.sql from dropping products, then reload schema.sql and seed.sql:
+
+```sql
+DROP TABLE IF EXISTS stock_levels;
+```
 
 ## Navigation
 

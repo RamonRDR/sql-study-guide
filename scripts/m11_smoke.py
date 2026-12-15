@@ -23,6 +23,7 @@ from pathlib import Path
 
 from scripts import m09_smoke
 from scripts.m07_smoke import sqlite_session
+from scripts.m00_smoke import dataset_sql
 from scripts.m09_smoke import LAB, plan
 from scripts.m10_smoke import PRACTICE_FILE, practice_directory, psql_executable, run_roles_session
 from scripts.sql_cases import Error, SEPARATOR, postgres_prelude, psql, run_postgres, run_sqlite
@@ -131,7 +132,7 @@ CLEANUP = (
     "DELETE FROM import_orders WHERE raw_order_id IN (SELECT raw_id FROM import_rejects WHERE source = 'order')",
     "DELETE FROM import_customers WHERE raw_id IN (SELECT raw_id FROM import_rejects WHERE source = 'customer')",
     "CREATE TABLE clean_customers (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,"
-    " email TEXT NOT NULL UNIQUE CHECK (email = lower(trim(email))))",
+    " email TEXT NOT NULL UNIQUE CHECK (email <> '' AND email = lower(trim(email))))",
     "CREATE TABLE clean_orders (order_id INTEGER PRIMARY KEY,"
     " customer_id INTEGER NOT NULL REFERENCES clean_customers (customer_id),"
     " total_cents INTEGER NOT NULL CHECK (total_cents >= 0))",
@@ -143,6 +144,7 @@ CLEAN_CUSTOMERS = "SELECT customer_id, name, email FROM clean_customers ORDER BY
 CLEAN_ORDERS = "SELECT order_id, customer_id, total_cents FROM clean_orders ORDER BY order_id"
 REJECTS = "SELECT source, raw_id, reason FROM import_rejects ORDER BY source, raw_id"
 DIRTY_EMAIL = "INSERT INTO clean_customers (customer_id, name, email) VALUES (7, 'Mo Draft', 'Mo@example.com')"
+EMPTY_EMAIL = "INSERT INTO clean_customers (customer_id, name, email) VALUES (7, 'Mo Draft', '')"
 
 # 4. Order processing with transactions -----------------------------------------
 STOCK_LEVELS = (
@@ -187,6 +189,13 @@ ORDER_SESSION = (
     (ORDER_CHECK, ORDER_ROWS),
     (STOCK_CHECK, STOCK_ROWS),
 )
+# Objects that depend on dataset tables must go before the dataset is
+# reloaded, or schema.sql cannot drop the tables they depend on.
+REPORT_CLEANUP = REPORT_VIEWS[:3]
+STOCK_CLEANUP = STOCK_LEVELS[:1]
+RESETS = (("sales-stock-reports", REPORT_VIEWS, REPORT_CLEANUP),
+          ("order-processing-transactions", STOCK_LEVELS, STOCK_CLEANUP))
+RESET_CHECK = "SELECT COUNT(*) AS products FROM products"
 POSTGRESQL_ORDER_ERRORS = ('violates check constraint "stock_levels_on_hand_check"',)
 
 # 5. Analytics with window functions --------------------------------------------
@@ -446,6 +455,8 @@ CASES = (
          **both([("customer", "4", "missing email"), ("order", "3", "unknown customer")])),
     case("cleanup-constraint-guards", DIRTY_EMAIL, (*IMPORT, *CLEANUP),
          **errors("CHECK constraint failed", "violates check constraint")),
+    case("cleanup-empty-email-guard", EMPTY_EMAIL, (*IMPORT, *CLEANUP),
+         **errors("CHECK constraint failed", "violates check constraint")),
     # window-analytics
     case("window-product-ranking", PRODUCT_RANKING,
          **both([("1", "CAB-001", "3870", "1"), ("1", "CAB-003", "2190", "2"), ("1", "CAB-002", "1690", "3"),
@@ -487,6 +498,36 @@ PLANS = (
     plan("tuning-page-keyset", FAST_PAGE, TUNED, sqlite=["SEARCH event_lab USING INDEX idx_event_lab_id (event_id>?)"],
          postgresql=["idx_event_lab_id", "Index Cond: (event_id > 19000)"]),
 )
+
+
+def run_sqlite_resets(prefix):
+    for name, solution, cleanup in RESETS:
+        connection = sqlite3.connect(":memory:")
+        try:
+            connection.execute("PRAGMA foreign_keys = ON")
+            for script in dataset_sql():
+                connection.executescript(script)
+            for statement in (*solution, *cleanup):
+                connection.execute(statement)
+            for script in dataset_sql():
+                connection.executescript(script)
+            rows = connection.execute(RESET_CHECK).fetchall()
+        finally:
+            connection.close()
+        if rows != [(12,)]:
+            raise RuntimeError(f"SQLite reset {name}: unexpected {rows!r}")
+        print(f"{prefix} SQLite reset {name}: PASS")
+
+
+def run_postgres_resets(prefix, executable):
+    schema, seed = dataset_sql()
+    for name, solution, cleanup in RESETS:
+        script = postgres_prelude() + [s + ";" for s in (*solution, *cleanup)] + [schema, seed, RESET_CHECK + ";",
+                                                                                 "ROLLBACK;"]
+        result = psql(executable, "\n".join(script) + "\n")
+        if result.returncode != 0 or result.stderr.strip() or result.stdout.split() != ["12"]:
+            raise RuntimeError(f"PostgreSQL reset {name}: unexpected {result.stdout!r} {result.stderr.strip()!r}")
+        print(f"{prefix} PostgreSQL reset {name}: PASS")
 
 
 def run_order_sessions(prefix):
@@ -543,12 +584,14 @@ def run(argv=None):
     run_sqlite(CASES, "M11")
     m09_smoke.run_sqlite_plans("M11", PLANS)
     run_order_sessions("M11")
+    run_sqlite_resets("M11")
     run_access_layer("M11")
     if "--postgres" in argv:
         run_postgres(CASES, "M11")
         m09_smoke.run_postgres_plans("M11", PLANS)
         executable = psql_executable()
         run_postgres_order_sessions("M11", executable)
+        run_postgres_resets("M11", executable)
         run_roles_session("M11", executable, "secure-data-access-roles", APP_ROLES, APP_ROLE_ROWS, APP_ROLE_ERRORS)
     print("Only fixed M11 project checks tested; learner solutions are checked by the published validation queries.")
 
