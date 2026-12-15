@@ -10,6 +10,7 @@ from scripts.validate_curriculum import (
 
 # Modules whose lessons are all published; extend once per module sprint.
 PUBLISHED_MODULES = ("M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12")
+PUBLISHED_ENTRIES = ("m13.quiz-junior", "m13.quiz-mid", "m13.quiz-senior", "m13.exercises")
 
 class CurriculumTests(unittest.TestCase):
     @classmethod
@@ -44,7 +45,7 @@ class CurriculumTests(unittest.TestCase):
         self.assertTrue(all(e["status"] == "planned" for e in entries))
         actual = [e for m in self.published["modules"] for e in m["entries"]]
         self.assertEqual([e["id"] for e in actual if e["status"] == "published"],
-                         [e["id"] for e in actual if e["moduleId"] in PUBLISHED_MODULES])
+                         [e["id"] for e in actual if e["moduleId"] in PUBLISHED_MODULES or e["id"] in PUBLISHED_ENTRIES])
         self.assertEqual(self.published["status"], "in-progress")
 
     def test_negative_fixtures(self):
@@ -130,7 +131,7 @@ class CurriculumTests(unittest.TestCase):
     def test_published_trilingual_files(self):
         paths, contents = self.publication_data()
         expected = sum(3 * len(m["entries"]) for m in self.published["modules"]
-                       if m["id"] in PUBLISHED_MODULES)
+                       if m["id"] in PUBLISHED_MODULES) + 3 * len(PUBLISHED_ENTRIES)
         self.assertEqual(len(paths), expected)
         self.assertEqual(validate_manifest(self.published, self.schema, paths, contents), [])
 
@@ -156,7 +157,8 @@ class CurriculumTests(unittest.TestCase):
 
     def test_planned_collision_after_publication(self):
         paths, contents = self.publication_data()
-        planned = self.published["modules"][len(PUBLISHED_MODULES)]["entries"][0]["localizedPaths"]["en"]
+        planned = next(e for m in self.published["modules"] for e in m["entries"]
+                       if e["status"] == "planned")["localizedPaths"]["en"]
         self.assertTrue(any("planned path already tracked" in e for e in
                             validate_manifest(self.published, self.schema, paths + [planned], contents)))
 

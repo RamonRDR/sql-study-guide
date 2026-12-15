@@ -12,14 +12,16 @@ Secuencia: especificación → casos fijos → contenido → validación y prueb
 
 ## Criterios de aceptación
 
-- [ ] AC-14.01 · Cierre del Sprint 13 registrado
-- [ ] AC-14.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-14.03 · Catálogo y esquema 1.0.0 con 100 operaciones en 12 categorías
-- [ ] AC-14.04 · Variantes estándar, SQLite y PostgreSQL con estado explícito en cada operación
-- [ ] AC-14.05 · 122 IDs, rutas y dependencias preservados; 8 entradas planificadas
-- [ ] AC-14.06 · Variantes verified comprobadas en ambos motores con resultados exactos
-- [ ] AC-14.07 · Las variantes documentary y unsupported indican su evidencia o una nota
-- [ ] AC-14.08 · 36 páginas generadas idénticas al catálogo en los tres idiomas
-- [ ] AC-14.09 · Tres runners y job PostgreSQL aprobados con logs reales
-- [ ] AC-14.10 · Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-14.11 · Squash autorizado y cierre post-merge
+- [x] AC-14.01 · Cierre del Sprint 13 registrado
+- [x] AC-14.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-14.03 · Catálogo y esquema 1.0.0 con 100 operaciones en 12 categorías
+- [x] AC-14.04 · Variantes estándar, SQLite y PostgreSQL con estado explícito en cada operación
+- [x] AC-14.05 · 122 IDs, rutas y dependencias preservados; 8 entradas planificadas
+- [x] AC-14.06 · Variantes verified comprobadas en ambos motores con resultados exactos
+- [x] AC-14.07 · Las variantes documentary y unsupported indican su evidencia o una nota
+- [x] AC-14.08 · 36 páginas generadas idénticas al catálogo en los tres idiomas
+- [x] AC-14.09 · Tres runners y job PostgreSQL aprobados con logs reales
+- [x] AC-14.10 · Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-14.11 · Squash autorizado y cierre post-merge
+
+Sprint 14 cerrado, 11/11 aceptados. 2026-12-15 · main `3a68c3aaf03aead5812203bd43449e4abc3e372d` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723727120) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49464624681).
