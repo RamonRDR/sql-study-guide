@@ -1,0 +1,691 @@
+{
+  "schemaVersion": "1.0.0",
+  "guideId": "sql-study-guide",
+  "datasetVersion": "1.0.0",
+  "rubric": {
+    "dimensions": [
+      "C",
+      "J",
+      "V",
+      "S"
+    ],
+    "pointsPerDimension": 2,
+    "roundsPerMock": 3,
+    "roundMaximum": 8,
+    "sessionMaximum": 24,
+    "satisfactory": 21,
+    "revise": 15
+  },
+  "records": [
+    {
+      "id": "MJ01",
+      "entryId": "m13.mock-junior",
+      "order": 1,
+      "kind": "mock-interview",
+      "difficulty": "foundational",
+      "recommendedSeniority": "junior",
+      "durationMinutes": 30,
+      "openingMinutes": 3,
+      "closingMinutes": 4,
+      "title": {
+        "en": "Junior mock interview",
+        "pt-BR": "Simulado Junior",
+        "es": "Simulacro Junior"
+      },
+      "objective": {
+        "en": "Explain basic queries, joins and a safe single-row change in a 30-minute mock",
+        "pt-BR": "Explicar consultas básicas, joins e uma alteração segura de uma linha num simulado de 30 minutos",
+        "es": "Explicar consultas básicas, joins y un cambio seguro de una fila en un simulacro de 30 minutos"
+      },
+      "scenario": {
+        "en": "First week on a small shop's data team. The shop uses the fictional inventory dataset in SQLite, with a PostgreSQL copy for tests. Requests come from sales and support; explain your reasoning, not memorized syntax.",
+        "pt-BR": "Primeira semana na equipe de dados de uma pequena loja. A loja usa o dataset fictício de inventário no SQLite, com uma cópia em PostgreSQL para testes. Os pedidos vêm de vendas e do suporte; explique seu raciocínio, não sintaxe decorada.",
+        "es": "Primera semana en el equipo de datos de una tienda pequeña. La tienda usa el dataset ficticio de inventario en SQLite, con una copia en PostgreSQL para pruebas. Las peticiones llegan de ventas y de soporte; explique su razonamiento, no sintaxis memorizada."
+      },
+      "rounds": [
+        {
+          "id": "MJ01-R1",
+          "order": 1,
+          "minutes": 7,
+          "title": {
+            "en": "A recent-orders report",
+            "pt-BR": "Um relatório de pedidos recentes",
+            "es": "Un informe de pedidos recientes"
+          },
+          "sourceIds": [
+            "m02.where-filters",
+            "m02.order-by",
+            "m02.limit-offset",
+            "m04.inner-join"
+          ],
+          "prompt": {
+            "en": "Sales wants the most recent shipped orders, at most five, with the customer's name. Describe the query and how you would know the result is right.",
+            "pt-BR": "Vendas quer os pedidos enviados mais recentes, no máximo cinco, com o nome do cliente. Descreva a consulta e como você saberia que o resultado está certo.",
+            "es": "Ventas quiere los pedidos enviados más recientes, como máximo cinco, con el nombre del cliente. Describa la consulta y cómo sabría que el resultado es correcto."
+          },
+          "modelAnswer": {
+            "en": "Join orders to customers on customer_id, filter WHERE o.status = 'shipped', and sort with ORDER BY o.ordered_on DESC, o.order_id DESC before LIMIT 5: the date carries the meaning and the unique order_id breaks ties, so the rows returned are deterministic. An inner join is safe here because customer_id is a required foreign key. To check it, count the shipped orders first (the practice dataset has three, so the report returns three rows, not five) and compare one row with the orders table by hand.",
+            "pt-BR": "Faça join de orders com customers por customer_id, filtre WHERE o.status = 'shipped' e ordene com ORDER BY o.ordered_on DESC, o.order_id DESC antes do LIMIT 5: a data carrega o significado e o order_id único desempata, então as linhas retornadas são determinísticas. Um inner join é seguro aqui porque customer_id é uma chave estrangeira obrigatória. Para conferir, conte antes os pedidos enviados (o dataset de prática tem três, então o relatório retorna três linhas, não cinco) e compare uma linha com a tabela orders à mão.",
+            "es": "Una orders con customers por customer_id, filtre WHERE o.status = 'shipped' y ordene con ORDER BY o.ordered_on DESC, o.order_id DESC antes de LIMIT 5: la fecha aporta el significado y el order_id único desempata, así que las filas devueltas son deterministas. Un inner join es seguro aquí porque customer_id es una clave foránea obligatoria. Para comprobarlo, cuente primero los pedidos enviados (el dataset de práctica tiene tres, así que el informe devuelve tres filas, no cinco) y compare una fila con la tabla orders a mano."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Filters, joins and orders correctly with a unique tie-breaker",
+              "pt-BR": "Filtra, faz o join e ordena corretamente com um desempate único",
+              "es": "Filtra, une y ordena correctamente con un desempate único"
+            },
+            "J": {
+              "en": "Explains why the inner join is safe and why the tie-breaker matters",
+              "pt-BR": "Explica por que o inner join é seguro e por que o desempate importa",
+              "es": "Explica por qué el inner join es seguro y por qué importa el desempate"
+            },
+            "V": {
+              "en": "Checks the expected row count and one row by hand",
+              "pt-BR": "Confere a quantidade esperada de linhas e uma linha à mão",
+              "es": "Comprueba el número esperado de filas y una fila a mano"
+            },
+            "S": {
+              "en": "States assumptions about \"recent\" and confirms them with sales",
+              "pt-BR": "Declara as suposições sobre \"recente\" e as confirma com vendas",
+              "es": "Declara los supuestos sobre \"reciente\" y los confirma con ventas"
+            }
+          },
+          "commonErrors": [
+            {
+              "en": "Use LIMIT without ORDER BY, or order by date alone so ties make the result change between runs",
+              "pt-BR": "Usar LIMIT sem ORDER BY, ou ordenar só pela data, de modo que empates mudem o resultado entre execuções",
+              "es": "Usar LIMIT sin ORDER BY, u ordenar solo por la fecha, de modo que los empates cambien el resultado entre ejecuciones"
+            }
+          ],
+          "followUp": {
+            "en": "Sales now also wants customers who have never had a shipped order, listed with no order. What changes?",
+            "pt-BR": "Vendas agora também quer os clientes que nunca tiveram um pedido enviado, listados sem pedido. O que muda?",
+            "es": "Ventas ahora también quiere los clientes que nunca tuvieron un pedido enviado, listados sin pedido. ¿Qué cambia?"
+          },
+          "expectedFollowUp": {
+            "en": "Start from customers with a LEFT JOIN and move the status test into the ON clause; in WHERE it would remove the customers without a match.",
+            "pt-BR": "Partir de customers com LEFT JOIN e mover o teste de status para a cláusula ON; no WHERE ele removeria os clientes sem correspondência.",
+            "es": "Partir de customers con LEFT JOIN y mover la condición de estado a la cláusula ON; en WHERE eliminaría los clientes sin coincidencia."
+          }
+        },
+        {
+          "id": "MJ01-R2",
+          "order": 2,
+          "minutes": 8,
+          "title": {
+            "en": "Counting orders per customer",
+            "pt-BR": "Contar pedidos por cliente",
+            "es": "Contar pedidos por cliente"
+          },
+          "sourceIds": [
+            "m04.left-join",
+            "m03.count-variants",
+            "m01.null-semantics"
+          ],
+          "prompt": {
+            "en": "A support report lists every customer with their number of orders. A customer who has never ordered shows 1. Explain the cause and the fix.",
+            "pt-BR": "Um relatório do suporte lista todos os clientes com sua quantidade de pedidos. Um cliente que nunca fez pedido aparece com 1. Explique a causa e a correção.",
+            "es": "Un informe de soporte lista todos los clientes con su número de pedidos. Un cliente que nunca hizo un pedido aparece con 1. Explique la causa y la corrección."
+          },
+          "modelAnswer": {
+            "en": "The report uses a LEFT JOIN from customers to orders, which is right because it keeps every customer, but counts with count(*). For a customer without orders the join produces one row whose order columns are NULL, and count(*) counts that row. count(o.order_id) counts only non-NULL values, so that customer shows 0. Keep the LEFT JOIN, group by the customer's key, and check with the customer who has no orders (customer 5 in the practice dataset) and with one who has two.",
+            "pt-BR": "O relatório usa um LEFT JOIN de customers para orders, o que está certo porque mantém todos os clientes, mas conta com count(*). Para um cliente sem pedidos o join produz uma linha cujas colunas de pedido são NULL, e count(*) conta essa linha. count(o.order_id) conta só valores não NULL, então esse cliente aparece com 0. Mantenha o LEFT JOIN, agrupe pela chave do cliente e confira com o cliente que não tem pedidos (o cliente 5 no dataset de prática) e com um que tem dois.",
+            "es": "El informe usa un LEFT JOIN de customers a orders, lo cual es correcto porque conserva todos los clientes, pero cuenta con count(*). Para un cliente sin pedidos el join produce una fila cuyas columnas de pedido son NULL, y count(*) cuenta esa fila. count(o.order_id) cuenta solo valores no NULL, así que ese cliente aparece con 0. Mantenga el LEFT JOIN, agrupe por la clave del cliente y compruebe con el cliente que no tiene pedidos (el cliente 5 en el dataset de práctica) y con uno que tiene dos."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Identifies count(*) on the preserved row as the cause and uses count(o.order_id)",
+              "pt-BR": "Identifica count(*) sobre a linha preservada como a causa e usa count(o.order_id)",
+              "es": "Identifica count(*) sobre la fila preservada como la causa y usa count(o.order_id)"
+            },
+            "J": {
+              "en": "Explains why the LEFT JOIN stays and how NULL affects counting",
+              "pt-BR": "Explica por que o LEFT JOIN fica e como NULL afeta a contagem",
+              "es": "Explica por qué se mantiene el LEFT JOIN y cómo afecta NULL al recuento"
+            },
+            "V": {
+              "en": "Tests with a customer with no orders and one with several",
+              "pt-BR": "Testa com um cliente sem pedidos e outro com vários",
+              "es": "Prueba con un cliente sin pedidos y otro con varios"
+            },
+            "S": {
+              "en": "Explains the bug to support without blaming the report's author",
+              "pt-BR": "Explica o defeito ao suporte sem culpar quem fez o relatório",
+              "es": "Explica el defecto a soporte sin culpar a quien hizo el informe"
+            }
+          },
+          "commonErrors": [
+            {
+              "en": "Switch to an inner join, which hides the customer instead of showing 0",
+              "pt-BR": "Trocar para inner join, o que esconde o cliente em vez de mostrar 0",
+              "es": "Cambiar a inner join, lo que oculta al cliente en lugar de mostrar 0"
+            }
+          ],
+          "followUp": {
+            "en": "Support now wants only shipped orders counted. Where does WHERE o.status = 'shipped' go wrong?",
+            "pt-BR": "O suporte agora quer contar só pedidos enviados. Onde WHERE o.status = 'shipped' dá errado?",
+            "es": "Soporte ahora quiere contar solo pedidos enviados. ¿Dónde falla WHERE o.status = 'shipped'?"
+          },
+          "expectedFollowUp": {
+            "en": "In WHERE it removes the NULL rows and the customers without shipped orders disappear; put the condition in the ON clause or count conditionally.",
+            "pt-BR": "No WHERE ele remove as linhas com NULL e os clientes sem pedidos enviados somem; ponha a condição na cláusula ON ou conte condicionalmente.",
+            "es": "En WHERE elimina las filas con NULL y desaparecen los clientes sin pedidos enviados; ponga la condición en la cláusula ON o cuente de forma condicional."
+          }
+        },
+        {
+          "id": "MJ01-R3",
+          "order": 3,
+          "minutes": 8,
+          "title": {
+            "en": "Cancelling one order safely",
+            "pt-BR": "Cancelar um pedido com segurança",
+            "es": "Cancelar un pedido con seguridad"
+          },
+          "sourceIds": [
+            "m07.update",
+            "m07.transactions",
+            "m06.unique-and-check"
+          ],
+          "prompt": {
+            "en": "On a disposable copy of the database, a customer asks to cancel one pending order. Explain the steps you would take and what would make you stop.",
+            "pt-BR": "Numa cópia descartável do banco, um cliente pede para cancelar um pedido pendente. Explique os passos que você seguiria e o que faria você parar.",
+            "es": "En una copia desechable de la base, un cliente pide cancelar un pedido pendiente. Explique los pasos que seguiría y qué le haría detenerse."
+          },
+          "modelAnswer": {
+            "en": "First run SELECT order_id, status FROM orders WHERE order_id = ? AND status = 'pending' with the order's ID as a parameter and confirm exactly one row. Then BEGIN, run UPDATE orders SET status = 'cancelled' WHERE order_id = ? AND status = 'pending', check that exactly one row changed and COMMIT; otherwise ROLLBACK. Keeping status = 'pending' in the WHERE makes a second attempt change nothing, and the CHECK on status rejects a mistyped value. Updating the status keeps the order's history; deleting the row would lose it and, with foreign keys enforced, would fail anyway while order_items reference it.",
+            "pt-BR": "Primeiro rode SELECT order_id, status FROM orders WHERE order_id = ? AND status = 'pending' com o ID do pedido como parâmetro e confirme exatamente uma linha. Depois BEGIN, rode UPDATE orders SET status = 'cancelled' WHERE order_id = ? AND status = 'pending', confira que exatamente uma linha mudou e faça COMMIT; caso contrário, ROLLBACK. Manter status = 'pending' no WHERE faz uma segunda tentativa não mudar nada, e o CHECK em status rejeita um valor digitado errado. Atualizar o status mantém o histórico do pedido; excluir a linha o perderia e, com chaves estrangeiras aplicadas, falharia de qualquer forma enquanto order_items a referenciam.",
+            "es": "Primero ejecute SELECT order_id, status FROM orders WHERE order_id = ? AND status = 'pending' con el ID del pedido como parámetro y confirme exactamente una fila. Luego BEGIN, ejecute UPDATE orders SET status = 'cancelled' WHERE order_id = ? AND status = 'pending', compruebe que cambió exactamente una fila y haga COMMIT; si no, ROLLBACK. Mantener status = 'pending' en el WHERE hace que un segundo intento no cambie nada, y el CHECK sobre status rechaza un valor mal escrito. Actualizar el estado conserva el historial del pedido; borrar la fila lo perdería y, con las claves foráneas aplicadas, fallaría de todos modos mientras order_items la referencien."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Uses a guarded UPDATE in a transaction with a parameter",
+              "pt-BR": "Usa um UPDATE protegido numa transação com parâmetro",
+              "es": "Usa un UPDATE protegido en una transacción con parámetro"
+            },
+            "J": {
+              "en": "Explains why the status guard and the transaction make the change safe to repeat",
+              "pt-BR": "Explica por que a proteção por status e a transação tornam a alteração segura para repetir",
+              "es": "Explica por qué la protección por estado y la transacción hacen el cambio seguro de repetir"
+            },
+            "V": {
+              "en": "Previews with SELECT and checks the changed-row count before COMMIT",
+              "pt-BR": "Faz a prévia com SELECT e confere a quantidade de linhas alteradas antes do COMMIT",
+              "es": "Hace la vista previa con SELECT y comprueba el número de filas cambiadas antes del COMMIT"
+            },
+            "S": {
+              "en": "Stops and asks when the result is unexpected and works only on the copy",
+              "pt-BR": "Para e pergunta quando o resultado é inesperado e trabalha só na cópia",
+              "es": "Se detiene y pregunta cuando el resultado es inesperado y trabaja solo en la copia"
+            }
+          },
+          "commonErrors": [
+            {
+              "en": "Run the UPDATE without a WHERE clause or delete the order instead of changing its status",
+              "pt-BR": "Rodar o UPDATE sem cláusula WHERE ou excluir o pedido em vez de mudar seu status",
+              "es": "Ejecutar el UPDATE sin cláusula WHERE o borrar el pedido en lugar de cambiar su estado"
+            }
+          ],
+          "followUp": {
+            "en": "The UPDATE reports 0 changed rows. What do you do?",
+            "pt-BR": "O UPDATE informa 0 linhas alteradas. O que você faz?",
+            "es": "El UPDATE informa 0 filas cambiadas. ¿Qué hace?"
+          },
+          "expectedFollowUp": {
+            "en": "Roll back and investigate: the order is no longer pending or the ID is wrong; never retry with a broader WHERE.",
+            "pt-BR": "Fazer rollback e investigar: o pedido já não está pendente ou o ID está errado; nunca tentar de novo com um WHERE mais amplo.",
+            "es": "Hacer rollback e investigar: el pedido ya no está pendiente o el ID es incorrecto; nunca reintentar con un WHERE más amplio."
+          }
+        }
+      ],
+      "assessment": "human-rubric"
+    },
+    {
+      "id": "MM01",
+      "entryId": "m13.mock-mid",
+      "order": 2,
+      "kind": "mock-interview",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "mid-level",
+      "durationMinutes": 45,
+      "openingMinutes": 5,
+      "closingMinutes": 5,
+      "title": {
+        "en": "Mid-level mock interview",
+        "pt-BR": "Simulado Mid-level",
+        "es": "Simulacro Mid-level"
+      },
+      "objective": {
+        "en": "Design analytical queries, an idempotent load and an index-backed page in a 45-minute mock",
+        "pt-BR": "Projetar consultas analíticas, uma carga idempotente e uma página apoiada em índice num simulado de 45 minutos",
+        "es": "Diseñar consultas analíticas, una carga idempotente y una página apoyada en un índice en un simulacro de 45 minutos"
+      },
+      "scenario": {
+        "en": "You own the data layer of the fictional shop's back office. The application runs on PostgreSQL and developers test on SQLite; requests come from finance, purchasing and the product team.",
+        "pt-BR": "Você é responsável pela camada de dados do back office da loja fictícia. A aplicação roda no PostgreSQL e os desenvolvedores testam no SQLite; os pedidos vêm do financeiro, de compras e do time de produto.",
+        "es": "Usted es responsable de la capa de datos del back office de la tienda ficticia. La aplicación se ejecuta en PostgreSQL y los desarrolladores prueban en SQLite; las peticiones llegan de finanzas, compras y el equipo de producto."
+      },
+      "rounds": [
+        {
+          "id": "MM01-R1",
+          "order": 1,
+          "minutes": 10,
+          "title": {
+            "en": "Best seller per category",
+            "pt-BR": "Mais vendido por categoria",
+            "es": "Más vendido por categoría"
+          },
+          "sourceIds": [
+            "m04.joins-with-aggregation",
+            "m05.common-table-expressions",
+            "m05.ranking-functions",
+            "m03.group-by"
+          ],
+          "prompt": {
+            "en": "Finance wants, for each category, the product with the highest revenue from shipped orders. If two products tie, both must appear. Explain how you would build and check the query.",
+            "pt-BR": "O financeiro quer, para cada categoria, o produto com maior receita em pedidos enviados. Se dois produtos empatarem, os dois devem aparecer. Explique como você montaria e conferiria a consulta.",
+            "es": "Finanzas quiere, para cada categoría, el producto con mayor ingreso en pedidos enviados. Si dos productos empatan, ambos deben aparecer. Explique cómo construiría y comprobaría la consulta."
+          },
+          "modelAnswer": {
+            "en": "In a CTE, join order_items to orders, keep status = 'shipped' and compute sum(quantity * unit_price_cents) per product, using the price stored on the order line, which is the price at the time of sale, not the current products price. Join products for category_id, then apply rank() OVER (PARTITION BY category_id ORDER BY revenue DESC) in a second step and keep rank 1; rank keeps ties, and the window must not get a unique tie-breaker. Aggregate before joining anything else so rows are not multiplied, and use an outer ORDER BY category_id, product_id for a stable presentation. Check that the per-product revenues add up to the total shipped revenue and test a deliberate tie.",
+            "pt-BR": "Numa CTE, faça join de order_items com orders, mantenha status = 'shipped' e calcule sum(quantity * unit_price_cents) por produto, usando o preço guardado na linha do pedido, que é o preço no momento da venda, não o preço atual em products. Faça join com products para obter category_id e depois aplique rank() OVER (PARTITION BY category_id ORDER BY revenue DESC) numa segunda etapa, mantendo a posição 1; rank preserva empates, e a janela não deve receber um desempate único. Agregue antes de juntar qualquer outra coisa para as linhas não se multiplicarem e use um ORDER BY externo por category_id, product_id para uma apresentação estável. Confira que as receitas por produto somam a receita total enviada e teste um empate proposital.",
+            "es": "En una CTE, una order_items con orders, conserve status = 'shipped' y calcule sum(quantity * unit_price_cents) por producto, usando el precio guardado en la línea del pedido, que es el precio en el momento de la venta, no el precio actual de products. Una con products para obtener category_id y luego aplique rank() OVER (PARTITION BY category_id ORDER BY revenue DESC) en un segundo paso, conservando la posición 1; rank conserva los empates, y la ventana no debe recibir un desempate único. Agregue antes de unir cualquier otra cosa para que las filas no se multipliquen y use un ORDER BY externo por category_id, product_id para una presentación estable. Compruebe que los ingresos por producto suman el ingreso total enviado y pruebe un empate deliberado."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Aggregates at the right grain, ranks with rank and filters in a later step",
+              "pt-BR": "Agrega no grão certo, ranqueia com rank e filtra numa etapa posterior",
+              "es": "Agrega en el grano correcto, clasifica con rank y filtra en un paso posterior"
+            },
+            "J": {
+              "en": "Justifies the sale price, the tie rule and the order of steps",
+              "pt-BR": "Justifica o preço de venda, a regra de empate e a ordem das etapas",
+              "es": "Justifica el precio de venta, la regla de empate y el orden de los pasos"
+            },
+            "V": {
+              "en": "Reconciles with the total revenue and tests a tie",
+              "pt-BR": "Reconcilia com a receita total e testa um empate",
+              "es": "Concilia con el ingreso total y prueba un empate"
+            },
+            "S": {
+              "en": "Confirms with finance which statuses count as revenue",
+              "pt-BR": "Confirma com o financeiro quais status contam como receita",
+              "es": "Confirma con finanzas qué estados cuentan como ingreso"
+            }
+          },
+          "commonErrors": [
+            {
+              "en": "Use the current products price, or row_number, which silently drops one of the tied products",
+              "pt-BR": "Usar o preço atual de products, ou row_number, que descarta em silêncio um dos produtos empatados",
+              "es": "Usar el precio actual de products, o row_number, que descarta en silencio uno de los productos empatados"
+            }
+          ],
+          "followUp": {
+            "en": "Categories with no shipped sales must also appear, with no product. How do you change the query?",
+            "pt-BR": "Categorias sem vendas enviadas também devem aparecer, sem produto. Como você muda a consulta?",
+            "es": "Las categorías sin ventas enviadas también deben aparecer, sin producto. ¿Cómo cambia la consulta?"
+          },
+          "expectedFollowUp": {
+            "en": "Start from categories and LEFT JOIN the ranked rows with the rank = 1 condition in the ON clause, so empty categories keep one row with NULLs.",
+            "pt-BR": "Partir de categories e fazer LEFT JOIN com as linhas ranqueadas, com a condição rank = 1 na cláusula ON, para que categorias vazias mantenham uma linha com NULLs.",
+            "es": "Partir de categories y hacer LEFT JOIN con las filas clasificadas, con la condición rank = 1 en la cláusula ON, para que las categorías vacías conserven una fila con NULL."
+          }
+        },
+        {
+          "id": "MM01-R2",
+          "order": 2,
+          "minutes": 12,
+          "title": {
+            "en": "An idempotent price import",
+            "pt-BR": "Uma importação de preços idempotente",
+            "es": "Una importación de precios idempotente"
+          },
+          "sourceIds": [
+            "m07.update",
+            "m07.transactions",
+            "m06.unique-and-check",
+            "m10.parameterized-queries"
+          ],
+          "prompt": {
+            "en": "Purchasing sends a daily CSV of (sku, unit_price_cents). Some rows have an unknown SKU or a negative price, and the job sometimes runs twice. Explain how you would load it.",
+            "pt-BR": "Compras envia um CSV diário de (sku, unit_price_cents). Algumas linhas têm SKU desconhecido ou preço negativo, e a tarefa às vezes roda duas vezes. Explique como você faria a carga.",
+            "es": "Compras envía un CSV diario de (sku, unit_price_cents). Algunas filas tienen un SKU desconocido o un precio negativo, y la tarea a veces se ejecuta dos veces. Explique cómo haría la carga."
+          },
+          "modelAnswer": {
+            "en": "Load the file into a staging table with parameterized inserts, never by building SQL from file content. Validate there: join to products on sku to find unknown SKUs, reject negative or missing prices and duplicate SKUs in the file, and write each rejected row with its reason to a report. Then, in one transaction, update products from the valid staging rows with UPDATE ... FROM (PostgreSQL, and SQLite 3.33+) or a correlated subquery, adding WHERE products.unit_price_cents <> staging price so unchanged rows are not touched. Unknown SKUs are reported, not inserted as new products. Running the job again applies the same values and changes nothing. Log the counts of loaded, updated and rejected rows; the CHECK on unit_price_cents remains the last line of defence. Prices already stored on order lines do not change.",
+            "pt-BR": "Carregue o arquivo numa tabela de staging com inserts parametrizados, nunca montando SQL com o conteúdo do arquivo. Valide ali: faça join com products por sku para achar SKUs desconhecidos, rejeite preços negativos ou ausentes e SKUs duplicados no arquivo, e grave cada linha rejeitada com o motivo num relatório. Depois, numa transação, atualize products a partir das linhas válidas do staging com UPDATE ... FROM (PostgreSQL, e SQLite 3.33+) ou uma subconsulta correlacionada, acrescentando WHERE products.unit_price_cents <> preço do staging para não tocar linhas inalteradas. SKUs desconhecidos são relatados, não inseridos como produtos novos. Rodar a tarefa de novo aplica os mesmos valores e não muda nada. Registre as contagens de linhas carregadas, atualizadas e rejeitadas; o CHECK em unit_price_cents continua sendo a última linha de defesa. Os preços já gravados nas linhas de pedido não mudam.",
+            "es": "Cargue el archivo en una tabla de staging con inserciones parametrizadas, nunca construyendo SQL con el contenido del archivo. Valide ahí: una con products por sku para encontrar SKU desconocidos, rechace precios negativos o ausentes y SKU duplicados en el archivo, y escriba cada fila rechazada con su motivo en un informe. Luego, en una transacción, actualice products a partir de las filas válidas del staging con UPDATE ... FROM (PostgreSQL, y SQLite 3.33+) o una subconsulta correlacionada, añadiendo WHERE products.unit_price_cents <> precio del staging para no tocar filas sin cambios. Los SKU desconocidos se informan, no se insertan como productos nuevos. Ejecutar la tarea de nuevo aplica los mismos valores y no cambia nada. Registre los recuentos de filas cargadas, actualizadas y rechazadas; el CHECK sobre unit_price_cents sigue siendo la última línea de defensa. Los precios ya guardados en las líneas de pedido no cambian."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Stages, validates and applies the valid rows in one transaction",
+              "pt-BR": "Faz staging, valida e aplica as linhas válidas numa transação",
+              "es": "Hace staging, valida y aplica las filas válidas en una transacción"
+            },
+            "J": {
+              "en": "Explains idempotency and why unknown SKUs are rejected, not inserted",
+              "pt-BR": "Explica a idempotência e por que SKUs desconhecidos são rejeitados, não inseridos",
+              "es": "Explica la idempotencia y por qué los SKU desconocidos se rechazan, no se insertan"
+            },
+            "V": {
+              "en": "Logs loaded, updated and rejected counts and proves a rerun is a no-op",
+              "pt-BR": "Registra as contagens de carregadas, atualizadas e rejeitadas e prova que reexecutar não faz nada",
+              "es": "Registra los recuentos de cargadas, actualizadas y rechazadas y demuestra que reejecutar no hace nada"
+            },
+            "S": {
+              "en": "Uses parameters for file data and reports rejects to purchasing",
+              "pt-BR": "Usa parâmetros para os dados do arquivo e relata as rejeições a compras",
+              "es": "Usa parámetros para los datos del archivo e informa los rechazos a compras"
+            }
+          },
+          "commonErrors": [
+            {
+              "en": "Apply the file row by row in autocommit mode, so a failure halfway leaves some prices updated and others not",
+              "pt-BR": "Aplicar o arquivo linha a linha em modo autocommit, de modo que uma falha no meio deixe alguns preços atualizados e outros não",
+              "es": "Aplicar el archivo fila a fila en modo autocommit, de modo que un fallo a mitad deje unos precios actualizados y otros no"
+            }
+          ],
+          "followUp": {
+            "en": "How do you show that the second run changed nothing?",
+            "pt-BR": "Como você mostra que a segunda execução não mudou nada?",
+            "es": "¿Cómo muestra que la segunda ejecución no cambió nada?"
+          },
+          "expectedFollowUp": {
+            "en": "The second run's updated-row count is 0 thanks to the <> guard, and a checksum or sorted export of (sku, unit_price_cents) is identical before and after.",
+            "pt-BR": "A contagem de linhas atualizadas da segunda execução é 0 graças à proteção com <>, e um checksum ou exportação ordenada de (sku, unit_price_cents) é idêntico antes e depois.",
+            "es": "El recuento de filas actualizadas de la segunda ejecución es 0 gracias a la protección con <>, y un checksum o una exportación ordenada de (sku, unit_price_cents) es idéntico antes y después."
+          }
+        },
+        {
+          "id": "MM01-R3",
+          "order": 3,
+          "minutes": 13,
+          "title": {
+            "en": "A slow order history page",
+            "pt-BR": "Uma página de histórico de pedidos lenta",
+            "es": "Una página de historial de pedidos lenta"
+          },
+          "sourceIds": [
+            "m09.execution-plans",
+            "m09.composite-indexes",
+            "m09.index-friendly-predicates",
+            "m09.keyset-pagination"
+          ],
+          "prompt": {
+            "en": "The customer page lists a customer's orders for one year, newest first, 20 per page with OFFSET. The filter is written WHERE customer_id = ? AND strftime('%Y', ordered_on) = ?. Large customers wait seconds and see repeated rows while new orders arrive. Explain your diagnosis and fix.",
+            "pt-BR": "A página do cliente lista os pedidos de um cliente em um ano, do mais novo para o mais antigo, 20 por página com OFFSET. O filtro é escrito WHERE customer_id = ? AND strftime('%Y', ordered_on) = ?. Clientes grandes esperam segundos e veem linhas repetidas enquanto pedidos novos chegam. Explique seu diagnóstico e a correção.",
+            "es": "La página del cliente lista los pedidos de un cliente en un año, del más nuevo al más antiguo, 20 por página con OFFSET. El filtro se escribe WHERE customer_id = ? AND strftime('%Y', ordered_on) = ?. Los clientes grandes esperan segundos y ven filas repetidas mientras llegan pedidos nuevos. Explique su diagnóstico y la corrección."
+          },
+          "modelAnswer": {
+            "en": "Read the plan first: EXPLAIN QUERY PLAN on SQLite and EXPLAIN (ANALYZE) on a safe copy in PostgreSQL. The function on ordered_on hides the column from an index (and strftime is SQLite-only; PostgreSQL would need extract), so rewrite the year as a half-open range, ordered_on >= ? AND ordered_on < ?. Create an index on (customer_id, ordered_on, order_id): equality first, then the sort keys, so the engine seeks one customer and reads rows already in order. Replace OFFSET with keyset pagination: remember the last row's (ordered_on, order_id) and ask for WHERE (ordered_on, order_id) < (?, ?) ORDER BY ordered_on DESC, order_id DESC LIMIT 20, which reads only one page and does not repeat rows when new orders arrive. Compare plans, timings and results before and after, and weigh the extra write cost of the index.",
+            "pt-BR": "Leia o plano primeiro: EXPLAIN QUERY PLAN no SQLite e EXPLAIN (ANALYZE) numa cópia segura no PostgreSQL. A função sobre ordered_on esconde a coluna de um índice (e strftime só existe no SQLite; o PostgreSQL precisaria de extract), então reescreva o ano como um intervalo semiaberto, ordered_on >= ? AND ordered_on < ?. Crie um índice em (customer_id, ordered_on, order_id): igualdade primeiro, depois as chaves de ordenação, para o motor buscar um cliente e ler as linhas já em ordem. Troque OFFSET por paginação por chave: guarde o (ordered_on, order_id) da última linha e peça WHERE (ordered_on, order_id) < (?, ?) ORDER BY ordered_on DESC, order_id DESC LIMIT 20, que lê só uma página e não repete linhas quando chegam pedidos novos. Compare planos, tempos e resultados antes e depois, e pondere o custo extra de escrita do índice.",
+            "es": "Lea el plan primero: EXPLAIN QUERY PLAN en SQLite y EXPLAIN (ANALYZE) en una copia segura en PostgreSQL. La función sobre ordered_on oculta la columna a un índice (y strftime solo existe en SQLite; PostgreSQL necesitaría extract), así que reescriba el año como un rango semiabierto, ordered_on >= ? AND ordered_on < ?. Cree un índice en (customer_id, ordered_on, order_id): igualdad primero, luego las claves de orden, para que el motor busque un cliente y lea las filas ya ordenadas. Sustituya OFFSET por paginación por clave: guarde el (ordered_on, order_id) de la última fila y pida WHERE (ordered_on, order_id) < (?, ?) ORDER BY ordered_on DESC, order_id DESC LIMIT 20, que lee solo una página y no repite filas cuando llegan pedidos nuevos. Compare planes, tiempos y resultados antes y después, y sopese el coste extra de escritura del índice."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Rewrites the predicate, designs the composite index and uses keyset pagination",
+              "pt-BR": "Reescreve o predicado, projeta o índice composto e usa paginação por chave",
+              "es": "Reescribe el predicado, diseña el índice compuesto y usa paginación por clave"
+            },
+            "J": {
+              "en": "Explains column order in the index and why OFFSET repeats rows",
+              "pt-BR": "Explica a ordem das colunas no índice e por que OFFSET repete linhas",
+              "es": "Explica el orden de las columnas en el índice y por qué OFFSET repite filas"
+            },
+            "V": {
+              "en": "Compares plans, timings and results before and after on both engines",
+              "pt-BR": "Compara planos, tempos e resultados antes e depois nos dois motores",
+              "es": "Compara planes, tiempos y resultados antes y después en ambos motores"
+            },
+            "S": {
+              "en": "Measures on a copy and explains the page-jump trade-off to the product team",
+              "pt-BR": "Mede numa cópia e explica ao time de produto o trade-off de pular páginas",
+              "es": "Mide en una copia y explica al equipo de producto el compromiso de saltar páginas"
+            }
+          },
+          "commonErrors": [
+            {
+              "en": "Add an index on ordered_on alone and keep the function in the WHERE clause",
+              "pt-BR": "Adicionar um índice só em ordered_on e manter a função na cláusula WHERE",
+              "es": "Añadir un índice solo en ordered_on y mantener la función en la cláusula WHERE"
+            }
+          ],
+          "followUp": {
+            "en": "Users insist on jumping straight to page 50. What do you answer?",
+            "pt-BR": "Os usuários insistem em pular direto para a página 50. O que você responde?",
+            "es": "Los usuarios insisten en saltar directamente a la página 50. ¿Qué responde?"
+          },
+          "expectedFollowUp": {
+            "en": "Keyset pagination cannot jump to a page number; offer filters such as a date picker, or keep a bounded OFFSET for shallow pages and accept its cost, explaining the trade-off.",
+            "pt-BR": "A paginação por chave não pula para um número de página; ofereça filtros como um seletor de data, ou mantenha um OFFSET limitado para páginas rasas e aceite o custo, explicando o trade-off.",
+            "es": "La paginación por clave no salta a un número de página; ofrezca filtros como un selector de fecha, o mantenga un OFFSET acotado para páginas cercanas y acepte su coste, explicando el compromiso."
+          }
+        }
+      ],
+      "assessment": "human-rubric"
+    },
+    {
+      "id": "MS01",
+      "entryId": "m13.mock-senior",
+      "order": 3,
+      "kind": "mock-interview",
+      "difficulty": "advanced",
+      "recommendedSeniority": "senior",
+      "durationMinutes": 60,
+      "openingMinutes": 5,
+      "closingMinutes": 5,
+      "title": {
+        "en": "Senior mock interview",
+        "pt-BR": "Simulado Senior",
+        "es": "Simulacro Senior"
+      },
+      "objective": {
+        "en": "Lead decisions on concurrency, data access and incident recovery in a 60-minute mock",
+        "pt-BR": "Conduzir decisões sobre concorrência, acesso a dados e recuperação de incidentes num simulado de 60 minutos",
+        "es": "Dirigir decisiones sobre concurrencia, acceso a datos y recuperación de incidentes en un simulacro de 60 minutos"
+      },
+      "scenario": {
+        "en": "You are the senior engineer responsible for the fictional shop's PostgreSQL production database, with continuous WAL archiving and base backups. Several services and an analytics team depend on it; explain decisions, risks and evidence as you would to your team.",
+        "pt-BR": "Você é a pessoa sênior responsável pelo banco PostgreSQL de produção da loja fictícia, com arquivamento contínuo de WAL e backups base. Vários serviços e uma equipe de análise dependem dele; explique decisões, riscos e evidências como faria para sua equipe.",
+        "es": "Usted es la persona sénior responsable de la base PostgreSQL de producción de la tienda ficticia, con archivado continuo de WAL y copias base. Varios servicios y un equipo de análisis dependen de ella; explique decisiones, riesgos y evidencias como lo haría ante su equipo."
+      },
+      "rounds": [
+        {
+          "id": "MS01-R1",
+          "order": 1,
+          "minutes": 15,
+          "title": {
+            "en": "Selling the last unit",
+            "pt-BR": "Vender a última unidade",
+            "es": "Vender la última unidad"
+          },
+          "sourceIds": [
+            "m07.isolation-levels",
+            "m07.locking-concurrency",
+            "m11.order-processing-transactions",
+            "m08.denormalization"
+          ],
+          "prompt": {
+            "en": "Stock is the sum of stock_movements per product and warehouse. The shipping service checks that the sum is at least the quantity, then inserts a negative sale movement, at READ COMMITTED. Two orders for the last unit ship at the same moment and stock becomes -1. Explain why and how you would fix it.",
+            "pt-BR": "O estoque é a soma de stock_movements por produto e armazém. O serviço de envio confere que a soma é pelo menos a quantidade e então insere um movimento de venda negativo, em READ COMMITTED. Dois pedidos da última unidade são enviados no mesmo instante e o estoque fica em -1. Explique por que e como você corrigiria.",
+            "es": "El stock es la suma de stock_movements por producto y almacén. El servicio de envío comprueba que la suma es al menos la cantidad y luego inserta un movimiento de venta negativo, en READ COMMITTED. Dos pedidos de la última unidad se envían en el mismo instante y el stock queda en -1. Explique por qué y cómo lo corregiría."
+          },
+          "modelAnswer": {
+            "en": "Both transactions read a sum of 1 before either commits, and each inserts a new row, so there is no row conflict for the database to detect; REPEATABLE READ does not help either, because each transaction keeps its own snapshot. The CHECK quantity <> 0 constrains single rows, not the total. Options: serialise the writers of one product by locking its products row with SELECT ... FROM products WHERE product_id = ? FOR UPDATE before reading the sum, which is coarser than per warehouse and works only if every writer of movements does the same; run the check and insert under SERIALIZABLE and retry on serialization failures; or keep a stock balance table per product and warehouse updated atomically with UPDATE ... SET quantity = quantity - ? WHERE ... AND quantity >= ?, checking the affected row count, with a CHECK (quantity >= 0) and a reconciliation against the movements. Choose by contention and how many code paths write stock, and prove the fix with two concurrent sessions.",
+            "pt-BR": "As duas transações leem a soma 1 antes que qualquer uma faça commit, e cada uma insere uma linha nova, então não há conflito de linha para o banco detectar; REPEATABLE READ também não ajuda, porque cada transação mantém o próprio snapshot. O CHECK quantity <> 0 restringe linhas isoladas, não o total. Opções: serializar os escritores de um produto bloqueando sua linha em products com SELECT ... FROM products WHERE product_id = ? FOR UPDATE antes de ler a soma, o que é mais grosso que por armazém e só funciona se todo escritor de movimentos fizer o mesmo; rodar a checagem e o insert em SERIALIZABLE e repetir em falhas de serialização; ou manter uma tabela de saldo por produto e armazém atualizada de forma atômica com UPDATE ... SET quantity = quantity - ? WHERE ... AND quantity >= ?, conferindo a quantidade de linhas afetadas, com um CHECK (quantity >= 0) e uma reconciliação com os movimentos. Escolha pela contenção e por quantos caminhos de código gravam estoque, e prove a correção com duas sessões concorrentes.",
+            "es": "Ambas transacciones leen la suma 1 antes de que ninguna haga commit, y cada una inserta una fila nueva, así que no hay conflicto de fila que la base pueda detectar; REPEATABLE READ tampoco ayuda, porque cada transacción conserva su propia instantánea. El CHECK quantity <> 0 restringe filas aisladas, no el total. Opciones: serializar los escritores de un producto bloqueando su fila en products con SELECT ... FROM products WHERE product_id = ? FOR UPDATE antes de leer la suma, lo que es más grueso que por almacén y solo funciona si todo escritor de movimientos hace lo mismo; ejecutar la comprobación y la inserción en SERIALIZABLE y reintentar ante fallos de serialización; o mantener una tabla de saldo por producto y almacén actualizada de forma atómica con UPDATE ... SET quantity = quantity - ? WHERE ... AND quantity >= ?, comprobando el número de filas afectadas, con un CHECK (quantity >= 0) y una conciliación con los movimientos. Elija según la contención y cuántos caminos de código escriben stock, y demuestre la corrección con dos sesiones concurrentes."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Explains the race as a read-then-insert with no row conflict",
+              "pt-BR": "Explica a corrida como uma leitura seguida de insert sem conflito de linha",
+              "es": "Explica la carrera como una lectura seguida de inserción sin conflicto de fila"
+            },
+            "J": {
+              "en": "Compares locking, SERIALIZABLE and a balance table by contention and code paths",
+              "pt-BR": "Compara bloqueio, SERIALIZABLE e tabela de saldo por contenção e caminhos de código",
+              "es": "Compara bloqueo, SERIALIZABLE y tabla de saldo por contención y caminos de código"
+            },
+            "V": {
+              "en": "Reproduces the race with two sessions and adds an invariant check on stock",
+              "pt-BR": "Reproduz a corrida com duas sessões e acrescenta uma checagem de invariante do estoque",
+              "es": "Reproduce la carrera con dos sesiones y añade una comprobación de invariante del stock"
+            },
+            "S": {
+              "en": "Plans retries and monitoring and keeps side effects out of the transaction",
+              "pt-BR": "Planeja repetições e monitoramento e mantém efeitos colaterais fora da transação",
+              "es": "Planifica reintentos y supervisión y mantiene los efectos secundarios fuera de la transacción"
+            }
+          },
+          "commonErrors": [
+            {
+              "en": "Raise the isolation level to REPEATABLE READ, or rely on a CHECK on stock_movements, and assume the race is gone",
+              "pt-BR": "Subir o nível de isolamento para REPEATABLE READ, ou contar com um CHECK em stock_movements, e supor que a corrida acabou",
+              "es": "Subir el nivel de aislamiento a REPEATABLE READ, o confiar en un CHECK sobre stock_movements, y suponer que la carrera desapareció"
+            }
+          ],
+          "followUp": {
+            "en": "You choose SERIALIZABLE. What must the shipping service now do?",
+            "pt-BR": "Você escolhe SERIALIZABLE. O que o serviço de envio precisa fazer agora?",
+            "es": "Usted elige SERIALIZABLE. ¿Qué debe hacer ahora el servicio de envío?"
+          },
+          "expectedFollowUp": {
+            "en": "Retry the whole transaction on SQLSTATE 40001 a bounded number of times, keep the transaction short and free of external side effects such as emails until commit, and monitor the retry rate.",
+            "pt-BR": "Repetir a transação inteira no SQLSTATE 40001 um número limitado de vezes, mantê-la curta e sem efeitos externos, como e-mails, até o commit, e monitorar a taxa de repetições.",
+            "es": "Reintentar la transacción completa ante SQLSTATE 40001 un número acotado de veces, mantenerla corta y sin efectos externos, como correos, hasta el commit, y supervisar la tasa de reintentos."
+          }
+        },
+        {
+          "id": "MS01-R2",
+          "order": 2,
+          "minutes": 15,
+          "title": {
+            "en": "Direct SQL access for analysts",
+            "pt-BR": "Acesso SQL direto para analistas",
+            "es": "Acceso SQL directo para analistas"
+          },
+          "sourceIds": [
+            "m10.roles-privileges",
+            "m10.data-privacy",
+            "m06.views",
+            "m09.query-execution"
+          ],
+          "prompt": {
+            "en": "The analytics team asks for direct SQL access to production to build ad hoc reports, including customer emails. Explain what you would provide and what you would refuse.",
+            "pt-BR": "A equipe de análise pede acesso SQL direto à produção para montar relatórios ad hoc, incluindo e-mails de clientes. Explique o que você forneceria e o que recusaria.",
+            "es": "El equipo de análisis pide acceso SQL directo a producción para crear informes ad hoc, incluidos los correos de los clientes. Explique qué proporcionaría y qué rechazaría."
+          },
+          "modelAnswer": {
+            "en": "Refuse shared application credentials, ownership and write privileges. Provide a dedicated read-only role, one login per analyst, granted through a group role, ideally on a read replica or reporting copy so heavy queries do not slow the shop; a replica is fine here because the goal is load isolation, not backup. Grant SELECT on reporting views rather than base tables, and leave email out of those views, exposing customer_id as a pseudonymous key, so personal data stays in the source. Set a statement_timeout for the role, log access, and agree shared definitions, such as which statuses count as revenue, in the views. Verify by logging in as the role and showing that writes, base-table reads and email access fail.",
+            "pt-BR": "Recuse credenciais compartilhadas da aplicação, posse dos objetos e privilégios de escrita. Forneça um role dedicado somente leitura, um login por analista, concedido por meio de um role de grupo, de preferência numa réplica de leitura ou cópia de relatórios para que consultas pesadas não deixem a loja lenta; uma réplica serve aqui porque o objetivo é isolar carga, não fazer backup. Conceda SELECT em views de relatório em vez das tabelas base, e deixe o e-mail fora dessas views, expondo customer_id como chave pseudônima, para que os dados pessoais fiquem na origem. Defina um statement_timeout para o role, registre os acessos e combine definições compartilhadas, como quais status contam como receita, nas views. Verifique entrando como o role e mostrando que escritas, leituras das tabelas base e acesso ao e-mail falham.",
+            "es": "Rechace credenciales compartidas de la aplicación, la propiedad de los objetos y los privilegios de escritura. Proporcione un rol dedicado de solo lectura, un inicio de sesión por analista, concedido mediante un rol de grupo, preferiblemente en una réplica de lectura o copia de informes para que las consultas pesadas no ralenticen la tienda; una réplica sirve aquí porque el objetivo es aislar la carga, no hacer copias de seguridad. Conceda SELECT sobre vistas de informes en lugar de las tablas base, y deje el correo fuera de esas vistas, exponiendo customer_id como clave seudónima, para que los datos personales queden en el origen. Defina un statement_timeout para el rol, registre los accesos y acuerde definiciones compartidas, como qué estados cuentan como ingreso, en las vistas. Verifique iniciando sesión como el rol y mostrando que las escrituras, las lecturas de tablas base y el acceso al correo fallan."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Designs a read-only role, reporting views and load isolation",
+              "pt-BR": "Projeta um role somente leitura, views de relatório e isolamento de carga",
+              "es": "Diseña un rol de solo lectura, vistas de informes y aislamiento de carga"
+            },
+            "J": {
+              "en": "Justifies least privilege, data minimization and why a replica fits this need",
+              "pt-BR": "Justifica privilégio mínimo, minimização de dados e por que uma réplica serve a essa necessidade",
+              "es": "Justifica el privilegio mínimo, la minimización de datos y por qué una réplica sirve a esta necesidad"
+            },
+            "V": {
+              "en": "Proves denied actions fail when logged in as the role",
+              "pt-BR": "Prova que ações negadas falham ao entrar como o role",
+              "es": "Demuestra que las acciones denegadas fallan al iniciar sesión como el rol"
+            },
+            "S": {
+              "en": "Keeps personal data out of reach and explains the limits to the analysts",
+              "pt-BR": "Mantém os dados pessoais fora de alcance e explica os limites aos analistas",
+              "es": "Mantiene los datos personales fuera de alcance y explica los límites a los analistas"
+            }
+          },
+          "commonErrors": [
+            {
+              "en": "Share the application's credentials or grant SELECT on every table, including customer emails",
+              "pt-BR": "Compartilhar as credenciais da aplicação ou conceder SELECT em todas as tabelas, incluindo e-mails de clientes",
+              "es": "Compartir las credenciales de la aplicación o conceder SELECT sobre todas las tablas, incluidos los correos de los clientes"
+            }
+          ],
+          "followUp": {
+            "en": "Marketing needs the emails of customers who bought cables for a campaign. How do you handle it?",
+            "pt-BR": "O marketing precisa dos e-mails dos clientes que compraram cabos para uma campanha. Como você lida com isso?",
+            "es": "Marketing necesita los correos de los clientes que compraron cables para una campaña. ¿Cómo lo gestiona?"
+          },
+          "expectedFollowUp": {
+            "en": "Confirm the purpose, approval and consent rules, deliver only the needed columns through a reviewed, time-bound extract or access, log it and agree when it is deleted.",
+            "pt-BR": "Confirmar o propósito, a aprovação e as regras de consentimento, entregar só as colunas necessárias por meio de uma extração ou acesso revisado e com prazo, registrar e combinar quando será excluído.",
+            "es": "Confirmar el propósito, la aprobación y las normas de consentimiento, entregar solo las columnas necesarias mediante una extracción o un acceso revisado y con plazo, registrarlo y acordar cuándo se elimina."
+          }
+        },
+        {
+          "id": "MS01-R3",
+          "order": 3,
+          "minutes": 20,
+          "title": {
+            "en": "Recovering from a bad bulk update",
+            "pt-BR": "Recuperar de um update em massa errado",
+            "es": "Recuperarse de una actualización masiva errónea"
+          },
+          "sourceIds": [
+            "m10.backup-restore",
+            "m07.transactions",
+            "m06.schema-migrations",
+            "m11.schema-migration-refactoring"
+          ],
+          "prompt": {
+            "en": "A migration script set category_id = 1 on every product in production 40 minutes ago. Orders keep arriving and the product pages are wrong. Lead the response: what do you do first, how do you repair the data and what changes afterwards?",
+            "pt-BR": "Um script de migração definiu category_id = 1 em todos os produtos em produção há 40 minutos. Os pedidos continuam chegando e as páginas de produtos estão erradas. Conduza a resposta: o que você faz primeiro, como repara os dados e o que muda depois?",
+            "es": "Un script de migración puso category_id = 1 en todos los productos en producción hace 40 minutos. Los pedidos siguen llegando y las páginas de productos son incorrectas. Dirija la respuesta: ¿qué hace primero, cómo repara los datos y qué cambia después?"
+          },
+          "modelAnswer": {
+            "en": "First stop further damage: halt the deployment and any job that might rerun the script, and tell the people affected, without improvising more writes. Assess scope: only products.category_id changed, while new orders are correct and must be kept. Restoring the whole database to before the script would lose 40 minutes of orders, so do not restore over production. Instead, use point-in-time recovery to restore the archive to a separate server at a moment just before the bad statement, extract (product_id, category_id), and compare it with production: only category_id should differ, and products created or legitimately changed since then need a decision. Load the extract into a staging table and apply a reviewed UPDATE ... FROM it in one transaction, check that the affected row count matches the expected number and that counts per category match a report from before the incident, then commit. Afterwards, hold a blameless review: migrations tested on a copy, run in a transaction with an expected row-count check, reviewed, and restore drills kept current.",
+            "pt-BR": "Primeiro contenha o dano: interrompa o deploy e qualquer tarefa que possa rodar o script de novo e avise as pessoas afetadas, sem improvisar mais escritas. Avalie o escopo: só products.category_id mudou, enquanto os pedidos novos estão corretos e precisam ser mantidos. Restaurar o banco inteiro para antes do script perderia 40 minutos de pedidos, então não restaure por cima da produção. Em vez disso, use a recuperação a um ponto no tempo para restaurar o arquivo num servidor separado num momento logo antes do comando errado, extraia (product_id, category_id) e compare com a produção: só category_id deve diferir, e produtos criados ou alterados legitimamente desde então exigem uma decisão. Carregue a extração numa tabela de staging e aplique um UPDATE ... FROM revisado a partir dela numa transação, confira que a quantidade de linhas afetadas bate com o número esperado e que as contagens por categoria batem com um relatório de antes do incidente, e então faça commit. Depois, faça uma revisão sem culpados: migrações testadas numa cópia, rodadas numa transação com checagem da quantidade esperada de linhas, revisadas, e ensaios de restauração em dia.",
+            "es": "Primero contenga el daño: detenga el despliegue y cualquier tarea que pueda volver a ejecutar el script y avise a las personas afectadas, sin improvisar más escrituras. Evalúe el alcance: solo cambió products.category_id, mientras que los pedidos nuevos son correctos y deben conservarse. Restaurar la base completa a antes del script perdería 40 minutos de pedidos, así que no restaure sobre producción. En su lugar, use la recuperación a un punto en el tiempo para restaurar el archivo en un servidor separado en un momento justo antes de la sentencia errónea, extraiga (product_id, category_id) y compárelo con producción: solo category_id debe diferir, y los productos creados o cambiados legítimamente desde entonces requieren una decisión. Cargue la extracción en una tabla de staging y aplique un UPDATE ... FROM revisado a partir de ella en una transacción, compruebe que el número de filas afectadas coincide con el esperado y que los recuentos por categoría coinciden con un informe de antes del incidente, y luego haga commit. Después, haga una revisión sin culpables: migraciones probadas en una copia, ejecutadas en una transacción con comprobación del número esperado de filas, revisadas, y simulacros de restauración al día."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Contains the damage, scopes it and repairs only the affected column",
+              "pt-BR": "Contém o dano, delimita o escopo e repara só a coluna afetada",
+              "es": "Contiene el daño, delimita el alcance y repara solo la columna afectada"
+            },
+            "J": {
+              "en": "Explains why a separate point-in-time restore beats restoring over production",
+              "pt-BR": "Explica por que uma restauração a um ponto no tempo separada é melhor que restaurar por cima da produção",
+              "es": "Explica por qué una restauración a un punto en el tiempo separada es mejor que restaurar sobre producción"
+            },
+            "V": {
+              "en": "Checks affected rows and per-category counts before committing the repair",
+              "pt-BR": "Confere as linhas afetadas e as contagens por categoria antes de confirmar o reparo",
+              "es": "Comprueba las filas afectadas y los recuentos por categoría antes de confirmar la reparación"
+            },
+            "S": {
+              "en": "Communicates during the incident and leads a blameless review with concrete changes",
+              "pt-BR": "Comunica durante o incidente e conduz uma revisão sem culpados com mudanças concretas",
+              "es": "Comunica durante el incidente y dirige una revisión sin culpables con cambios concretos"
+            }
+          },
+          "commonErrors": [
+            {
+              "en": "Restore the whole database over production, losing the orders taken since the script ran",
+              "pt-BR": "Restaurar o banco inteiro por cima da produção, perdendo os pedidos feitos desde que o script rodou",
+              "es": "Restaurar la base completa sobre producción, perdiendo los pedidos recibidos desde que se ejecutó el script"
+            }
+          ],
+          "followUp": {
+            "en": "Suppose there is no WAL archive, only last night's pg_dump. What changes?",
+            "pt-BR": "Suponha que não há arquivo de WAL, só o pg_dump da noite passada. O que muda?",
+            "es": "Suponga que no hay archivo de WAL, solo el pg_dump de anoche. ¿Qué cambia?"
+          },
+          "expectedFollowUp": {
+            "en": "Restore the dump to a separate server and use it the same way, but products created or recategorised since last night are not in it; reconcile them from application logs, the migration history or the product team, and state the remaining uncertainty openly.",
+            "pt-BR": "Restaurar o dump num servidor separado e usá-lo do mesmo jeito, mas produtos criados ou recategorizados desde a noite passada não estão nele; reconcilie-os com logs da aplicação, o histórico de migrações ou o time de produto, e declare abertamente a incerteza restante.",
+            "es": "Restaurar el volcado en un servidor separado y usarlo de la misma forma, pero los productos creados o recategorizados desde anoche no están en él; concílielos con los registros de la aplicación, el historial de migraciones o el equipo de producto, y declare abiertamente la incertidumbre restante."
+          }
+        }
+      ],
+      "assessment": "human-rubric"
+    }
+  ]
+}

@@ -12,14 +12,16 @@ Secuencia: especificación → casos fijos → contenido → validación y prueb
 
 ## Criterios de aceptación
 
-- [ ] AC-16.01 · Cierre del Sprint 15 registrado
-- [ ] AC-16.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-16.03 · Catálogo y esquema 1.0.0 con 60 preguntas técnicas
-- [ ] AC-16.04 · IDs estables, dificultad y seniority recomendado en cada pregunta
-- [ ] AC-16.05 · 122 IDs, rutas y dependencias preservados; 3 entradas planificadas
-- [ ] AC-16.06 · Respuestas modelo, anclas C/J/V/S, errores comunes y profundizaciones en cada pregunta
-- [ ] AC-16.07 · Rúbrica humana con umbrales y prioridad de la seguridad explícitos
-- [ ] AC-16.08 · 3 páginas generadas idénticas al catálogo en los tres idiomas
-- [ ] AC-16.09 · Tres runners y job PostgreSQL aprobados con logs reales
-- [ ] AC-16.10 · Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-16.11 · Squash autorizado y cierre post-merge
+- [x] AC-16.01 · Cierre del Sprint 15 registrado
+- [x] AC-16.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-16.03 · Catálogo y esquema 1.0.0 con 60 preguntas técnicas
+- [x] AC-16.04 · IDs estables, dificultad y seniority recomendado en cada pregunta
+- [x] AC-16.05 · 122 IDs, rutas y dependencias preservados; 3 entradas planificadas
+- [x] AC-16.06 · Respuestas modelo, anclas C/J/V/S, errores comunes y profundizaciones en cada pregunta
+- [x] AC-16.07 · Rúbrica humana con umbrales y prioridad de la seguridad explícitos
+- [x] AC-16.08 · 3 páginas generadas idénticas al catálogo en los tres idiomas
+- [x] AC-16.09 · Tres runners y job PostgreSQL aprobados con logs reales
+- [x] AC-16.10 · Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-16.11 · Squash autorizado y cierre post-merge
+
+Sprint 16 cerrado, 11/11 aceptados. 2026-12-15 · main `497f09937a209e6aa256cd860d6b4d6af043e3ee` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/17#issuecomment-7737756939) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49557206529).

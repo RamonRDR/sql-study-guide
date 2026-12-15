@@ -18,8 +18,8 @@
 - 13 · Practical Projects: closed
 - 14 · SQL Reference: closed
 - 15 · Quizzes & Exercises: closed
-- 16 · Technical Interviews: candidate, gates pending
-- 17 · Mock Interviews: planned
+- 16 · Technical Interviews: closed
+- 17 · Mock Interviews: candidate, gates pending
 - 18 · Learning Hub Foundation: planned
 - 19 · Curriculum Final QA: planned
 - 20 · Visual Identity: planned
@@ -57,3 +57,5 @@ Sprint 13 closed, 11/11 accepted. 2026-12-15 · main `0dffddb83579a6ba0b04f922de
 Sprint 14 closed, 11/11 accepted. 2026-12-15 · main `3a68c3aaf03aead5812203bd43449e4abc3e372d` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723727120) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49464624681).
 
 Sprint 15 closed, 11/11 accepted. 2026-12-15 · main `560bb6bf46ac1c56fda0823edfaa98680c955bfe` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/16#issuecomment-7735055364) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49539881355).
+
+Sprint 16 closed, 11/11 accepted. 2026-12-15 · main `497f09937a209e6aa256cd860d6b4d6af043e3ee` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/17#issuecomment-7737756939) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49557206529).

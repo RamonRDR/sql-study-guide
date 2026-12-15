@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RamonRDR/sql-study-guide/schemas/mock-catalog.schema.json",
+  "title": "SQL mock interview catalog 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "guideId",
+    "datasetVersion",
+    "rubric",
+    "records"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "guideId": {
+      "const": "sql-study-guide"
+    },
+    "datasetVersion": {
+      "const": "1.0.0"
+    },
+    "rubric": {
+      "const": {
+        "dimensions": [
+          "C",
+          "J",
+          "V",
+          "S"
+        ],
+        "pointsPerDimension": 2,
+        "roundsPerMock": 3,
+        "roundMaximum": 8,
+        "sessionMaximum": 24,
+        "satisfactory": 21,
+        "revise": 15
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "entryId",
+          "order",
+          "kind",
+          "difficulty",
+          "recommendedSeniority",
+          "durationMinutes",
+          "openingMinutes",
+          "closingMinutes",
+          "title",
+          "objective",
+          "scenario",
+          "rounds",
+          "assessment"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "M[JMS]01"
+          },
+          "entryId": {
+            "type": "string",
+            "enum": [
+              "m13.mock-junior",
+              "m13.mock-mid",
+              "m13.mock-senior"
+            ]
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "const": "mock-interview"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "foundational",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "recommendedSeniority": {
+            "type": "string",
+            "enum": [
+              "junior",
+              "mid-level",
+              "senior"
+            ]
+          },
+          "durationMinutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "openingMinutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "closingMinutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pt-BR": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "objective": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pt-BR": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "scenario": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pt-BR": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "rounds": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "order",
+                "minutes",
+                "title",
+                "sourceIds",
+                "prompt",
+                "modelAnswer",
+                "evaluationAnchors",
+                "commonErrors",
+                "followUp",
+                "expectedFollowUp"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "M[JMS]01-R[1-3]"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "en",
+                    "pt-BR",
+                    "es"
+                  ],
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pt-BR": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "es": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "prompt": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "en",
+                    "pt-BR",
+                    "es"
+                  ],
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pt-BR": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "es": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "modelAnswer": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "en",
+                    "pt-BR",
+                    "es"
+                  ],
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pt-BR": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "es": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "followUp": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "en",
+                    "pt-BR",
+                    "es"
+                  ],
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pt-BR": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "es": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "expectedFollowUp": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "en",
+                    "pt-BR",
+                    "es"
+                  ],
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pt-BR": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "es": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "sourceIds": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "m(0[0-9]|1[01])\\.[a-z0-9]+(-[a-z0-9]+)*"
+                  }
+                },
+                "evaluationAnchors": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "C",
+                    "J",
+                    "V",
+                    "S"
+                  ],
+                  "properties": {
+                    "C": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "en",
+                        "pt-BR",
+                        "es"
+                      ],
+                      "properties": {
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "pt-BR": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "es": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "J": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "en",
+                        "pt-BR",
+                        "es"
+                      ],
+                      "properties": {
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "pt-BR": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "es": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "V": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "en",
+                        "pt-BR",
+                        "es"
+                      ],
+                      "properties": {
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "pt-BR": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "es": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "S": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "en",
+                        "pt-BR",
+                        "es"
+                      ],
+                      "properties": {
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "pt-BR": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "es": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "commonErrors": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "en",
+                      "pt-BR",
+                      "es"
+                    ],
+                    "properties": {
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "pt-BR": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "es": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "assessment": {
+            "const": "human-rubric"
+          }
+        }
+      }
+    }
+  }
+}

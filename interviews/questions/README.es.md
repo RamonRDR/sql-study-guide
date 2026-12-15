@@ -1413,4 +1413,4 @@ Referencias curriculares: [Predicados compatibles con índices](../../modules/m0
 
 ## Navegación
 
-[Guía](../../docs/localized/README.es.md) · [Anterior: Ejercicios SQL](../../exercises/README.es.md)
+[Guía](../../docs/localized/README.es.md) · [Anterior: Ejercicios SQL](../../exercises/README.es.md) · [Siguiente: Simulacro Junior](../../interviews/mocks/junior/README.es.md)
