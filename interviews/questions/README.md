@@ -1210,7 +1210,7 @@ Curriculum references: [Query Performance Tuning](../../projects/query-performan
 
 **Question:** A pull request rewrites a report query and adds two indexes, claiming it is 10× faster. As reviewer, explain what evidence you would ask for before approving.
 
-**Model answer:** First, correctness: the new query must return exactly the same rows on representative data, checked with EXCEPT in both directions or a sorted comparison, including edge cases such as NULLs and ties. Then performance: before and after plans and timings on realistic data volumes, repeated runs with a warm and a cold cache, and the write cost of the new indexes on inserts. Ask which index actually helps, drop the other, and record the measurement method so it can be repeated.
+**Model answer:** First, correctness: the new query must return exactly the same rows on representative data, checked in a way that keeps duplicates, because plain EXCEPT removes them and would accept a rewrite that changes how many times a row appears: use EXCEPT ALL in both directions on PostgreSQL, or on either engine group each result by all its columns with count(*) and compare those grouped rows with EXCEPT in both directions, or compare complete sorted outputs. Include edge cases such as NULLs and ties. Then performance: before and after plans and timings on realistic data volumes, repeated runs with a warm and a cold cache, and the write cost of the new indexes on inserts. Ask which index actually helps, drop the other, and record the measurement method so it can be repeated.
 
 **Evaluation anchors (0–2 points each)**
 
@@ -1222,6 +1222,7 @@ Curriculum references: [Query Performance Tuning](../../projects/query-performan
 **Common errors**
 
 - Approve based on one timing on the developer's laptop
+- Prove equivalence with plain EXCEPT, which hides a change in duplicate counts
 
 **Follow-up:** How would you check that the new indexes do not slow down the import job?
 

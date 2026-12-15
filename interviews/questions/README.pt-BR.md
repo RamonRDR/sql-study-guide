@@ -1210,7 +1210,7 @@ Referências curriculares: [Otimização de desempenho de consultas](../../proje
 
 **Pergunta:** Um pull request reescreve uma consulta de relatório e adiciona dois índices, afirmando que fica 10× mais rápida. Como revisor, explique que evidência você pediria antes de aprovar.
 
-**Resposta modelo:** Primeiro, correção: a consulta nova precisa retornar exatamente as mesmas linhas em dados representativos, conferidas com EXCEPT nos dois sentidos ou uma comparação ordenada, incluindo casos-limite como NULLs e empates. Depois, desempenho: planos e tempos de antes e depois em volumes realistas, execuções repetidas com cache quente e frio e o custo de escrita dos índices novos nas inserções. Pergunte qual índice realmente ajuda, remova o outro e registre o método de medição para poder ser repetido.
+**Resposta modelo:** Primeiro, correção: a consulta nova precisa retornar exatamente as mesmas linhas em dados representativos, conferidas de um jeito que preserve duplicatas, porque o EXCEPT simples as remove e aceitaria uma reescrita que muda quantas vezes uma linha aparece: use EXCEPT ALL nos dois sentidos no PostgreSQL ou, em qualquer motor, agrupe cada resultado por todas as colunas com count(*) e compare essas linhas agrupadas com EXCEPT nos dois sentidos, ou compare as saídas completas ordenadas. Inclua casos-limite como NULLs e empates. Depois, desempenho: planos e tempos de antes e depois em volumes realistas, execuções repetidas com cache quente e frio e o custo de escrita dos índices novos nas inserções. Pergunte qual índice realmente ajuda, remova o outro e registre o método de medição para poder ser repetido.
 
 **Âncoras de avaliação (0–2 pontos cada)**
 
@@ -1222,6 +1222,7 @@ Referências curriculares: [Otimização de desempenho de consultas](../../proje
 **Erros comuns**
 
 - Aprovar com base num único tempo medido no notebook do desenvolvedor
+- Provar equivalência com EXCEPT simples, que esconde uma mudança na contagem de duplicatas
 
 **Aprofundamento:** Como você conferiria que os índices novos não deixam a tarefa de importação mais lenta?
 

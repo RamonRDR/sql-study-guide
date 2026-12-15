@@ -1210,7 +1210,7 @@ Referencias curriculares: [Optimización del rendimiento de consultas](../../pro
 
 **Pregunta:** Un pull request reescribe una consulta de informe y añade dos índices, afirmando que es 10× más rápida. Como revisor, explique qué evidencia pediría antes de aprobar.
 
-**Respuesta modelo:** Primero, corrección: la consulta nueva debe devolver exactamente las mismas filas sobre datos representativos, comprobadas con EXCEPT en ambos sentidos o una comparación ordenada, incluidos casos límite como NULL y empates. Después, rendimiento: planes y tiempos de antes y después con volúmenes realistas, ejecuciones repetidas con caché caliente y fría y el coste de escritura de los índices nuevos en las inserciones. Pregunte qué índice ayuda de verdad, elimine el otro y registre el método de medición para que se pueda repetir.
+**Respuesta modelo:** Primero, corrección: la consulta nueva debe devolver exactamente las mismas filas sobre datos representativos, comprobadas de forma que se conserven los duplicados, porque el EXCEPT simple los elimina y aceptaría una reescritura que cambia cuántas veces aparece una fila: use EXCEPT ALL en ambos sentidos en PostgreSQL o, en cualquier motor, agrupe cada resultado por todas sus columnas con count(*) y compare esas filas agrupadas con EXCEPT en ambos sentidos, o compare las salidas completas ordenadas. Incluya casos límite como NULL y empates. Después, rendimiento: planes y tiempos de antes y después con volúmenes realistas, ejecuciones repetidas con caché caliente y fría y el coste de escritura de los índices nuevos en las inserciones. Pregunte qué índice ayuda de verdad, elimine el otro y registre el método de medición para que se pueda repetir.
 
 **Anclas de evaluación (0–2 puntos cada una)**
 
@@ -1222,6 +1222,7 @@ Referencias curriculares: [Optimización del rendimiento de consultas](../../pro
 **Errores comunes**
 
 - Aprobar basándose en un único tiempo medido en el portátil del desarrollador
+- Demostrar la equivalencia con EXCEPT simple, que oculta un cambio en el número de duplicados
 
 **Profundización:** ¿Cómo comprobaría que los índices nuevos no ralentizan la tarea de importación?
 
