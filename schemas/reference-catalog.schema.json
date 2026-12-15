@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RamonRDR/sql-study-guide/schemas/reference-catalog.schema.json",
+  "title": "SQL reference catalog 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "guideId",
+    "datasetVersion",
+    "engines",
+    "effects",
+    "statuses",
+    "records"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "guideId": {
+      "const": "sql-study-guide"
+    },
+    "datasetVersion": {
+      "const": "1.0.0"
+    },
+    "engines": {
+      "const": [
+        "standard",
+        "sqlite",
+        "postgresql"
+      ]
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read",
+        "write",
+        "schema",
+        "transaction",
+        "plan",
+        "access",
+        "file"
+      ],
+      "properties": {
+        "read": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "write": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "transaction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "plan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "file": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "statuses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standard",
+        "extension",
+        "verified",
+        "documentary",
+        "unsupported"
+      ],
+      "properties": {
+        "standard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "extension": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "verified": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "documentary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "unsupported": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pt-BR",
+            "es"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "intentId",
+          "categoryId",
+          "order",
+          "title",
+          "intent",
+          "effect",
+          "sourceIds",
+          "variants"
+        ],
+        "properties": {
+          "intentId": {
+            "type": "string",
+            "pattern": "m12\\.[a-z0-9]+(-[a-z0-9]+)*\\.[a-z0-9]+(-[a-z0-9]+)*"
+          },
+          "categoryId": {
+            "type": "string",
+            "pattern": "m12\\.[a-z0-9]+(-[a-z0-9]+)*"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pt-BR": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "intent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pt-BR": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "note": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pt-BR": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write",
+              "schema",
+              "transaction",
+              "plan",
+              "access",
+              "file"
+            ]
+          },
+          "sourceIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "m(0[0-9]|10)\\.[a-z0-9]+(-[a-z0-9]+)*"
+            }
+          },
+          "variants": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "engine",
+                "status"
+              ],
+              "properties": {
+                "engine": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "sqlite",
+                    "postgresql"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "extension",
+                    "verified",
+                    "documentary",
+                    "unsupported"
+                  ]
+                },
+                "syntax": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "setup": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "example": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expected": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "error": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "minimumVersion": {
+                  "type": "string",
+                  "pattern": "3\\.(3[6-9]|[4-9][0-9])\\.[0-9]+"
+                },
+                "evidence": {
+                  "type": "string",
+                  "pattern": "none|m(0[0-9]|10)\\.[a-z0-9]+(-[a-z0-9]+)*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

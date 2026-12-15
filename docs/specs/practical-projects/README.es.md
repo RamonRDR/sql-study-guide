@@ -12,14 +12,16 @@ Secuencia: especificación → casos fijos → contenido → validación y prueb
 
 ## Criterios de aceptación
 
-- [ ] AC-13.01 · Cierre del Sprint 12 registrado
-- [ ] AC-13.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-13.03 · Exactamente ocho proyectos del M11, 24 archivos localizados
-- [ ] AC-13.04 · Escenario, tareas, resultados esperados, validación, solución de referencia y rúbrica en todo proyecto
-- [ ] AC-13.05 · 122 IDs, rutas, dependencias y seniorities preservados; 20 entradas planificadas
-- [ ] AC-13.06 · Soluciones de referencia y consultas de validación verificadas en ambos motores
-- [ ] AC-13.07 · Transacciones, planes, capa Python y roles verificados, con reglas de SKIP explícitas
-- [ ] AC-13.08 · Toda sentencia y archivo publicado presente en los tres idiomas
-- [ ] AC-13.09 · Tres runners y job PostgreSQL aprobados con logs reales
-- [ ] AC-13.10 · Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-13.11 · Squash autorizado y cierre post-merge
+- [x] AC-13.01 · Cierre del Sprint 12 registrado
+- [x] AC-13.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-13.03 · Exactamente ocho proyectos del M11, 24 archivos localizados
+- [x] AC-13.04 · Escenario, tareas, resultados esperados, validación, solución de referencia y rúbrica en todo proyecto
+- [x] AC-13.05 · 122 IDs, rutas, dependencias y seniorities preservados; 20 entradas planificadas
+- [x] AC-13.06 · Soluciones de referencia y consultas de validación verificadas en ambos motores
+- [x] AC-13.07 · Transacciones, planes, capa Python y roles verificados, con reglas de SKIP explícitas
+- [x] AC-13.08 · Toda sentencia y archivo publicado presente en los tres idiomas
+- [x] AC-13.09 · Tres runners y job PostgreSQL aprobados con logs reales
+- [x] AC-13.10 · Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-13.11 · Squash autorizado y cierre post-merge
+
+Sprint 13 cerrado, 11/11 aceptados. 2026-12-15 · main `0dffddb83579a6ba0b04f922dedf7d47773fee31` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723121576) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49460809656).
