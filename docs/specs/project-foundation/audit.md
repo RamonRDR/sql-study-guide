@@ -64,3 +64,7 @@ Sprint 09 closed, 11/11 accepted. 2026-12-14 · main `e74be7edc28286c5e889cdb486
 ## Sprint 10 closure
 
 Sprint 10 closed, 11/11 accepted. 2026-12-15 · main `064745fca179f835933e2260aeb4f7134084bb38` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/11#issuecomment-7718870287) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49429489305). Squash of the audited HEAD `db97705`; tree `3b1adbf55cb88b7b54026b5485554b0efcf3ff54`, parent `e74be7e`, verified signature; three Codex P2 findings (the incomplete BCNF decomposition, the incomplete 2NF split and the reconciliation that hid missing groups) fixed and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/11#issuecomment-7718243434).
+
+## Sprint 11 closure
+
+Sprint 11 closed, 11/11 accepted. 2026-12-15 · main `05cc49e1489f3a7fb66c6eeac0744463eb55a6a3` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719933825) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49438178902). Squash of the audited HEAD `95859d3`; tree `7f4d4d34bbdb2c4dcd57db498580692a8a3ed94d`, parent `064745f`, verified signature; the Codex review completed without findings after two attempts that did not complete. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719147018).
