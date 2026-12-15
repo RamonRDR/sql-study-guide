@@ -4,7 +4,7 @@
 
 Estude. Entenda. Pratique.
 
-Guia gratuito e independente do Ramon Rodriguez Learning Hub. Fundação encerrada; v1.0.0 é meta, não release publicada. Aprenda modelagem relacional, consultas, integridade, transações, desempenho e acesso seguro a dados com SQLite (principal) e PostgreSQL (secundário), localmente e sem serviços pagos. As aulas do M00 ao M07 e o dataset de prática estão disponíveis neste repositório; os demais módulos, projetos, referência e avaliações estão planejados.
+Guia gratuito e independente do Ramon Rodriguez Learning Hub. Fundação encerrada; v1.0.0 é meta, não release publicada. Aprenda modelagem relacional, consultas, integridade, transações, desempenho e acesso seguro a dados com SQLite (principal) e PostgreSQL (secundário), localmente e sem serviços pagos. As aulas do M00 ao M08 e o dataset de prática estão disponíveis neste repositório; os demais módulos, projetos, referência e avaliações estão planejados.
 
 [Comece o M00: Bancos de dados e SGBDs](../../modules/m00/what-is-a-database/README.pt-BR.md)
 

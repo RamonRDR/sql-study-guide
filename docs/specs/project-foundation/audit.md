@@ -56,3 +56,7 @@ Sprint 07 closed, 11/11 accepted. 2026-12-14 · main `27e5d773e3e9eba9633c0fc4e8
 ## Sprint 08 closure
 
 Sprint 08 closed, 11/11 accepted. 2026-12-14 · main `a265c00746c122c7802932546d85e1360c0f0304` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717920297) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49423300608). Squash of the audited HEAD `b311e84`; tree `786aea64c6d46356ceb8b33b72235890363b935d`, parent `27e5d77`, verified signature; two Codex P2 findings (the broken SQLite view leaking into later lessons and the explicit rollback after a failed migration step) fixed and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717853907).
+
+## Sprint 09 closure
+
+Sprint 09 closed, 11/11 accepted. 2026-12-14 · main `e74be7edc28286c5e889cdb4862fc94b48144901` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718084019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49424500359). Squash of the audited HEAD `811887c`; tree `cafcb5641945a6ccf2c6e431eafe4f93507292e3`, parent `a265c00`, verified signature; one Codex P2 finding (the missing-savepoint example ran outside a transaction) fixed and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718050042).

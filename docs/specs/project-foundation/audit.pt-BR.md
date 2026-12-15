@@ -56,3 +56,7 @@ Sprint 07 encerrada, 11/11 aceitos. 2026-12-14 · main `27e5d773e3e9eba9633c0fc4
 ## Encerramento da Sprint 08
 
 Sprint 08 encerrada, 11/11 aceitos. 2026-12-14 · main `a265c00746c122c7802932546d85e1360c0f0304` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717920297) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49423300608). Squash do HEAD auditado `b311e84`; tree `786aea64c6d46356ceb8b33b72235890363b935d`, parent `27e5d77`, assinatura verificada; dois achados P2 do Codex (a view quebrada do SQLite vazando para aulas seguintes e o rollback explícito após uma etapa de migração com falha) corrigidos e resolvidos antes da revisão final sem achados. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717853907).
+
+## Encerramento da Sprint 09
+
+Sprint 09 encerrada, 11/11 aceitos. 2026-12-14 · main `e74be7edc28286c5e889cdb4862fc94b48144901` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718084019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49424500359). Squash do HEAD auditado `811887c`; tree `cafcb5641945a6ccf2c6e431eafe4f93507292e3`, parent `a265c00`, assinatura verificada; um achado P2 do Codex (o exemplo de savepoint inexistente rodava fora de uma transação) corrigido e resolvido antes da revisão final sem achados. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718050042).

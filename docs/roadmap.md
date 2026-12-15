@@ -11,8 +11,8 @@
 - 06 · Joins & Set Operations: closed
 - 07 · Subqueries, CTEs & Window Functions: closed
 - 08 · Data Definition & Integrity: closed
-- 09 · Data Modification & Transactions: candidate, gates pending
-- 10 · Data Modeling & Normalization: planned
+- 09 · Data Modification & Transactions: closed
+- 10 · Data Modeling & Normalization: candidate, gates pending
 - 11 · Performance & Indexes: planned
 - 12 · Security & Application Integration: planned
 - 13 · Practical Projects: planned
@@ -43,3 +43,5 @@ Sprint 06 closed, 11/11 accepted. 2026-12-13 · main `ca1d3ac728ce85738b603cc7df
 Sprint 07 closed, 11/11 accepted. 2026-12-14 · main `27e5d773e3e9eba9633c0fc4e8b462e4fbc53794` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/8#issuecomment-7717807558) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49420864972).
 
 Sprint 08 closed, 11/11 accepted. 2026-12-14 · main `a265c00746c122c7802932546d85e1360c0f0304` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717920297) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49423300608).
+
+Sprint 09 closed, 11/11 accepted. 2026-12-14 · main `e74be7edc28286c5e889cdb4862fc94b48144901` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718084019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49424500359).

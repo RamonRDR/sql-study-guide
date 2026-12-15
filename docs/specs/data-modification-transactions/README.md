@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-09.01 · Sprint 08 closure recorded after its merge
-- [ ] AC-09.02 · Trilingual specification and evidence scope
-- [ ] AC-09.03 · Exactly nine M07 lessons, 27 localized files
-- [ ] AC-09.04 · Controlled structure, objectives and navigation validated
-- [ ] AC-09.05 · 122 IDs, paths and dependencies preserved; 52 entries planned
-- [ ] AC-09.06 · INSERT, UPDATE, DELETE, UPSERT and RETURNING verified on both engines
-- [ ] AC-09.07 · Transactions, savepoints, isolation and SQLite locking verified with session checks; engine differences explicit
-- [ ] AC-09.08 · Every published statement verified and present in all locales
-- [ ] AC-09.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-09.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-09.11 · Authorized squash and post-merge closure
+- [x] AC-09.01 · Sprint 08 closure recorded after its merge
+- [x] AC-09.02 · Trilingual specification and evidence scope
+- [x] AC-09.03 · Exactly nine M07 lessons, 27 localized files
+- [x] AC-09.04 · Controlled structure, objectives and navigation validated
+- [x] AC-09.05 · 122 IDs, paths and dependencies preserved; 52 entries planned
+- [x] AC-09.06 · INSERT, UPDATE, DELETE, UPSERT and RETURNING verified on both engines
+- [x] AC-09.07 · Transactions, savepoints, isolation and SQLite locking verified with session checks; engine differences explicit
+- [x] AC-09.08 · Every published statement verified and present in all locales
+- [x] AC-09.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-09.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-09.11 · Authorized squash and post-merge closure
+
+Sprint 09 closed, 11/11 accepted. 2026-12-14 · main `e74be7edc28286c5e889cdb4862fc94b48144901` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718084019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49424500359).
