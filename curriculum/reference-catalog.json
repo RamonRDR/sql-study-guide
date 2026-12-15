@@ -1,0 +1,6043 @@
+{
+  "schemaVersion": "1.0.0",
+  "guideId": "sql-study-guide",
+  "datasetVersion": "1.0.0",
+  "engines": [
+    "standard",
+    "sqlite",
+    "postgresql"
+  ],
+  "effects": {
+    "read": {
+      "en": "Reads data only.",
+      "pt-BR": "Apenas lê dados.",
+      "es": "Solo lee datos."
+    },
+    "write": {
+      "en": "Changes rows; practice on a disposable copy of the dataset.",
+      "pt-BR": "Altera linhas; pratique numa cópia descartável do dataset.",
+      "es": "Modifica filas; practique sobre una copia desechable del dataset."
+    },
+    "schema": {
+      "en": "Changes the schema; practice on a disposable database.",
+      "pt-BR": "Altera o schema; pratique num banco descartável.",
+      "es": "Modifica el esquema; practique sobre una base desechable."
+    },
+    "transaction": {
+      "en": "Controls transaction boundaries.",
+      "pt-BR": "Controla os limites da transação.",
+      "es": "Controla los límites de la transacción."
+    },
+    "plan": {
+      "en": "Reads or refreshes planner information; query results do not change.",
+      "pt-BR": "Lê ou atualiza informações do planejador; os resultados das consultas não mudam.",
+      "es": "Lee o actualiza información del planificador; los resultados de las consultas no cambian."
+    },
+    "access": {
+      "en": "Changes roles or privileges; use only a disposable server.",
+      "pt-BR": "Altera roles ou privilégios; use apenas um servidor descartável.",
+      "es": "Modifica roles o privilegios; use solo un servidor desechable."
+    },
+    "file": {
+      "en": "Writes a file outside the database; check the destination path first.",
+      "pt-BR": "Grava um arquivo fora do banco; confira o caminho de destino antes.",
+      "es": "Escribe un archivo fuera de la base; compruebe antes la ruta de destino."
+    }
+  },
+  "statuses": {
+    "standard": {
+      "en": "Form defined by the SQL standard, shown as the conceptual baseline; not executed.",
+      "pt-BR": "Forma definida pelo padrão SQL, mostrada como base conceitual; não executada.",
+      "es": "Forma definida por el estándar SQL, mostrada como base conceptual; no se ejecuta."
+    },
+    "extension": {
+      "en": "No standard form is claimed; each engine uses its own syntax.",
+      "pt-BR": "Nenhuma forma padrão é afirmada; cada motor usa a sua própria sintaxe.",
+      "es": "No se afirma una forma estándar; cada motor usa su propia sintaxis."
+    },
+    "verified": {
+      "en": "Example run by scripts/m12_smoke.py on a fresh copy of the practice dataset, with the result shown.",
+      "pt-BR": "Exemplo executado por scripts/m12_smoke.py numa cópia nova do dataset de prática, com o resultado mostrado.",
+      "es": "Ejemplo ejecutado por scripts/m12_smoke.py sobre una copia nueva del dataset de práctica, con el resultado mostrado."
+    },
+    "documentary": {
+      "en": "Syntax shown but not run by the reference checks; the evidence line names the lesson whose checks cover it, or none.",
+      "pt-BR": "Sintaxe mostrada, mas não executada pelas verificações da referência; a linha de evidência indica a aula cujas verificações a cobrem, ou nenhuma.",
+      "es": "Sintaxis mostrada, pero no ejecutada por las comprobaciones de la referencia; la línea de evidencia indica la lección cuyas comprobaciones la cubren, o ninguna."
+    },
+    "unsupported": {
+      "en": "The engine has no direct equivalent; see the note.",
+      "pt-BR": "O motor não tem equivalente direto; veja a nota.",
+      "es": "El motor no tiene equivalente directo; vea la nota."
+    }
+  },
+  "records": [
+    {
+      "intentId": "m12.querying.select-columns",
+      "categoryId": "m12.querying",
+      "order": 1,
+      "title": {
+        "en": "Select columns",
+        "pt-BR": "Selecionar colunas",
+        "es": "Seleccionar columnas"
+      },
+      "intent": {
+        "en": "Return only the columns you name, in the order you list them.",
+        "pt-BR": "Retornar apenas as colunas nomeadas, na ordem listada.",
+        "es": "Devolver solo las columnas indicadas, en el orden listado."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.select-columns"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT column_a, column_b FROM table_name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT code, name FROM warehouses ORDER BY code",
+          "expected": {
+            "rows": [
+              [
+                "WH-N",
+                "North Hub"
+              ],
+              [
+                "WH-S",
+                "South Hub"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT code, name FROM warehouses ORDER BY code",
+          "expected": {
+            "rows": [
+              [
+                "WH-N",
+                "North Hub"
+              ],
+              [
+                "WH-S",
+                "South Hub"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.querying.select-all-columns",
+      "categoryId": "m12.querying",
+      "order": 2,
+      "title": {
+        "en": "Select all columns",
+        "pt-BR": "Selecionar todas as colunas",
+        "es": "Seleccionar todas las columnas"
+      },
+      "intent": {
+        "en": "Return every column with *, useful for exploring but fragile in application code.",
+        "pt-BR": "Retornar todas as colunas com *, útil para explorar, mas frágil em código de aplicação.",
+        "es": "Devolver todas las columnas con *, útil para explorar pero frágil en código de aplicación."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.select-columns"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT * FROM table_name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT * FROM warehouses ORDER BY warehouse_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "WH-N",
+                "North Hub"
+              ],
+              [
+                "2",
+                "WH-S",
+                "South Hub"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT * FROM warehouses ORDER BY warehouse_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "WH-N",
+                "North Hub"
+              ],
+              [
+                "2",
+                "WH-S",
+                "South Hub"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.querying.column-alias",
+      "categoryId": "m12.querying",
+      "order": 3,
+      "title": {
+        "en": "Column alias",
+        "pt-BR": "Alias de coluna",
+        "es": "Alias de columna"
+      },
+      "intent": {
+        "en": "Rename an output column with AS; the alias names the result, not the stored column.",
+        "pt-BR": "Renomear uma coluna de saída com AS; o alias nomeia o resultado, não a coluna armazenada.",
+        "es": "Renombrar una columna de salida con AS; el alias nombra el resultado, no la columna almacenada."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.select-columns"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT column_a AS alias_name FROM table_name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT name AS category_name FROM categories ORDER BY category_name",
+          "expected": {
+            "rows": [
+              [
+                "Cables"
+              ],
+              [
+                "Hand Tools"
+              ],
+              [
+                "Office Supplies"
+              ],
+              [
+                "Storage"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT name AS category_name FROM categories ORDER BY category_name",
+          "expected": {
+            "rows": [
+              [
+                "Cables"
+              ],
+              [
+                "Hand Tools"
+              ],
+              [
+                "Office Supplies"
+              ],
+              [
+                "Storage"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.querying.computed-column",
+      "categoryId": "m12.querying",
+      "order": 4,
+      "title": {
+        "en": "Computed column",
+        "pt-BR": "Coluna calculada",
+        "es": "Columna calculada"
+      },
+      "intent": {
+        "en": "Compute a value per row from other columns in the select list.",
+        "pt-BR": "Calcular um valor por linha a partir de outras colunas na lista do SELECT.",
+        "es": "Calcular un valor por fila a partir de otras columnas en la lista del SELECT."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.select-columns"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT column_a * column_b AS result FROM table_name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT product_id, quantity * unit_price_cents AS line_total_cents FROM order_items WHERE order_id = 1 ORDER BY product_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "2580"
+              ],
+              [
+                "7",
+                "2250"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT product_id, quantity * unit_price_cents AS line_total_cents FROM order_items WHERE order_id = 1 ORDER BY product_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "2580"
+              ],
+              [
+                "7",
+                "2250"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.querying.order-descending",
+      "categoryId": "m12.querying",
+      "order": 5,
+      "title": {
+        "en": "Sort descending",
+        "pt-BR": "Ordenar de forma decrescente",
+        "es": "Ordenar de forma descendente"
+      },
+      "intent": {
+        "en": "Sort rows from highest to lowest with DESC; without ORDER BY, row order is not guaranteed.",
+        "pt-BR": "Ordenar linhas do maior para o menor com DESC; sem ORDER BY, a ordem das linhas não é garantida.",
+        "es": "Ordenar filas de mayor a menor con DESC; sin ORDER BY, el orden de las filas no está garantizado."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.order-by"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT column_a FROM table_name ORDER BY column_a DESC"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT code FROM warehouses ORDER BY code DESC",
+          "expected": {
+            "rows": [
+              [
+                "WH-S"
+              ],
+              [
+                "WH-N"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT code FROM warehouses ORDER BY code DESC",
+          "expected": {
+            "rows": [
+              [
+                "WH-S"
+              ],
+              [
+                "WH-N"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.querying.order-multiple-columns",
+      "categoryId": "m12.querying",
+      "order": 6,
+      "title": {
+        "en": "Sort by several columns",
+        "pt-BR": "Ordenar por várias colunas",
+        "es": "Ordenar por varias columnas"
+      },
+      "intent": {
+        "en": "Break ties with additional sort keys, each with its own direction.",
+        "pt-BR": "Desempatar com chaves de ordenação adicionais, cada uma com a sua direção.",
+        "es": "Desempatar con claves de ordenación adicionales, cada una con su dirección."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.order-by"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... ORDER BY column_a ASC, column_b DESC"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT category_id, sku FROM products WHERE category_id <= 2 ORDER BY category_id, unit_price_cents DESC",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "CAB-003"
+              ],
+              [
+                "1",
+                "CAB-002"
+              ],
+              [
+                "1",
+                "CAB-001"
+              ],
+              [
+                "2",
+                "TOL-001"
+              ],
+              [
+                "2",
+                "TOL-002"
+              ],
+              [
+                "2",
+                "TOL-003"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT category_id, sku FROM products WHERE category_id <= 2 ORDER BY category_id, unit_price_cents DESC",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "CAB-003"
+              ],
+              [
+                "1",
+                "CAB-002"
+              ],
+              [
+                "1",
+                "CAB-001"
+              ],
+              [
+                "2",
+                "TOL-001"
+              ],
+              [
+                "2",
+                "TOL-002"
+              ],
+              [
+                "2",
+                "TOL-003"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.querying.nulls-ordering",
+      "categoryId": "m12.querying",
+      "order": 7,
+      "title": {
+        "en": "Place NULLs first or last",
+        "pt-BR": "Posicionar NULLs no início ou no fim",
+        "es": "Colocar NULLs al inicio o al final"
+      },
+      "intent": {
+        "en": "Choose where NULLs sort with NULLS FIRST or NULLS LAST instead of relying on the engine default.",
+        "pt-BR": "Escolher onde os NULLs ficam com NULLS FIRST ou NULLS LAST, em vez de depender do padrão do motor.",
+        "es": "Elegir dónde quedan los NULLs con NULLS FIRST o NULLS LAST, en lugar de depender del valor por defecto del motor."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.order-by",
+        "m01.null-semantics"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... ORDER BY column_a NULLS FIRST"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT c.name, o.order_id FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'pending' ORDER BY o.order_id NULLS FIRST, c.name",
+          "expected": {
+            "rows": [
+              [
+                "Carla Demo",
+                "NULL"
+              ],
+              [
+                "Diego Test",
+                "NULL"
+              ],
+              [
+                "Elena Mock",
+                "NULL"
+              ],
+              [
+                "Ana Example",
+                "3"
+              ],
+              [
+                "Bruno Sample",
+                "6"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT c.name, o.order_id FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'pending' ORDER BY o.order_id NULLS FIRST, c.name",
+          "expected": {
+            "rows": [
+              [
+                "Carla Demo",
+                "NULL"
+              ],
+              [
+                "Diego Test",
+                "NULL"
+              ],
+              [
+                "Elena Mock",
+                "NULL"
+              ],
+              [
+                "Ana Example",
+                "3"
+              ],
+              [
+                "Bruno Sample",
+                "6"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "Defaults differ: in ascending order SQLite puts NULLs first and PostgreSQL puts them last. SQLite accepts NULLS FIRST and NULLS LAST since version 3.30.",
+        "pt-BR": "Os padrões diferem: em ordem crescente o SQLite coloca os NULLs primeiro e o PostgreSQL por último. O SQLite aceita NULLS FIRST e NULLS LAST desde a versão 3.30.",
+        "es": "Los valores por defecto difieren: en orden ascendente SQLite pone los NULLs primero y PostgreSQL al final. SQLite acepta NULLS FIRST y NULLS LAST desde la versión 3.30."
+      }
+    },
+    {
+      "intentId": "m12.querying.limit-rows",
+      "categoryId": "m12.querying",
+      "order": 8,
+      "title": {
+        "en": "Limit rows",
+        "pt-BR": "Limitar linhas",
+        "es": "Limitar filas"
+      },
+      "intent": {
+        "en": "Return at most N rows; combine with ORDER BY so the selection is deterministic.",
+        "pt-BR": "Retornar no máximo N linhas; combine com ORDER BY para que a seleção seja determinística.",
+        "es": "Devolver como máximo N filas; combínelo con ORDER BY para que la selección sea determinista."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.limit-offset"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku FROM products ORDER BY unit_price_cents DESC LIMIT 3",
+          "expected": {
+            "rows": [
+              [
+                "TOL-001"
+              ],
+              [
+                "OFF-003"
+              ],
+              [
+                "CAB-003"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku FROM products ORDER BY unit_price_cents DESC LIMIT 3",
+          "expected": {
+            "rows": [
+              [
+                "TOL-001"
+              ],
+              [
+                "OFF-003"
+              ],
+              [
+                "CAB-003"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "LIMIT is a common extension; the standard form is FETCH FIRST, shown in the next operation.",
+        "pt-BR": "LIMIT é uma extensão comum; a forma padrão é FETCH FIRST, mostrada na próxima operação.",
+        "es": "LIMIT es una extensión común; la forma estándar es FETCH FIRST, mostrada en la siguiente operación."
+      }
+    },
+    {
+      "intentId": "m12.querying.fetch-first",
+      "categoryId": "m12.querying",
+      "order": 9,
+      "title": {
+        "en": "Fetch first rows",
+        "pt-BR": "Buscar as primeiras linhas",
+        "es": "Obtener las primeras filas"
+      },
+      "intent": {
+        "en": "Limit rows with the standard FETCH FIRST clause.",
+        "pt-BR": "Limitar linhas com a cláusula padrão FETCH FIRST.",
+        "es": "Limitar filas con la cláusula estándar FETCH FIRST."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.limit-offset"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... ORDER BY column_a FETCH FIRST 3 ROWS ONLY"
+        },
+        {
+          "engine": "sqlite",
+          "status": "unsupported"
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku FROM products ORDER BY unit_price_cents DESC FETCH FIRST 3 ROWS ONLY",
+          "expected": {
+            "rows": [
+              [
+                "TOL-001"
+              ],
+              [
+                "OFF-003"
+              ],
+              [
+                "CAB-003"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite does not accept FETCH FIRST; use LIMIT there.",
+        "pt-BR": "O SQLite não aceita FETCH FIRST; use LIMIT nele.",
+        "es": "SQLite no acepta FETCH FIRST; use LIMIT allí."
+      }
+    },
+    {
+      "intentId": "m12.querying.skip-rows",
+      "categoryId": "m12.querying",
+      "order": 10,
+      "title": {
+        "en": "Skip rows",
+        "pt-BR": "Pular linhas",
+        "es": "Saltar filas"
+      },
+      "intent": {
+        "en": "Skip the first rows with OFFSET to read a page; large offsets still scan the skipped rows.",
+        "pt-BR": "Pular as primeiras linhas com OFFSET para ler uma página; offsets grandes ainda percorrem as linhas puladas.",
+        "es": "Saltar las primeras filas con OFFSET para leer una página; los offsets grandes siguen recorriendo las filas saltadas."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.limit-offset",
+        "m09.keyset-pagination"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... ORDER BY column_a OFFSET 3 ROWS FETCH NEXT 3 ROWS ONLY"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku FROM products ORDER BY unit_price_cents DESC LIMIT 3 OFFSET 3",
+          "expected": {
+            "rows": [
+              [
+                "STO-001"
+              ],
+              [
+                "CAB-002"
+              ],
+              [
+                "CAB-001"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku FROM products ORDER BY unit_price_cents DESC LIMIT 3 OFFSET 3",
+          "expected": {
+            "rows": [
+              [
+                "STO-001"
+              ],
+              [
+                "CAB-002"
+              ],
+              [
+                "CAB-001"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.querying.distinct-rows",
+      "categoryId": "m12.querying",
+      "order": 11,
+      "title": {
+        "en": "Remove duplicate rows",
+        "pt-BR": "Remover linhas duplicadas",
+        "es": "Eliminar filas duplicadas"
+      },
+      "intent": {
+        "en": "Return each distinct combination of the selected columns once.",
+        "pt-BR": "Retornar uma vez cada combinação distinta das colunas selecionadas.",
+        "es": "Devolver una vez cada combinación distinta de las columnas seleccionadas."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.distinct"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT DISTINCT column_a FROM table_name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT DISTINCT status FROM orders ORDER BY status",
+          "expected": {
+            "rows": [
+              [
+                "cancelled"
+              ],
+              [
+                "pending"
+              ],
+              [
+                "shipped"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT DISTINCT status FROM orders ORDER BY status",
+          "expected": {
+            "rows": [
+              [
+                "cancelled"
+              ],
+              [
+                "pending"
+              ],
+              [
+                "shipped"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.querying.case-expression",
+      "categoryId": "m12.querying",
+      "order": 12,
+      "title": {
+        "en": "Conditional expression",
+        "pt-BR": "Expressão condicional",
+        "es": "Expresión condicional"
+      },
+      "intent": {
+        "en": "Choose a value per row with CASE WHEN ... THEN ... ELSE ... END.",
+        "pt-BR": "Escolher um valor por linha com CASE WHEN ... THEN ... ELSE ... END.",
+        "es": "Elegir un valor por fila con CASE WHEN ... THEN ... ELSE ... END."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.case-expressions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "CASE WHEN condition THEN value_a ELSE value_b END"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku, CASE WHEN unit_price_cents >= 2000 THEN 'high' ELSE 'standard' END AS price_band FROM products WHERE category_id = 1 ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001",
+                "standard"
+              ],
+              [
+                "CAB-002",
+                "standard"
+              ],
+              [
+                "CAB-003",
+                "high"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku, CASE WHEN unit_price_cents >= 2000 THEN 'high' ELSE 'standard' END AS price_band FROM products WHERE category_id = 1 ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001",
+                "standard"
+              ],
+              [
+                "CAB-002",
+                "standard"
+              ],
+              [
+                "CAB-003",
+                "high"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.filtering-operators.compare-values",
+      "categoryId": "m12.filtering-operators",
+      "order": 1,
+      "title": {
+        "en": "Compare values",
+        "pt-BR": "Comparar valores",
+        "es": "Comparar valores"
+      },
+      "intent": {
+        "en": "Keep rows where a comparison with =, <>, <, <=, > or >= is true.",
+        "pt-BR": "Manter as linhas em que uma comparação com =, <>, <, <=, > ou >= é verdadeira.",
+        "es": "Conservar las filas en que una comparación con =, <>, <, <=, > o >= es verdadera."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.where-filters"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE column_a < 600"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE unit_price_cents < 600 ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "OFF-001"
+              ],
+              [
+                "STO-003"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE unit_price_cents < 600 ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "OFF-001"
+              ],
+              [
+                "STO-003"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.filtering-operators.combine-conditions",
+      "categoryId": "m12.filtering-operators",
+      "order": 2,
+      "title": {
+        "en": "Combine conditions",
+        "pt-BR": "Combinar condições",
+        "es": "Combinar condiciones"
+      },
+      "intent": {
+        "en": "Combine conditions with AND, OR and NOT; use parentheses to make precedence explicit.",
+        "pt-BR": "Combinar condições com AND, OR e NOT; use parênteses para deixar a precedência explícita.",
+        "es": "Combinar condiciones con AND, OR y NOT; use paréntesis para hacer explícita la precedencia."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.where-filters"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE a AND (b OR NOT c)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE active = 1 AND (category_id = 2 OR unit_price_cents < 500) ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "OFF-001"
+              ],
+              [
+                "TOL-001"
+              ],
+              [
+                "TOL-002"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE active = 1 AND (category_id = 2 OR unit_price_cents < 500) ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "OFF-001"
+              ],
+              [
+                "TOL-001"
+              ],
+              [
+                "TOL-002"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.filtering-operators.match-list",
+      "categoryId": "m12.filtering-operators",
+      "order": 3,
+      "title": {
+        "en": "Match a list",
+        "pt-BR": "Corresponder a uma lista",
+        "es": "Coincidir con una lista"
+      },
+      "intent": {
+        "en": "Keep rows whose value equals one item of a list with IN.",
+        "pt-BR": "Manter as linhas cujo valor é igual a um item de uma lista com IN.",
+        "es": "Conservar las filas cuyo valor es igual a un elemento de una lista con IN."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.in-between-like"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE column_a IN (value_1, value_2)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT order_id FROM orders WHERE status IN ('pending', 'cancelled') ORDER BY order_id",
+          "expected": {
+            "rows": [
+              [
+                "3"
+              ],
+              [
+                "4"
+              ],
+              [
+                "6"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT order_id FROM orders WHERE status IN ('pending', 'cancelled') ORDER BY order_id",
+          "expected": {
+            "rows": [
+              [
+                "3"
+              ],
+              [
+                "4"
+              ],
+              [
+                "6"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.filtering-operators.match-range",
+      "categoryId": "m12.filtering-operators",
+      "order": 4,
+      "title": {
+        "en": "Match a range",
+        "pt-BR": "Corresponder a um intervalo",
+        "es": "Coincidir con un rango"
+      },
+      "intent": {
+        "en": "Keep rows inside an inclusive range with BETWEEN.",
+        "pt-BR": "Manter as linhas dentro de um intervalo inclusivo com BETWEEN.",
+        "es": "Conservar las filas dentro de un rango inclusivo con BETWEEN."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.in-between-like"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE column_a BETWEEN low AND high"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT order_id FROM orders WHERE ordered_on BETWEEN '2026-01-10' AND '2026-01-20' ORDER BY order_id",
+          "expected": {
+            "rows": [
+              [
+                "3"
+              ],
+              [
+                "4"
+              ],
+              [
+                "5"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT order_id FROM orders WHERE ordered_on BETWEEN '2026-01-10' AND '2026-01-20' ORDER BY order_id",
+          "expected": {
+            "rows": [
+              [
+                "3"
+              ],
+              [
+                "4"
+              ],
+              [
+                "5"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.filtering-operators.match-pattern",
+      "categoryId": "m12.filtering-operators",
+      "order": 5,
+      "title": {
+        "en": "Match a pattern",
+        "pt-BR": "Corresponder a um padrão",
+        "es": "Coincidir con un patrón"
+      },
+      "intent": {
+        "en": "Match text with LIKE, where % stands for any sequence and _ for one character.",
+        "pt-BR": "Comparar texto com LIKE, em que % representa qualquer sequência e _ um caractere.",
+        "es": "Comparar texto con LIKE, donde % representa cualquier secuencia y _ un carácter."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.in-between-like"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE column_a LIKE '%part%'"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE name LIKE '%cable%' ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001"
+              ],
+              [
+                "CAB-002"
+              ],
+              [
+                "CAB-003"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE name LIKE '%cable%' ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001"
+              ],
+              [
+                "CAB-002"
+              ],
+              [
+                "CAB-003"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.filtering-operators.case-insensitive-match",
+      "categoryId": "m12.filtering-operators",
+      "order": 6,
+      "title": {
+        "en": "Case-insensitive match",
+        "pt-BR": "Correspondência sem diferenciar maiúsculas",
+        "es": "Coincidencia sin distinguir mayúsculas"
+      },
+      "intent": {
+        "en": "Match text regardless of letter case; the portable form compares lower-case values.",
+        "pt-BR": "Comparar texto sem considerar maiúsculas e minúsculas; a forma portável compara valores em minúsculas.",
+        "es": "Comparar texto sin considerar mayúsculas y minúsculas; la forma portable compara valores en minúsculas."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.in-between-like",
+        "m02.text-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE LOWER(column_a) LIKE 'part%'"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE name LIKE 'usb%' ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001"
+              ],
+              [
+                "CAB-002"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE name ILIKE 'usb%' ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001"
+              ],
+              [
+                "CAB-002"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite LIKE ignores case for ASCII letters by default; PostgreSQL LIKE is case-sensitive and ILIKE is a PostgreSQL extension. lower(name) LIKE 'usb%' works on both.",
+        "pt-BR": "O LIKE do SQLite ignora maiúsculas em letras ASCII por padrão; o LIKE do PostgreSQL diferencia maiúsculas e ILIKE é uma extensão do PostgreSQL. lower(name) LIKE 'usb%' funciona nos dois.",
+        "es": "El LIKE de SQLite ignora mayúsculas en letras ASCII por defecto; el LIKE de PostgreSQL distingue mayúsculas e ILIKE es una extensión de PostgreSQL. lower(name) LIKE 'usb%' funciona en ambos."
+      }
+    },
+    {
+      "intentId": "m12.filtering-operators.test-null",
+      "categoryId": "m12.filtering-operators",
+      "order": 7,
+      "title": {
+        "en": "Test for NULL",
+        "pt-BR": "Testar NULL",
+        "es": "Comprobar NULL"
+      },
+      "intent": {
+        "en": "Find missing values with IS NULL; a comparison such as = NULL is never true.",
+        "pt-BR": "Encontrar valores ausentes com IS NULL; uma comparação como = NULL nunca é verdadeira.",
+        "es": "Encontrar valores ausentes con IS NULL; una comparación como = NULL nunca es verdadera."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.null-filters",
+        "m01.null-semantics"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE column_a IS NULL"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL",
+          "expected": {
+            "rows": [
+              [
+                "Elena Mock"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL",
+          "expected": {
+            "rows": [
+              [
+                "Elena Mock"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.filtering-operators.null-safe-comparison",
+      "categoryId": "m12.filtering-operators",
+      "order": 8,
+      "title": {
+        "en": "NULL-safe comparison",
+        "pt-BR": "Comparação segura com NULL",
+        "es": "Comparación segura con NULL"
+      },
+      "intent": {
+        "en": "Treat two NULLs as equal and a NULL and a value as different.",
+        "pt-BR": "Tratar dois NULLs como iguais e um NULL e um valor como diferentes.",
+        "es": "Tratar dos NULLs como iguales y un NULL y un valor como diferentes."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m01.null-semantics"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE column_a IS DISTINCT FROM column_b"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT count(*) FROM (SELECT 1 AS a, CAST(NULL AS INTEGER) AS b UNION ALL SELECT NULL, NULL UNION ALL SELECT 1, 1) AS t WHERE a IS NOT b",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT count(*) FROM (SELECT 1 AS a, CAST(NULL AS INTEGER) AS b UNION ALL SELECT NULL, NULL UNION ALL SELECT 1, 1) AS t WHERE a IS DISTINCT FROM b",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite has used IS and IS NOT for this comparison for a long time and accepts IS DISTINCT FROM only since 3.39; PostgreSQL uses IS DISTINCT FROM.",
+        "pt-BR": "O SQLite usa IS e IS NOT para essa comparação há muito tempo e aceita IS DISTINCT FROM apenas desde a 3.39; o PostgreSQL usa IS DISTINCT FROM.",
+        "es": "SQLite usa IS e IS NOT para esta comparación desde hace mucho y acepta IS DISTINCT FROM solo desde la 3.39; PostgreSQL usa IS DISTINCT FROM."
+      }
+    },
+    {
+      "intentId": "m12.text-date-functions.concatenate-text",
+      "categoryId": "m12.text-date-functions",
+      "order": 1,
+      "title": {
+        "en": "Concatenate text",
+        "pt-BR": "Concatenar texto",
+        "es": "Concatenar texto"
+      },
+      "intent": {
+        "en": "Join text values with the || operator.",
+        "pt-BR": "Juntar valores de texto com o operador ||.",
+        "es": "Unir valores de texto con el operador ||."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.text-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "column_a || ' - ' || column_b"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku || ' - ' || name FROM products WHERE product_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001 - USB-C cable 1 m"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku || ' - ' || name FROM products WHERE product_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001 - USB-C cable 1 m"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "With ||, a NULL operand makes the whole result NULL on both engines.",
+        "pt-BR": "Com ||, um operando NULL torna todo o resultado NULL nos dois motores.",
+        "es": "Con ||, un operando NULL hace que todo el resultado sea NULL en ambos motores."
+      }
+    },
+    {
+      "intentId": "m12.text-date-functions.change-case",
+      "categoryId": "m12.text-date-functions",
+      "order": 2,
+      "title": {
+        "en": "Change letter case",
+        "pt-BR": "Mudar maiúsculas e minúsculas",
+        "es": "Cambiar mayúsculas y minúsculas"
+      },
+      "intent": {
+        "en": "Convert text with upper and lower.",
+        "pt-BR": "Converter texto com upper e lower.",
+        "es": "Convertir texto con upper y lower."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.text-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "UPPER(column_a), LOWER(column_b)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT upper(code), lower(name) FROM warehouses WHERE warehouse_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "WH-N",
+                "north hub"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT upper(code), lower(name) FROM warehouses WHERE warehouse_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "WH-N",
+                "north hub"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite upper and lower change only ASCII letters by default; PostgreSQL follows the database collation.",
+        "pt-BR": "Por padrão, upper e lower do SQLite mudam apenas letras ASCII; o PostgreSQL segue a collation do banco.",
+        "es": "Por defecto, upper y lower de SQLite cambian solo letras ASCII; PostgreSQL sigue la intercalación de la base."
+      }
+    },
+    {
+      "intentId": "m12.text-date-functions.text-length",
+      "categoryId": "m12.text-date-functions",
+      "order": 3,
+      "title": {
+        "en": "Text length",
+        "pt-BR": "Tamanho do texto",
+        "es": "Longitud del texto"
+      },
+      "intent": {
+        "en": "Count the characters of a text value.",
+        "pt-BR": "Contar os caracteres de um valor de texto.",
+        "es": "Contar los caracteres de un valor de texto."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.text-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "CHAR_LENGTH(column_a)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT length(name) FROM categories WHERE category_id = 3",
+          "expected": {
+            "rows": [
+              [
+                "15"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT length(name) FROM categories WHERE category_id = 3",
+          "expected": {
+            "rows": [
+              [
+                "15"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "Both engines accept length; PostgreSQL also accepts the standard char_length, which SQLite does not provide.",
+        "pt-BR": "Os dois motores aceitam length; o PostgreSQL também aceita o char_length padrão, que o SQLite não oferece.",
+        "es": "Ambos motores aceptan length; PostgreSQL también acepta el char_length estándar, que SQLite no ofrece."
+      }
+    },
+    {
+      "intentId": "m12.text-date-functions.extract-substring",
+      "categoryId": "m12.text-date-functions",
+      "order": 4,
+      "title": {
+        "en": "Extract a substring",
+        "pt-BR": "Extrair uma substring",
+        "es": "Extraer una subcadena"
+      },
+      "intent": {
+        "en": "Take part of a text value by start position and length, counting from 1.",
+        "pt-BR": "Pegar parte de um valor de texto por posição inicial e tamanho, contando a partir de 1.",
+        "es": "Tomar parte de un valor de texto por posición inicial y longitud, contando desde 1."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.text-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SUBSTRING(column_a FROM 1 FOR 3)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT substr(sku, 1, 3) FROM products WHERE product_id = 4",
+          "expected": {
+            "rows": [
+              [
+                "TOL"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT substr(sku, 1, 3) FROM products WHERE product_id = 4",
+          "expected": {
+            "rows": [
+              [
+                "TOL"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "substr works on both engines; PostgreSQL also accepts the standard SUBSTRING ... FROM ... FOR form.",
+        "pt-BR": "substr funciona nos dois motores; o PostgreSQL também aceita a forma padrão SUBSTRING ... FROM ... FOR.",
+        "es": "substr funciona en ambos motores; PostgreSQL también acepta la forma estándar SUBSTRING ... FROM ... FOR."
+      }
+    },
+    {
+      "intentId": "m12.text-date-functions.trim-spaces",
+      "categoryId": "m12.text-date-functions",
+      "order": 5,
+      "title": {
+        "en": "Trim spaces",
+        "pt-BR": "Remover espaços nas pontas",
+        "es": "Recortar espacios"
+      },
+      "intent": {
+        "en": "Remove leading and trailing spaces with trim.",
+        "pt-BR": "Remover espaços no início e no fim com trim.",
+        "es": "Eliminar espacios al inicio y al final con trim."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.text-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "TRIM(column_a)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT '[' || trim('  North  ') || ']'",
+          "expected": {
+            "rows": [
+              [
+                "[North]"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT '[' || trim('  North  ') || ']'",
+          "expected": {
+            "rows": [
+              [
+                "[North]"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.text-date-functions.replace-text",
+      "categoryId": "m12.text-date-functions",
+      "order": 6,
+      "title": {
+        "en": "Replace text",
+        "pt-BR": "Substituir texto",
+        "es": "Reemplazar texto"
+      },
+      "intent": {
+        "en": "Replace every occurrence of a substring.",
+        "pt-BR": "Substituir todas as ocorrências de uma substring.",
+        "es": "Reemplazar todas las apariciones de una subcadena."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.text-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT replace(sku, '-', '') FROM products WHERE product_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "CAB001"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT replace(sku, '-', '') FROM products WHERE product_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "CAB001"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "replace has the same arguments on both engines; no standard form is claimed.",
+        "pt-BR": "replace tem os mesmos argumentos nos dois motores; nenhuma forma padrão é afirmada.",
+        "es": "replace tiene los mismos argumentos en ambos motores; no se afirma una forma estándar."
+      }
+    },
+    {
+      "intentId": "m12.text-date-functions.current-date",
+      "categoryId": "m12.text-date-functions",
+      "order": 7,
+      "title": {
+        "en": "Current date",
+        "pt-BR": "Data atual",
+        "es": "Fecha actual"
+      },
+      "intent": {
+        "en": "Read today's date from the server clock; results change every day, so tests check only the shape.",
+        "pt-BR": "Ler a data de hoje do relógio do servidor; o resultado muda todo dia, então os testes conferem só o formato.",
+        "es": "Leer la fecha de hoy del reloj del servidor; el resultado cambia cada día, así que las pruebas comprueban solo el formato."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.date-time-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "CURRENT_DATE"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT length(CAST(CURRENT_DATE AS TEXT))",
+          "expected": {
+            "rows": [
+              [
+                "10"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT length(CAST(CURRENT_DATE AS TEXT))",
+          "expected": {
+            "rows": [
+              [
+                "10"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite returns CURRENT_DATE in UTC as YYYY-MM-DD text; PostgreSQL returns a date in the session time zone.",
+        "pt-BR": "O SQLite retorna CURRENT_DATE em UTC como texto AAAA-MM-DD; o PostgreSQL retorna uma data no fuso horário da sessão.",
+        "es": "SQLite devuelve CURRENT_DATE en UTC como texto AAAA-MM-DD; PostgreSQL devuelve una fecha en la zona horaria de la sesión."
+      }
+    },
+    {
+      "intentId": "m12.text-date-functions.extract-date-part",
+      "categoryId": "m12.text-date-functions",
+      "order": 8,
+      "title": {
+        "en": "Extract a date part",
+        "pt-BR": "Extrair parte de uma data",
+        "es": "Extraer parte de una fecha"
+      },
+      "intent": {
+        "en": "Read the year, month or day of a date.",
+        "pt-BR": "Ler o ano, o mês ou o dia de uma data.",
+        "es": "Leer el año, el mes o el día de una fecha."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.date-time-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "EXTRACT(MONTH FROM column_a)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT strftime('%m', ordered_on) FROM orders WHERE order_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "01"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT EXTRACT(MONTH FROM ordered_on) FROM orders WHERE order_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite has no EXTRACT; strftime returns zero-padded text. PostgreSQL EXTRACT returns a number.",
+        "pt-BR": "O SQLite não tem EXTRACT; strftime retorna texto com zero à esquerda. O EXTRACT do PostgreSQL retorna um número.",
+        "es": "SQLite no tiene EXTRACT; strftime devuelve texto con cero a la izquierda. EXTRACT de PostgreSQL devuelve un número."
+      }
+    },
+    {
+      "intentId": "m12.text-date-functions.add-days",
+      "categoryId": "m12.text-date-functions",
+      "order": 9,
+      "title": {
+        "en": "Add days to a date",
+        "pt-BR": "Somar dias a uma data",
+        "es": "Sumar días a una fecha"
+      },
+      "intent": {
+        "en": "Compute a date a number of days later.",
+        "pt-BR": "Calcular uma data alguns dias depois.",
+        "es": "Calcular una fecha algunos días después."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.date-time-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "column_a + INTERVAL '7' DAY"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT date(ordered_on, '+7 days') FROM orders WHERE order_id = 6",
+          "expected": {
+            "rows": [
+              [
+                "2026-02-04"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT ordered_on + 7 FROM orders WHERE order_id = 6",
+          "expected": {
+            "rows": [
+              [
+                "2026-02-04"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite uses date modifiers such as '+7 days'; PostgreSQL adds an integer to a date or an interval to a timestamp.",
+        "pt-BR": "O SQLite usa modificadores de data como '+7 days'; o PostgreSQL soma um inteiro a uma data ou um intervalo a um timestamp.",
+        "es": "SQLite usa modificadores de fecha como '+7 days'; PostgreSQL suma un entero a una fecha o un intervalo a un timestamp."
+      }
+    },
+    {
+      "intentId": "m12.text-date-functions.format-date",
+      "categoryId": "m12.text-date-functions",
+      "order": 10,
+      "title": {
+        "en": "Format a date",
+        "pt-BR": "Formatar uma data",
+        "es": "Formatear una fecha"
+      },
+      "intent": {
+        "en": "Render a date as text in a chosen layout.",
+        "pt-BR": "Exibir uma data como texto num formato escolhido.",
+        "es": "Mostrar una fecha como texto con un formato elegido."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m02.date-time-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT strftime('%d/%m/%Y', ordered_on) FROM orders WHERE order_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "05/01/2026"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT to_char(ordered_on, 'DD/MM/YYYY') FROM orders WHERE order_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "05/01/2026"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "Format codes differ: SQLite strftime uses %d, %m and %Y; PostgreSQL to_char uses DD, MM and YYYY.",
+        "pt-BR": "Os códigos de formato diferem: o strftime do SQLite usa %d, %m e %Y; o to_char do PostgreSQL usa DD, MM e YYYY.",
+        "es": "Los códigos de formato difieren: strftime de SQLite usa %d, %m y %Y; to_char de PostgreSQL usa DD, MM y YYYY."
+      }
+    },
+    {
+      "intentId": "m12.aggregation.count-rows",
+      "categoryId": "m12.aggregation",
+      "order": 1,
+      "title": {
+        "en": "Count rows",
+        "pt-BR": "Contar linhas",
+        "es": "Contar filas"
+      },
+      "intent": {
+        "en": "Count rows with count(*); count(column) skips NULLs.",
+        "pt-BR": "Contar linhas com count(*); count(coluna) ignora NULLs.",
+        "es": "Contar filas con count(*); count(columna) omite NULLs."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m03.aggregate-functions",
+        "m03.count-variants"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT COUNT(*) FROM table_name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT count(*) FROM orders",
+          "expected": {
+            "rows": [
+              [
+                "6"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT count(*) FROM orders",
+          "expected": {
+            "rows": [
+              [
+                "6"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.aggregation.count-distinct",
+      "categoryId": "m12.aggregation",
+      "order": 2,
+      "title": {
+        "en": "Count distinct values",
+        "pt-BR": "Contar valores distintos",
+        "es": "Contar valores distintos"
+      },
+      "intent": {
+        "en": "Count how many different non-NULL values a column holds.",
+        "pt-BR": "Contar quantos valores diferentes e não NULL uma coluna tem.",
+        "es": "Contar cuántos valores diferentes y no NULL tiene una columna."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m03.count-variants"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT COUNT(DISTINCT column_a) FROM table_name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT count(DISTINCT customer_id) FROM orders",
+          "expected": {
+            "rows": [
+              [
+                "4"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT count(DISTINCT customer_id) FROM orders",
+          "expected": {
+            "rows": [
+              [
+                "4"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.aggregation.sum-average",
+      "categoryId": "m12.aggregation",
+      "order": 3,
+      "title": {
+        "en": "Sum and average",
+        "pt-BR": "Soma e média",
+        "es": "Suma y promedio"
+      },
+      "intent": {
+        "en": "Add values with sum and average them with avg; both ignore NULLs.",
+        "pt-BR": "Somar valores com sum e tirar a média com avg; os dois ignoram NULLs.",
+        "es": "Sumar valores con sum y promediarlos con avg; ambos ignoran NULLs."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m03.aggregate-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT SUM(column_a), AVG(column_a) FROM table_name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sum(quantity), avg(quantity) FROM order_items WHERE order_id = 5",
+          "expected": {
+            "rows": [
+              [
+                "6",
+                "2.0"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sum(quantity), avg(quantity) FROM order_items WHERE order_id = 5",
+          "expected": {
+            "rows": [
+              [
+                "6",
+                "2.0000000000000000"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "Result types differ: SQLite avg returns a floating-point value, PostgreSQL avg of integers returns numeric with many decimal places. Round or cast before comparing.",
+        "pt-BR": "Os tipos do resultado diferem: o avg do SQLite retorna ponto flutuante e o avg de inteiros no PostgreSQL retorna numeric com muitas casas decimais. Arredonde ou converta antes de comparar.",
+        "es": "Los tipos del resultado difieren: avg de SQLite devuelve coma flotante y avg de enteros en PostgreSQL devuelve numeric con muchos decimales. Redondee o convierta antes de comparar."
+      }
+    },
+    {
+      "intentId": "m12.aggregation.min-max",
+      "categoryId": "m12.aggregation",
+      "order": 4,
+      "title": {
+        "en": "Minimum and maximum",
+        "pt-BR": "Mínimo e máximo",
+        "es": "Mínimo y máximo"
+      },
+      "intent": {
+        "en": "Find the smallest and largest values of a column.",
+        "pt-BR": "Encontrar o menor e o maior valor de uma coluna.",
+        "es": "Encontrar el menor y el mayor valor de una columna."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m03.aggregate-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT MIN(column_a), MAX(column_a) FROM table_name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT min(unit_price_cents), max(unit_price_cents) FROM products",
+          "expected": {
+            "rows": [
+              [
+                "450",
+                "3490"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT min(unit_price_cents), max(unit_price_cents) FROM products",
+          "expected": {
+            "rows": [
+              [
+                "450",
+                "3490"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.aggregation.group-rows",
+      "categoryId": "m12.aggregation",
+      "order": 5,
+      "title": {
+        "en": "Group rows",
+        "pt-BR": "Agrupar linhas",
+        "es": "Agrupar filas"
+      },
+      "intent": {
+        "en": "Aggregate per group with GROUP BY; every selected column is grouped or aggregated.",
+        "pt-BR": "Agregar por grupo com GROUP BY; toda coluna selecionada é agrupada ou agregada.",
+        "es": "Agregar por grupo con GROUP BY; toda columna seleccionada se agrupa o se agrega."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m03.group-by",
+        "m03.grouping-pitfalls"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT column_a, COUNT(*) FROM table_name GROUP BY column_a"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT status, count(*) FROM orders GROUP BY status ORDER BY status",
+          "expected": {
+            "rows": [
+              [
+                "cancelled",
+                "1"
+              ],
+              [
+                "pending",
+                "2"
+              ],
+              [
+                "shipped",
+                "3"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT status, count(*) FROM orders GROUP BY status ORDER BY status",
+          "expected": {
+            "rows": [
+              [
+                "cancelled",
+                "1"
+              ],
+              [
+                "pending",
+                "2"
+              ],
+              [
+                "shipped",
+                "3"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite accepts bare columns that are neither grouped nor aggregated and returns a value from some row; PostgreSQL rejects them. Write queries that PostgreSQL accepts.",
+        "pt-BR": "O SQLite aceita colunas soltas que não são agrupadas nem agregadas e retorna o valor de alguma linha; o PostgreSQL as rejeita. Escreva consultas que o PostgreSQL aceite.",
+        "es": "SQLite acepta columnas sueltas que no se agrupan ni se agregan y devuelve el valor de alguna fila; PostgreSQL las rechaza. Escriba consultas que PostgreSQL acepte."
+      }
+    },
+    {
+      "intentId": "m12.aggregation.filter-groups",
+      "categoryId": "m12.aggregation",
+      "order": 6,
+      "title": {
+        "en": "Filter groups",
+        "pt-BR": "Filtrar grupos",
+        "es": "Filtrar grupos"
+      },
+      "intent": {
+        "en": "Keep only groups whose aggregate meets a condition with HAVING.",
+        "pt-BR": "Manter apenas os grupos cujo agregado atende a uma condição com HAVING.",
+        "es": "Conservar solo los grupos cuyo agregado cumple una condición con HAVING."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m03.having"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... GROUP BY column_a HAVING COUNT(*) > 1"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT customer_id, count(*) FROM orders GROUP BY customer_id HAVING count(*) > 1 ORDER BY customer_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "2"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT customer_id, count(*) FROM orders GROUP BY customer_id HAVING count(*) > 1 ORDER BY customer_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "2"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.aggregation.conditional-aggregate",
+      "categoryId": "m12.aggregation",
+      "order": 7,
+      "title": {
+        "en": "Conditional aggregate",
+        "pt-BR": "Agregado condicional",
+        "es": "Agregado condicional"
+      },
+      "intent": {
+        "en": "Aggregate only the rows that match a condition with FILTER (WHERE ...).",
+        "pt-BR": "Agregar apenas as linhas que atendem a uma condição com FILTER (WHERE ...).",
+        "es": "Agregar solo las filas que cumplen una condición con FILTER (WHERE ...)."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m03.conditional-aggregation"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "COUNT(*) FILTER (WHERE condition)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT count(*) FILTER (WHERE status = 'shipped'), count(*) FROM orders",
+          "expected": {
+            "rows": [
+              [
+                "3",
+                "6"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT count(*) FILTER (WHERE status = 'shipped'), count(*) FROM orders",
+          "expected": {
+            "rows": [
+              [
+                "3",
+                "6"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite accepts FILTER on aggregates since 3.30. The portable alternative is sum(CASE WHEN condition THEN 1 ELSE 0 END).",
+        "pt-BR": "O SQLite aceita FILTER em agregados desde a 3.30. A alternativa portável é sum(CASE WHEN condição THEN 1 ELSE 0 END).",
+        "es": "SQLite acepta FILTER en agregados desde la 3.30. La alternativa portable es sum(CASE WHEN condición THEN 1 ELSE 0 END)."
+      }
+    },
+    {
+      "intentId": "m12.aggregation.concatenate-group",
+      "categoryId": "m12.aggregation",
+      "order": 8,
+      "title": {
+        "en": "Concatenate a group",
+        "pt-BR": "Concatenar um grupo",
+        "es": "Concatenar un grupo"
+      },
+      "intent": {
+        "en": "Join the values of a group into one text value.",
+        "pt-BR": "Juntar os valores de um grupo num único texto.",
+        "es": "Unir los valores de un grupo en un único texto."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m03.summary-reports"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "LISTAGG(column_a, ',') WITHIN GROUP (ORDER BY column_a)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT group_concat(code, ',') IN ('WH-N,WH-S', 'WH-S,WH-N') FROM warehouses",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT string_agg(code, ',' ORDER BY code) FROM warehouses",
+          "expected": {
+            "rows": [
+              [
+                "WH-N,WH-S"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "Before 3.44, SQLite group_concat does not guarantee the order of the values, so the example only checks that both codes are present. PostgreSQL string_agg accepts ORDER BY inside the call.",
+        "pt-BR": "Antes da 3.44, o group_concat do SQLite não garante a ordem dos valores, por isso o exemplo só confere que os dois códigos aparecem. O string_agg do PostgreSQL aceita ORDER BY dentro da chamada.",
+        "es": "Antes de la 3.44, group_concat de SQLite no garantiza el orden de los valores, por eso el ejemplo solo comprueba que aparecen ambos códigos. string_agg de PostgreSQL acepta ORDER BY dentro de la llamada."
+      }
+    },
+    {
+      "intentId": "m12.joins-set-operations.inner-join",
+      "categoryId": "m12.joins-set-operations",
+      "order": 1,
+      "title": {
+        "en": "Inner join",
+        "pt-BR": "Inner join",
+        "es": "Inner join"
+      },
+      "intent": {
+        "en": "Combine rows from two tables where the join condition matches.",
+        "pt-BR": "Combinar linhas de duas tabelas quando a condição de junção corresponde.",
+        "es": "Combinar filas de dos tablas cuando la condición de unión coincide."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.inner-join"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... FROM a JOIN b ON b.key = a.key"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT p.sku, c.name FROM products p JOIN categories c ON c.category_id = p.category_id WHERE p.product_id IN (1, 4) ORDER BY p.sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001",
+                "Cables"
+              ],
+              [
+                "TOL-001",
+                "Hand Tools"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT p.sku, c.name FROM products p JOIN categories c ON c.category_id = p.category_id WHERE p.product_id IN (1, 4) ORDER BY p.sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001",
+                "Cables"
+              ],
+              [
+                "TOL-001",
+                "Hand Tools"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.joins-set-operations.left-join",
+      "categoryId": "m12.joins-set-operations",
+      "order": 2,
+      "title": {
+        "en": "Left join",
+        "pt-BR": "Left join",
+        "es": "Left join"
+      },
+      "intent": {
+        "en": "Keep every row of the left table and fill missing matches with NULLs.",
+        "pt-BR": "Manter todas as linhas da tabela da esquerda e preencher correspondências ausentes com NULLs.",
+        "es": "Conservar todas las filas de la tabla izquierda y rellenar las coincidencias ausentes con NULLs."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.left-join"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... FROM a LEFT JOIN b ON b.key = a.key"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT c.name, count(o.order_id) FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name ORDER BY c.customer_id",
+          "expected": {
+            "rows": [
+              [
+                "Ana Example",
+                "2"
+              ],
+              [
+                "Bruno Sample",
+                "2"
+              ],
+              [
+                "Carla Demo",
+                "1"
+              ],
+              [
+                "Diego Test",
+                "1"
+              ],
+              [
+                "Elena Mock",
+                "0"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT c.name, count(o.order_id) FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name ORDER BY c.customer_id",
+          "expected": {
+            "rows": [
+              [
+                "Ana Example",
+                "2"
+              ],
+              [
+                "Bruno Sample",
+                "2"
+              ],
+              [
+                "Carla Demo",
+                "1"
+              ],
+              [
+                "Diego Test",
+                "1"
+              ],
+              [
+                "Elena Mock",
+                "0"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.joins-set-operations.right-join",
+      "categoryId": "m12.joins-set-operations",
+      "order": 3,
+      "title": {
+        "en": "Right join",
+        "pt-BR": "Right join",
+        "es": "Right join"
+      },
+      "intent": {
+        "en": "Keep every row of the right table; usually rewritten as a left join with the tables swapped.",
+        "pt-BR": "Manter todas as linhas da tabela da direita; normalmente reescrito como left join com as tabelas trocadas.",
+        "es": "Conservar todas las filas de la tabla derecha; normalmente se reescribe como left join con las tablas intercambiadas."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.right-full-join"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... FROM a RIGHT JOIN b ON b.key = a.key"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "minimumVersion": "3.39.0",
+          "example": "SELECT c.name, o.order_id FROM orders o RIGHT JOIN customers c ON c.customer_id = o.customer_id WHERE o.order_id IS NULL",
+          "expected": {
+            "rows": [
+              [
+                "Elena Mock",
+                "NULL"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT c.name, o.order_id FROM orders o RIGHT JOIN customers c ON c.customer_id = o.customer_id WHERE o.order_id IS NULL",
+          "expected": {
+            "rows": [
+              [
+                "Elena Mock",
+                "NULL"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite supports RIGHT JOIN since 3.39; on older versions, swap the tables and use LEFT JOIN.",
+        "pt-BR": "O SQLite suporta RIGHT JOIN desde a 3.39; em versões anteriores, troque as tabelas e use LEFT JOIN.",
+        "es": "SQLite admite RIGHT JOIN desde la 3.39; en versiones anteriores, intercambie las tablas y use LEFT JOIN."
+      }
+    },
+    {
+      "intentId": "m12.joins-set-operations.full-join",
+      "categoryId": "m12.joins-set-operations",
+      "order": 4,
+      "title": {
+        "en": "Full outer join",
+        "pt-BR": "Full outer join",
+        "es": "Full outer join"
+      },
+      "intent": {
+        "en": "Keep unmatched rows from both sides, with NULLs where the other side is missing.",
+        "pt-BR": "Manter as linhas sem correspondência dos dois lados, com NULLs onde falta o outro lado.",
+        "es": "Conservar las filas sin coincidencia de ambos lados, con NULLs donde falta el otro lado."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.right-full-join"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... FROM a FULL JOIN b ON b.key = a.key"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "minimumVersion": "3.39.0",
+          "example": "SELECT c.name, p.sku FROM (SELECT * FROM categories WHERE category_id <= 2) c FULL JOIN (SELECT * FROM products WHERE unit_price_cents > 2400) p ON p.category_id = c.category_id ORDER BY coalesce(p.sku, ''), coalesce(c.name, '')",
+          "expected": {
+            "rows": [
+              [
+                "Cables",
+                "NULL"
+              ],
+              [
+                "NULL",
+                "OFF-003"
+              ],
+              [
+                "Hand Tools",
+                "TOL-001"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT c.name, p.sku FROM (SELECT * FROM categories WHERE category_id <= 2) c FULL JOIN (SELECT * FROM products WHERE unit_price_cents > 2400) p ON p.category_id = c.category_id ORDER BY coalesce(p.sku, ''), coalesce(c.name, '')",
+          "expected": {
+            "rows": [
+              [
+                "Cables",
+                "NULL"
+              ],
+              [
+                "NULL",
+                "OFF-003"
+              ],
+              [
+                "Hand Tools",
+                "TOL-001"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite supports FULL JOIN since 3.39. The example sorts with coalesce because the engines place NULLs differently.",
+        "pt-BR": "O SQLite suporta FULL JOIN desde a 3.39. O exemplo ordena com coalesce porque os motores posicionam NULLs de forma diferente.",
+        "es": "SQLite admite FULL JOIN desde la 3.39. El ejemplo ordena con coalesce porque los motores colocan los NULLs de forma diferente."
+      }
+    },
+    {
+      "intentId": "m12.joins-set-operations.cross-join",
+      "categoryId": "m12.joins-set-operations",
+      "order": 5,
+      "title": {
+        "en": "Cross join",
+        "pt-BR": "Cross join",
+        "es": "Cross join"
+      },
+      "intent": {
+        "en": "Pair every row of one table with every row of another; the row count multiplies.",
+        "pt-BR": "Combinar cada linha de uma tabela com cada linha de outra; o número de linhas se multiplica.",
+        "es": "Combinar cada fila de una tabla con cada fila de otra; el número de filas se multiplica."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.cross-join"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... FROM a CROSS JOIN b"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT w.code, s.name FROM warehouses w CROSS JOIN (SELECT name FROM suppliers WHERE supplier_id <= 2) s ORDER BY w.code, s.name",
+          "expected": {
+            "rows": [
+              [
+                "WH-N",
+                "Atlas Parts Co."
+              ],
+              [
+                "WH-N",
+                "Blue Harbor Supply"
+              ],
+              [
+                "WH-S",
+                "Atlas Parts Co."
+              ],
+              [
+                "WH-S",
+                "Blue Harbor Supply"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT w.code, s.name FROM warehouses w CROSS JOIN (SELECT name FROM suppliers WHERE supplier_id <= 2) s ORDER BY w.code, s.name",
+          "expected": {
+            "rows": [
+              [
+                "WH-N",
+                "Atlas Parts Co."
+              ],
+              [
+                "WH-N",
+                "Blue Harbor Supply"
+              ],
+              [
+                "WH-S",
+                "Atlas Parts Co."
+              ],
+              [
+                "WH-S",
+                "Blue Harbor Supply"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.joins-set-operations.self-join",
+      "categoryId": "m12.joins-set-operations",
+      "order": 6,
+      "title": {
+        "en": "Self join",
+        "pt-BR": "Self join",
+        "es": "Self join"
+      },
+      "intent": {
+        "en": "Join a table to itself with two aliases to compare rows of the same table.",
+        "pt-BR": "Juntar uma tabela com ela mesma usando dois aliases para comparar linhas da mesma tabela.",
+        "es": "Unir una tabla consigo misma con dos alias para comparar filas de la misma tabla."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.self-join"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... FROM t AS a JOIN t AS b ON ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT a.sku, b.sku FROM products a JOIN products b ON b.category_id = a.category_id AND b.unit_price_cents < a.unit_price_cents WHERE a.category_id = 1 ORDER BY a.sku, b.sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-002",
+                "CAB-001"
+              ],
+              [
+                "CAB-003",
+                "CAB-001"
+              ],
+              [
+                "CAB-003",
+                "CAB-002"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT a.sku, b.sku FROM products a JOIN products b ON b.category_id = a.category_id AND b.unit_price_cents < a.unit_price_cents WHERE a.category_id = 1 ORDER BY a.sku, b.sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-002",
+                "CAB-001"
+              ],
+              [
+                "CAB-003",
+                "CAB-001"
+              ],
+              [
+                "CAB-003",
+                "CAB-002"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.joins-set-operations.union",
+      "categoryId": "m12.joins-set-operations",
+      "order": 7,
+      "title": {
+        "en": "Union",
+        "pt-BR": "Union",
+        "es": "Union"
+      },
+      "intent": {
+        "en": "Stack two compatible results and remove duplicate rows.",
+        "pt-BR": "Empilhar dois resultados compatíveis e remover linhas duplicadas.",
+        "es": "Apilar dos resultados compatibles y eliminar filas duplicadas."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.set-operations"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... UNION SELECT ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT country_code FROM suppliers UNION SELECT 'BR' ORDER BY 1",
+          "expected": {
+            "rows": [
+              [
+                "BR"
+              ],
+              [
+                "ES"
+              ],
+              [
+                "US"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT country_code FROM suppliers UNION SELECT 'BR' ORDER BY 1",
+          "expected": {
+            "rows": [
+              [
+                "BR"
+              ],
+              [
+                "ES"
+              ],
+              [
+                "US"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.joins-set-operations.union-all",
+      "categoryId": "m12.joins-set-operations",
+      "order": 8,
+      "title": {
+        "en": "Union all",
+        "pt-BR": "Union all",
+        "es": "Union all"
+      },
+      "intent": {
+        "en": "Stack two compatible results and keep every row, including duplicates.",
+        "pt-BR": "Empilhar dois resultados compatíveis e manter todas as linhas, inclusive duplicadas.",
+        "es": "Apilar dos resultados compatibles y conservar todas las filas, incluidas las duplicadas."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.set-operations"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... UNION ALL SELECT ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT 'BR' UNION ALL SELECT country_code FROM suppliers ORDER BY 1",
+          "expected": {
+            "rows": [
+              [
+                "BR"
+              ],
+              [
+                "BR"
+              ],
+              [
+                "ES"
+              ],
+              [
+                "US"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT 'BR' UNION ALL SELECT country_code FROM suppliers ORDER BY 1",
+          "expected": {
+            "rows": [
+              [
+                "BR"
+              ],
+              [
+                "BR"
+              ],
+              [
+                "ES"
+              ],
+              [
+                "US"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.joins-set-operations.intersect",
+      "categoryId": "m12.joins-set-operations",
+      "order": 9,
+      "title": {
+        "en": "Intersect",
+        "pt-BR": "Intersect",
+        "es": "Intersect"
+      },
+      "intent": {
+        "en": "Return the distinct rows present in both results.",
+        "pt-BR": "Retornar as linhas distintas presentes nos dois resultados.",
+        "es": "Devolver las filas distintas presentes en ambos resultados."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.set-operations"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... INTERSECT SELECT ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT customer_id FROM orders WHERE status = 'shipped' INTERSECT SELECT customer_id FROM orders WHERE status = 'pending' ORDER BY 1",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT customer_id FROM orders WHERE status = 'shipped' INTERSECT SELECT customer_id FROM orders WHERE status = 'pending' ORDER BY 1",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.joins-set-operations.except",
+      "categoryId": "m12.joins-set-operations",
+      "order": 10,
+      "title": {
+        "en": "Except",
+        "pt-BR": "Except",
+        "es": "Except"
+      },
+      "intent": {
+        "en": "Return the distinct rows of the first result that are absent from the second.",
+        "pt-BR": "Retornar as linhas distintas do primeiro resultado que não aparecem no segundo.",
+        "es": "Devolver las filas distintas del primer resultado que no aparecen en el segundo."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m04.set-operations",
+        "m04.semi-anti-joins"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... EXCEPT SELECT ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT customer_id FROM customers EXCEPT SELECT customer_id FROM orders ORDER BY 1",
+          "expected": {
+            "rows": [
+              [
+                "5"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT customer_id FROM customers EXCEPT SELECT customer_id FROM orders ORDER BY 1",
+          "expected": {
+            "rows": [
+              [
+                "5"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.subqueries-ctes.scalar-subquery",
+      "categoryId": "m12.subqueries-ctes",
+      "order": 1,
+      "title": {
+        "en": "Scalar subquery",
+        "pt-BR": "Subquery escalar",
+        "es": "Subconsulta escalar"
+      },
+      "intent": {
+        "en": "Use a subquery that returns one value inside an expression.",
+        "pt-BR": "Usar uma subquery que retorna um valor dentro de uma expressão.",
+        "es": "Usar una subconsulta que devuelve un valor dentro de una expresión."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.scalar-subqueries"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE column_a = (SELECT MAX(column_a) FROM t)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE unit_price_cents = (SELECT max(unit_price_cents) FROM products)",
+          "expected": {
+            "rows": [
+              [
+                "TOL-001"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku FROM products WHERE unit_price_cents = (SELECT max(unit_price_cents) FROM products)",
+          "expected": {
+            "rows": [
+              [
+                "TOL-001"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "If a scalar subquery returns more than one row, PostgreSQL raises an error and SQLite silently uses the first row.",
+        "pt-BR": "Se uma subquery escalar retorna mais de uma linha, o PostgreSQL gera erro e o SQLite usa a primeira linha em silêncio.",
+        "es": "Si una subconsulta escalar devuelve más de una fila, PostgreSQL genera un error y SQLite usa la primera fila en silencio."
+      }
+    },
+    {
+      "intentId": "m12.subqueries-ctes.in-subquery",
+      "categoryId": "m12.subqueries-ctes",
+      "order": 2,
+      "title": {
+        "en": "IN subquery",
+        "pt-BR": "Subquery com IN",
+        "es": "Subconsulta con IN"
+      },
+      "intent": {
+        "en": "Keep rows whose value appears in the result of a subquery.",
+        "pt-BR": "Manter as linhas cujo valor aparece no resultado de uma subquery.",
+        "es": "Conservar las filas cuyo valor aparece en el resultado de una subconsulta."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.in-exists-subqueries"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE key IN (SELECT key FROM t)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT name FROM customers WHERE customer_id IN (SELECT customer_id FROM orders WHERE status = 'pending') ORDER BY name",
+          "expected": {
+            "rows": [
+              [
+                "Ana Example"
+              ],
+              [
+                "Bruno Sample"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT name FROM customers WHERE customer_id IN (SELECT customer_id FROM orders WHERE status = 'pending') ORDER BY name",
+          "expected": {
+            "rows": [
+              [
+                "Ana Example"
+              ],
+              [
+                "Bruno Sample"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "NOT IN returns no rows when the subquery yields a NULL; prefer NOT EXISTS for anti-joins.",
+        "pt-BR": "NOT IN não retorna linhas quando a subquery produz um NULL; prefira NOT EXISTS para anti-joins.",
+        "es": "NOT IN no devuelve filas cuando la subconsulta produce un NULL; prefiera NOT EXISTS para anti-joins."
+      }
+    },
+    {
+      "intentId": "m12.subqueries-ctes.exists-subquery",
+      "categoryId": "m12.subqueries-ctes",
+      "order": 3,
+      "title": {
+        "en": "EXISTS and NOT EXISTS",
+        "pt-BR": "EXISTS e NOT EXISTS",
+        "es": "EXISTS y NOT EXISTS"
+      },
+      "intent": {
+        "en": "Test whether a correlated subquery finds at least one row.",
+        "pt-BR": "Testar se uma subquery correlacionada encontra pelo menos uma linha.",
+        "es": "Comprobar si una subconsulta correlacionada encuentra al menos una fila."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.in-exists-subqueries",
+        "m05.correlated-subqueries"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... WHERE NOT EXISTS (SELECT 1 FROM t WHERE t.key = outer.key)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)",
+          "expected": {
+            "rows": [
+              [
+                "Elena Mock"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)",
+          "expected": {
+            "rows": [
+              [
+                "Elena Mock"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.subqueries-ctes.derived-table",
+      "categoryId": "m12.subqueries-ctes",
+      "order": 4,
+      "title": {
+        "en": "Derived table",
+        "pt-BR": "Tabela derivada",
+        "es": "Tabla derivada"
+      },
+      "intent": {
+        "en": "Query the result of a subquery in FROM as if it were a table.",
+        "pt-BR": "Consultar o resultado de uma subquery no FROM como se fosse uma tabela.",
+        "es": "Consultar el resultado de una subconsulta en FROM como si fuera una tabla."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.derived-tables"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT ... FROM (SELECT ...) AS alias"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT max(total) FROM (SELECT order_id, sum(quantity * unit_price_cents) AS total FROM order_items GROUP BY order_id) AS t",
+          "expected": {
+            "rows": [
+              [
+                "8470"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT max(total) FROM (SELECT order_id, sum(quantity * unit_price_cents) AS total FROM order_items GROUP BY order_id) AS t",
+          "expected": {
+            "rows": [
+              [
+                "8470"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "PostgreSQL before version 16 requires an alias on a derived table; SQLite does not.",
+        "pt-BR": "O PostgreSQL anterior à versão 16 exige alias numa tabela derivada; o SQLite não.",
+        "es": "PostgreSQL anterior a la versión 16 exige alias en una tabla derivada; SQLite no."
+      }
+    },
+    {
+      "intentId": "m12.subqueries-ctes.common-table-expression",
+      "categoryId": "m12.subqueries-ctes",
+      "order": 5,
+      "title": {
+        "en": "Common table expression",
+        "pt-BR": "Common table expression",
+        "es": "Common table expression"
+      },
+      "intent": {
+        "en": "Name an intermediate result with WITH and query it below.",
+        "pt-BR": "Nomear um resultado intermediário com WITH e consultá-lo logo abaixo.",
+        "es": "Nombrar un resultado intermedio con WITH y consultarlo debajo."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.common-table-expressions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "WITH name AS (SELECT ...) SELECT ... FROM name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "WITH totals AS (SELECT order_id, sum(quantity * unit_price_cents) AS total FROM order_items GROUP BY order_id) SELECT order_id, total FROM totals WHERE total > 7000 ORDER BY order_id",
+          "expected": {
+            "rows": [
+              [
+                "2",
+                "8470"
+              ],
+              [
+                "4",
+                "7960"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "WITH totals AS (SELECT order_id, sum(quantity * unit_price_cents) AS total FROM order_items GROUP BY order_id) SELECT order_id, total FROM totals WHERE total > 7000 ORDER BY order_id",
+          "expected": {
+            "rows": [
+              [
+                "2",
+                "8470"
+              ],
+              [
+                "4",
+                "7960"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.subqueries-ctes.recursive-cte",
+      "categoryId": "m12.subqueries-ctes",
+      "order": 6,
+      "title": {
+        "en": "Recursive CTE",
+        "pt-BR": "CTE recursiva",
+        "es": "CTE recursiva"
+      },
+      "intent": {
+        "en": "Generate rows step by step with WITH RECURSIVE and a stopping condition.",
+        "pt-BR": "Gerar linhas passo a passo com WITH RECURSIVE e uma condição de parada.",
+        "es": "Generar filas paso a paso con WITH RECURSIVE y una condición de parada."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.recursive-ctes"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "WITH RECURSIVE name (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM name WHERE n < 3) SELECT n FROM name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "WITH RECURSIVE days(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM days WHERE n < 3) SELECT n FROM days",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ],
+              [
+                "3"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "WITH RECURSIVE days(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM days WHERE n < 3) SELECT n FROM days",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ],
+              [
+                "3"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.window-functions.row-number",
+      "categoryId": "m12.window-functions",
+      "order": 1,
+      "title": {
+        "en": "Number rows",
+        "pt-BR": "Numerar linhas",
+        "es": "Numerar filas"
+      },
+      "intent": {
+        "en": "Assign 1, 2, 3 ... in window order with row_number.",
+        "pt-BR": "Atribuir 1, 2, 3 ... na ordem da janela com row_number.",
+        "es": "Asignar 1, 2, 3 ... en el orden de la ventana con row_number."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.window-basics",
+        "m05.ranking-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "ROW_NUMBER() OVER (ORDER BY column_a)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku, row_number() OVER (ORDER BY unit_price_cents DESC) AS position FROM products WHERE category_id = 1 ORDER BY position",
+          "expected": {
+            "rows": [
+              [
+                "CAB-003",
+                "1"
+              ],
+              [
+                "CAB-002",
+                "2"
+              ],
+              [
+                "CAB-001",
+                "3"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku, row_number() OVER (ORDER BY unit_price_cents DESC) AS position FROM products WHERE category_id = 1 ORDER BY position",
+          "expected": {
+            "rows": [
+              [
+                "CAB-003",
+                "1"
+              ],
+              [
+                "CAB-002",
+                "2"
+              ],
+              [
+                "CAB-001",
+                "3"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.window-functions.rank",
+      "categoryId": "m12.window-functions",
+      "order": 2,
+      "title": {
+        "en": "Rank with gaps",
+        "pt-BR": "Ranking com lacunas",
+        "es": "Ranking con huecos"
+      },
+      "intent": {
+        "en": "Give ties the same rank and skip the following positions with rank.",
+        "pt-BR": "Dar o mesmo posto aos empates e pular as posições seguintes com rank.",
+        "es": "Dar el mismo puesto a los empates y saltar las posiciones siguientes con rank."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.ranking-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "RANK() OVER (ORDER BY column_a DESC)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT order_id, product_id, rank() OVER (ORDER BY quantity DESC) AS position FROM order_items WHERE order_id IN (1, 2, 5) ORDER BY position, order_id, product_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "7",
+                "1"
+              ],
+              [
+                "5",
+                "8",
+                "2"
+              ],
+              [
+                "1",
+                "1",
+                "3"
+              ],
+              [
+                "2",
+                "9",
+                "3"
+              ],
+              [
+                "5",
+                "5",
+                "3"
+              ],
+              [
+                "2",
+                "4",
+                "6"
+              ],
+              [
+                "5",
+                "3",
+                "6"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT order_id, product_id, rank() OVER (ORDER BY quantity DESC) AS position FROM order_items WHERE order_id IN (1, 2, 5) ORDER BY position, order_id, product_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "7",
+                "1"
+              ],
+              [
+                "5",
+                "8",
+                "2"
+              ],
+              [
+                "1",
+                "1",
+                "3"
+              ],
+              [
+                "2",
+                "9",
+                "3"
+              ],
+              [
+                "5",
+                "5",
+                "3"
+              ],
+              [
+                "2",
+                "4",
+                "6"
+              ],
+              [
+                "5",
+                "3",
+                "6"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.window-functions.dense-rank",
+      "categoryId": "m12.window-functions",
+      "order": 3,
+      "title": {
+        "en": "Rank without gaps",
+        "pt-BR": "Ranking sem lacunas",
+        "es": "Ranking sin huecos"
+      },
+      "intent": {
+        "en": "Give ties the same rank and continue with the next number with dense_rank.",
+        "pt-BR": "Dar o mesmo posto aos empates e continuar com o número seguinte com dense_rank.",
+        "es": "Dar el mismo puesto a los empates y continuar con el número siguiente con dense_rank."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.ranking-functions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "DENSE_RANK() OVER (ORDER BY column_a DESC)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT order_id, product_id, dense_rank() OVER (ORDER BY quantity DESC) AS position FROM order_items WHERE order_id IN (1, 2, 5) ORDER BY position, order_id, product_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "7",
+                "1"
+              ],
+              [
+                "5",
+                "8",
+                "2"
+              ],
+              [
+                "1",
+                "1",
+                "3"
+              ],
+              [
+                "2",
+                "9",
+                "3"
+              ],
+              [
+                "5",
+                "5",
+                "3"
+              ],
+              [
+                "2",
+                "4",
+                "4"
+              ],
+              [
+                "5",
+                "3",
+                "4"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT order_id, product_id, dense_rank() OVER (ORDER BY quantity DESC) AS position FROM order_items WHERE order_id IN (1, 2, 5) ORDER BY position, order_id, product_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "7",
+                "1"
+              ],
+              [
+                "5",
+                "8",
+                "2"
+              ],
+              [
+                "1",
+                "1",
+                "3"
+              ],
+              [
+                "2",
+                "9",
+                "3"
+              ],
+              [
+                "5",
+                "5",
+                "3"
+              ],
+              [
+                "2",
+                "4",
+                "4"
+              ],
+              [
+                "5",
+                "3",
+                "4"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.window-functions.partition-aggregate",
+      "categoryId": "m12.window-functions",
+      "order": 4,
+      "title": {
+        "en": "Aggregate per partition",
+        "pt-BR": "Agregado por partição",
+        "es": "Agregado por partición"
+      },
+      "intent": {
+        "en": "Show a group aggregate on every row with PARTITION BY, without collapsing rows.",
+        "pt-BR": "Mostrar um agregado do grupo em cada linha com PARTITION BY, sem colapsar as linhas.",
+        "es": "Mostrar un agregado del grupo en cada fila con PARTITION BY, sin colapsar las filas."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.window-basics"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "MAX(column_a) OVER (PARTITION BY column_b)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT sku, unit_price_cents, max(unit_price_cents) OVER (PARTITION BY category_id) FROM products WHERE category_id IN (1, 4) ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001",
+                "1290",
+                "2190"
+              ],
+              [
+                "CAB-002",
+                "1690",
+                "2190"
+              ],
+              [
+                "CAB-003",
+                "2190",
+                "2190"
+              ],
+              [
+                "STO-001",
+                "1990",
+                "1990"
+              ],
+              [
+                "STO-002",
+                "690",
+                "1990"
+              ],
+              [
+                "STO-003",
+                "540",
+                "1990"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT sku, unit_price_cents, max(unit_price_cents) OVER (PARTITION BY category_id) FROM products WHERE category_id IN (1, 4) ORDER BY sku",
+          "expected": {
+            "rows": [
+              [
+                "CAB-001",
+                "1290",
+                "2190"
+              ],
+              [
+                "CAB-002",
+                "1690",
+                "2190"
+              ],
+              [
+                "CAB-003",
+                "2190",
+                "2190"
+              ],
+              [
+                "STO-001",
+                "1990",
+                "1990"
+              ],
+              [
+                "STO-002",
+                "690",
+                "1990"
+              ],
+              [
+                "STO-003",
+                "540",
+                "1990"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.window-functions.running-total",
+      "categoryId": "m12.window-functions",
+      "order": 5,
+      "title": {
+        "en": "Running total",
+        "pt-BR": "Total acumulado",
+        "es": "Total acumulado"
+      },
+      "intent": {
+        "en": "Accumulate a sum in window order.",
+        "pt-BR": "Acumular uma soma na ordem da janela.",
+        "es": "Acumular una suma en el orden de la ventana."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.running-totals"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SUM(column_a) OVER (ORDER BY column_b)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT movement_id, quantity, sum(quantity) OVER (ORDER BY movement_id) FROM stock_movements WHERE product_id = 1 ORDER BY movement_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "50",
+                "50"
+              ],
+              [
+                "12",
+                "-2",
+                "48"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT movement_id, quantity, sum(quantity) OVER (ORDER BY movement_id) FROM stock_movements WHERE product_id = 1 ORDER BY movement_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "50",
+                "50"
+              ],
+              [
+                "12",
+                "-2",
+                "48"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.window-functions.sliding-frame",
+      "categoryId": "m12.window-functions",
+      "order": 6,
+      "title": {
+        "en": "Sliding window frame",
+        "pt-BR": "Frame deslizante",
+        "es": "Marco deslizante"
+      },
+      "intent": {
+        "en": "Aggregate over a fixed number of neighbouring rows with ROWS BETWEEN.",
+        "pt-BR": "Agregar sobre um número fixo de linhas vizinhas com ROWS BETWEEN.",
+        "es": "Agregar sobre un número fijo de filas vecinas con ROWS BETWEEN."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.running-totals"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SUM(column_a) OVER (ORDER BY column_b ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT movement_id, sum(quantity) OVER (ORDER BY movement_id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM stock_movements WHERE product_id IN (1, 7) ORDER BY movement_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "50"
+              ],
+              [
+                "6",
+                "150"
+              ],
+              [
+                "12",
+                "98"
+              ],
+              [
+                "13",
+                "-7"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT movement_id, sum(quantity) OVER (ORDER BY movement_id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM stock_movements WHERE product_id IN (1, 7) ORDER BY movement_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "50"
+              ],
+              [
+                "6",
+                "150"
+              ],
+              [
+                "12",
+                "98"
+              ],
+              [
+                "13",
+                "-7"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.window-functions.previous-row",
+      "categoryId": "m12.window-functions",
+      "order": 7,
+      "title": {
+        "en": "Previous row value",
+        "pt-BR": "Valor da linha anterior",
+        "es": "Valor de la fila anterior"
+      },
+      "intent": {
+        "en": "Read a value from the previous row in window order with lag.",
+        "pt-BR": "Ler um valor da linha anterior na ordem da janela com lag.",
+        "es": "Leer un valor de la fila anterior en el orden de la ventana con lag."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.lag-lead"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "LAG(column_a) OVER (ORDER BY column_b)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT order_id, ordered_on, lag(ordered_on) OVER (ORDER BY ordered_on) FROM orders WHERE customer_id = 1 ORDER BY ordered_on",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "2026-01-05",
+                "NULL"
+              ],
+              [
+                "3",
+                "2026-01-12",
+                "2026-01-05"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT order_id, ordered_on, lag(ordered_on) OVER (ORDER BY ordered_on) FROM orders WHERE customer_id = 1 ORDER BY ordered_on",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "2026-01-05",
+                "NULL"
+              ],
+              [
+                "3",
+                "2026-01-12",
+                "2026-01-05"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.window-functions.next-row",
+      "categoryId": "m12.window-functions",
+      "order": 8,
+      "title": {
+        "en": "Next row value",
+        "pt-BR": "Valor da próxima linha",
+        "es": "Valor de la fila siguiente"
+      },
+      "intent": {
+        "en": "Read a value from the next row in window order with lead.",
+        "pt-BR": "Ler um valor da próxima linha na ordem da janela com lead.",
+        "es": "Leer un valor de la fila siguiente en el orden de la ventana con lead."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m05.lag-lead"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "LEAD(column_a) OVER (ORDER BY column_b)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT order_id, lead(order_id) OVER (ORDER BY order_id) FROM orders WHERE status = 'shipped' ORDER BY order_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "5"
+              ],
+              [
+                "5",
+                "NULL"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT order_id, lead(order_id) OVER (ORDER BY order_id) FROM orders WHERE status = 'shipped' ORDER BY order_id",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "5"
+              ],
+              [
+                "5",
+                "NULL"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.data-definition.create-table",
+      "categoryId": "m12.data-definition",
+      "order": 1,
+      "title": {
+        "en": "Create a table",
+        "pt-BR": "Criar uma tabela",
+        "es": "Crear una tabla"
+      },
+      "intent": {
+        "en": "Define a table with typed columns and a primary key.",
+        "pt-BR": "Definir uma tabela com colunas tipadas e uma chave primária.",
+        "es": "Definir una tabla con columnas tipadas y una clave primaria."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.create-table"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "CREATE TABLE name (id INTEGER PRIMARY KEY, body VARCHAR(200) NOT NULL)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_notes (note_id INTEGER PRIMARY KEY, body TEXT NOT NULL)",
+            "INSERT INTO ref_notes (note_id, body) VALUES (1, 'first')"
+          ],
+          "example": "SELECT note_id, body FROM ref_notes",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "first"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_notes (note_id INTEGER PRIMARY KEY, body TEXT NOT NULL)",
+            "INSERT INTO ref_notes (note_id, body) VALUES (1, 'first')"
+          ],
+          "example": "SELECT note_id, body FROM ref_notes",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "first"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite applies type affinity and accepts most type names; PostgreSQL enforces the declared types.",
+        "pt-BR": "O SQLite aplica afinidade de tipo e aceita quase qualquer nome de tipo; o PostgreSQL impõe os tipos declarados.",
+        "es": "SQLite aplica afinidad de tipo y acepta casi cualquier nombre de tipo; PostgreSQL impone los tipos declarados."
+      }
+    },
+    {
+      "intentId": "m12.data-definition.create-table-if-missing",
+      "categoryId": "m12.data-definition",
+      "order": 2,
+      "title": {
+        "en": "Create a table if missing",
+        "pt-BR": "Criar uma tabela se não existir",
+        "es": "Crear una tabla si no existe"
+      },
+      "intent": {
+        "en": "Skip creation without error when the table already exists; the existing definition is kept as it is.",
+        "pt-BR": "Pular a criação sem erro quando a tabela já existe; a definição existente é mantida como está.",
+        "es": "Omitir la creación sin error cuando la tabla ya existe; la definición existente se mantiene tal cual."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.create-table",
+        "m06.schema-migrations"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE IF NOT EXISTS categories (category_id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE)"
+          ],
+          "example": "SELECT count(*) FROM categories",
+          "expected": {
+            "rows": [
+              [
+                "4"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE IF NOT EXISTS categories (category_id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE)"
+          ],
+          "example": "SELECT count(*) FROM categories",
+          "expected": {
+            "rows": [
+              [
+                "4"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "IF NOT EXISTS checks only the name: a different existing definition is not reported.",
+        "pt-BR": "IF NOT EXISTS confere apenas o nome: uma definição existente diferente não é informada.",
+        "es": "IF NOT EXISTS comprueba solo el nombre: una definición existente diferente no se informa."
+      }
+    },
+    {
+      "intentId": "m12.data-definition.add-column",
+      "categoryId": "m12.data-definition",
+      "order": 3,
+      "title": {
+        "en": "Add a column",
+        "pt-BR": "Adicionar uma coluna",
+        "es": "Añadir una columna"
+      },
+      "intent": {
+        "en": "Add a column to an existing table; existing rows receive the default.",
+        "pt-BR": "Adicionar uma coluna a uma tabela existente; as linhas existentes recebem o valor padrão.",
+        "es": "Añadir una columna a una tabla existente; las filas existentes reciben el valor por defecto."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.alter-table"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "ALTER TABLE name ADD COLUMN label VARCHAR(40) DEFAULT 'unlabeled' NOT NULL"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_bins (bin_id INTEGER PRIMARY KEY)",
+            "INSERT INTO ref_bins (bin_id) VALUES (1)",
+            "ALTER TABLE ref_bins ADD COLUMN label TEXT NOT NULL DEFAULT 'unlabeled'"
+          ],
+          "example": "SELECT bin_id, label FROM ref_bins",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "unlabeled"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_bins (bin_id INTEGER PRIMARY KEY)",
+            "INSERT INTO ref_bins (bin_id) VALUES (1)",
+            "ALTER TABLE ref_bins ADD COLUMN label TEXT NOT NULL DEFAULT 'unlabeled'"
+          ],
+          "example": "SELECT bin_id, label FROM ref_bins",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "unlabeled"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite requires a non-NULL default when adding a NOT NULL column.",
+        "pt-BR": "O SQLite exige um valor padrão não NULL ao adicionar uma coluna NOT NULL.",
+        "es": "SQLite exige un valor por defecto no NULL al añadir una columna NOT NULL."
+      }
+    },
+    {
+      "intentId": "m12.data-definition.rename-column",
+      "categoryId": "m12.data-definition",
+      "order": 4,
+      "title": {
+        "en": "Rename a column",
+        "pt-BR": "Renomear uma coluna",
+        "es": "Renombrar una columna"
+      },
+      "intent": {
+        "en": "Change a column name; queries and views that use the old name must be updated.",
+        "pt-BR": "Mudar o nome de uma coluna; consultas e views que usam o nome antigo precisam ser atualizadas.",
+        "es": "Cambiar el nombre de una columna; las consultas y vistas que usan el nombre antiguo deben actualizarse."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.alter-table"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_bins (bin_id INTEGER PRIMARY KEY, label TEXT)",
+            "INSERT INTO ref_bins (bin_id, label) VALUES (1, 'A')",
+            "ALTER TABLE ref_bins RENAME COLUMN label TO tag"
+          ],
+          "example": "SELECT tag FROM ref_bins",
+          "expected": {
+            "rows": [
+              [
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_bins (bin_id INTEGER PRIMARY KEY, label TEXT)",
+            "INSERT INTO ref_bins (bin_id, label) VALUES (1, 'A')",
+            "ALTER TABLE ref_bins RENAME COLUMN label TO tag"
+          ],
+          "example": "SELECT tag FROM ref_bins",
+          "expected": {
+            "rows": [
+              [
+                "A"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.data-definition.rename-table",
+      "categoryId": "m12.data-definition",
+      "order": 5,
+      "title": {
+        "en": "Rename a table",
+        "pt-BR": "Renomear uma tabela",
+        "es": "Renombrar una tabla"
+      },
+      "intent": {
+        "en": "Change a table name while keeping its rows.",
+        "pt-BR": "Mudar o nome de uma tabela mantendo as suas linhas.",
+        "es": "Cambiar el nombre de una tabla conservando sus filas."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.alter-table"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_bins (bin_id INTEGER PRIMARY KEY)",
+            "INSERT INTO ref_bins (bin_id) VALUES (1)",
+            "ALTER TABLE ref_bins RENAME TO ref_boxes"
+          ],
+          "example": "SELECT count(*) FROM ref_boxes",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_bins (bin_id INTEGER PRIMARY KEY)",
+            "INSERT INTO ref_bins (bin_id) VALUES (1)",
+            "ALTER TABLE ref_bins RENAME TO ref_boxes"
+          ],
+          "example": "SELECT count(*) FROM ref_boxes",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.data-definition.drop-column",
+      "categoryId": "m12.data-definition",
+      "order": 6,
+      "title": {
+        "en": "Drop a column",
+        "pt-BR": "Remover uma coluna",
+        "es": "Eliminar una columna"
+      },
+      "intent": {
+        "en": "Remove a column and its data from a table.",
+        "pt-BR": "Remover uma coluna e os seus dados de uma tabela.",
+        "es": "Eliminar una columna y sus datos de una tabla."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.alter-table",
+        "m06.dropping-safely"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "ALTER TABLE name DROP COLUMN legacy RESTRICT"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_bins (bin_id INTEGER PRIMARY KEY, legacy TEXT, label TEXT)",
+            "INSERT INTO ref_bins (bin_id, legacy, label) VALUES (1, 'old', 'A')",
+            "ALTER TABLE ref_bins DROP COLUMN legacy"
+          ],
+          "example": "SELECT * FROM ref_bins",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_bins (bin_id INTEGER PRIMARY KEY, legacy TEXT, label TEXT)",
+            "INSERT INTO ref_bins (bin_id, legacy, label) VALUES (1, 'old', 'A')",
+            "ALTER TABLE ref_bins DROP COLUMN legacy"
+          ],
+          "example": "SELECT * FROM ref_bins",
+          "expected": {
+            "rows": [
+              [
+                "1",
+                "A"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite supports DROP COLUMN since 3.35 and refuses it for columns used by keys, indexes or constraints.",
+        "pt-BR": "O SQLite suporta DROP COLUMN desde a 3.35 e o recusa para colunas usadas por chaves, índices ou restrições.",
+        "es": "SQLite admite DROP COLUMN desde la 3.35 y lo rechaza para columnas usadas por claves, índices o restricciones."
+      }
+    },
+    {
+      "intentId": "m12.data-definition.drop-table-if-exists",
+      "categoryId": "m12.data-definition",
+      "order": 7,
+      "title": {
+        "en": "Drop a table if it exists",
+        "pt-BR": "Remover uma tabela se existir",
+        "es": "Eliminar una tabla si existe"
+      },
+      "intent": {
+        "en": "Remove a table without an error when it is already gone; this deletes its data.",
+        "pt-BR": "Remover uma tabela sem erro quando ela já não existe; isso apaga os seus dados.",
+        "es": "Eliminar una tabla sin error cuando ya no existe; esto borra sus datos."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.dropping-safely"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_tmp (x INTEGER)",
+            "DROP TABLE IF EXISTS ref_tmp",
+            "DROP TABLE IF EXISTS ref_tmp"
+          ],
+          "example": "SELECT count(*) FROM sqlite_schema WHERE name = 'ref_tmp'",
+          "expected": {
+            "rows": [
+              [
+                "0"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_tmp (x INTEGER)",
+            "DROP TABLE IF EXISTS ref_tmp",
+            "DROP TABLE IF EXISTS ref_tmp"
+          ],
+          "example": "SELECT to_regclass('ref_tmp') IS NULL",
+          "expected": {
+            "rows": [
+              [
+                "t"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "The check differs: SQLite lists objects in sqlite_schema, PostgreSQL resolves names with to_regclass.",
+        "pt-BR": "A verificação difere: o SQLite lista objetos em sqlite_schema e o PostgreSQL resolve nomes com to_regclass.",
+        "es": "La comprobación difiere: SQLite lista objetos en sqlite_schema y PostgreSQL resuelve nombres con to_regclass."
+      }
+    },
+    {
+      "intentId": "m12.data-definition.create-view",
+      "categoryId": "m12.data-definition",
+      "order": 8,
+      "title": {
+        "en": "Create a view",
+        "pt-BR": "Criar uma view",
+        "es": "Crear una vista"
+      },
+      "intent": {
+        "en": "Save a query under a name and select from it like a table.",
+        "pt-BR": "Salvar uma consulta com um nome e consultá-la como uma tabela.",
+        "es": "Guardar una consulta con un nombre y consultarla como una tabla."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.views"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "CREATE VIEW name AS SELECT ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE VIEW ref_active_products AS SELECT sku FROM products WHERE active = 1"
+          ],
+          "example": "SELECT count(*) FROM ref_active_products",
+          "expected": {
+            "rows": [
+              [
+                "11"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE VIEW ref_active_products AS SELECT sku FROM products WHERE active = 1"
+          ],
+          "example": "SELECT count(*) FROM ref_active_products",
+          "expected": {
+            "rows": [
+              [
+                "11"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.data-definition.drop-view",
+      "categoryId": "m12.data-definition",
+      "order": 9,
+      "title": {
+        "en": "Drop a view",
+        "pt-BR": "Remover uma view",
+        "es": "Eliminar una vista"
+      },
+      "intent": {
+        "en": "Remove a view; the underlying tables and rows are not touched.",
+        "pt-BR": "Remover uma view; as tabelas e linhas subjacentes não são alteradas.",
+        "es": "Eliminar una vista; las tablas y filas subyacentes no se modifican."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.views",
+        "m06.dropping-safely"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "DROP VIEW name RESTRICT"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE VIEW ref_view AS SELECT sku FROM products",
+            "DROP VIEW ref_view"
+          ],
+          "example": "SELECT * FROM ref_view",
+          "expected": {
+            "error": "no such table: ref_view"
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE VIEW ref_view AS SELECT sku FROM products",
+            "DROP VIEW ref_view"
+          ],
+          "example": "SELECT * FROM ref_view",
+          "expected": {
+            "error": "relation \"ref_view\" does not exist"
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.data-definition.generated-column",
+      "categoryId": "m12.data-definition",
+      "order": 10,
+      "title": {
+        "en": "Generated column",
+        "pt-BR": "Coluna gerada",
+        "es": "Columna generada"
+      },
+      "intent": {
+        "en": "Derive a column from other columns of the same row; it cannot be written directly.",
+        "pt-BR": "Derivar uma coluna de outras colunas da mesma linha; ela não pode ser escrita diretamente.",
+        "es": "Derivar una columna de otras columnas de la misma fila; no se puede escribir directamente."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m06.generated-columns"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "total INTEGER GENERATED ALWAYS AS (qty * price)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_lines (qty INTEGER NOT NULL, price INTEGER NOT NULL, total INTEGER GENERATED ALWAYS AS (qty * price) STORED)",
+            "INSERT INTO ref_lines (qty, price) VALUES (3, 250)"
+          ],
+          "example": "SELECT total FROM ref_lines",
+          "expected": {
+            "rows": [
+              [
+                "750"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_lines (qty INTEGER NOT NULL, price INTEGER NOT NULL, total INTEGER GENERATED ALWAYS AS (qty * price) STORED)",
+            "INSERT INTO ref_lines (qty, price) VALUES (3, 250)"
+          ],
+          "example": "SELECT total FROM ref_lines",
+          "expected": {
+            "rows": [
+              [
+                "750"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite supports generated columns since 3.31, VIRTUAL by default. PostgreSQL 16 requires STORED, so the example uses STORED on both.",
+        "pt-BR": "O SQLite suporta colunas geradas desde a 3.31, VIRTUAL por padrão. O PostgreSQL 16 exige STORED, por isso o exemplo usa STORED nos dois.",
+        "es": "SQLite admite columnas generadas desde la 3.31, VIRTUAL por defecto. PostgreSQL 16 exige STORED, por eso el ejemplo usa STORED en ambos."
+      }
+    },
+    {
+      "intentId": "m12.constraints.primary-key",
+      "categoryId": "m12.constraints",
+      "order": 1,
+      "title": {
+        "en": "Primary key",
+        "pt-BR": "Chave primária",
+        "es": "Clave primaria"
+      },
+      "intent": {
+        "en": "Identify each row uniquely; a duplicate key is rejected.",
+        "pt-BR": "Identificar cada linha de forma única; uma chave duplicada é rejeitada.",
+        "es": "Identificar cada fila de forma única; una clave duplicada se rechaza."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m01.primary-keys",
+        "m06.key-constraints"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "id INTEGER PRIMARY KEY"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "INSERT INTO categories (category_id, name) VALUES (1, 'Duplicate')",
+          "expected": {
+            "error": "UNIQUE constraint failed: categories.category_id"
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "INSERT INTO categories (category_id, name) VALUES (1, 'Duplicate')",
+          "expected": {
+            "error": "duplicate key value violates unique constraint"
+          }
+        }
+      ],
+      "note": {
+        "en": "In SQLite, a primary key column other than INTEGER PRIMARY KEY accepts NULL unless it is also declared NOT NULL.",
+        "pt-BR": "No SQLite, uma coluna de chave primária que não seja INTEGER PRIMARY KEY aceita NULL, a menos que também seja declarada NOT NULL.",
+        "es": "En SQLite, una columna de clave primaria que no sea INTEGER PRIMARY KEY acepta NULL, salvo que también se declare NOT NULL."
+      }
+    },
+    {
+      "intentId": "m12.constraints.foreign-key",
+      "categoryId": "m12.constraints",
+      "order": 2,
+      "title": {
+        "en": "Foreign key",
+        "pt-BR": "Chave estrangeira",
+        "es": "Clave foránea"
+      },
+      "intent": {
+        "en": "Require a referenced row to exist; an orphan reference is rejected.",
+        "pt-BR": "Exigir que a linha referenciada exista; uma referência órfã é rejeitada.",
+        "es": "Exigir que la fila referenciada exista; una referencia huérfana se rechaza."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m01.foreign-keys",
+        "m06.key-constraints"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "category_id INTEGER REFERENCES categories (category_id)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "INSERT INTO products (product_id, sku, name, category_id, supplier_id, unit_price_cents) VALUES (99, 'BAD-001', 'Orphan', 99, 1, 100)",
+          "expected": {
+            "error": "FOREIGN KEY constraint failed"
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "INSERT INTO products (product_id, sku, name, category_id, supplier_id, unit_price_cents) VALUES (99, 'BAD-001', 'Orphan', 99, 1, 100)",
+          "expected": {
+            "error": "violates foreign key constraint"
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite enforces foreign keys only after PRAGMA foreign_keys = ON on each connection; the checks here turn it on.",
+        "pt-BR": "O SQLite só aplica chaves estrangeiras depois de PRAGMA foreign_keys = ON em cada conexão; as verificações aqui ativam essa opção.",
+        "es": "SQLite solo aplica claves foráneas después de PRAGMA foreign_keys = ON en cada conexión; las comprobaciones aquí activan esa opción."
+      }
+    },
+    {
+      "intentId": "m12.constraints.unique",
+      "categoryId": "m12.constraints",
+      "order": 3,
+      "title": {
+        "en": "Unique constraint",
+        "pt-BR": "Restrição UNIQUE",
+        "es": "Restricción UNIQUE"
+      },
+      "intent": {
+        "en": "Reject a second row with the same value in a unique column.",
+        "pt-BR": "Rejeitar uma segunda linha com o mesmo valor numa coluna única.",
+        "es": "Rechazar una segunda fila con el mismo valor en una columna única."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m06.unique-and-check"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "email VARCHAR(200) NOT NULL UNIQUE"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "INSERT INTO customers (customer_id, name, email) VALUES (9, 'Copy', 'ana@example.com')",
+          "expected": {
+            "error": "UNIQUE constraint failed: customers.email"
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "INSERT INTO customers (customer_id, name, email) VALUES (9, 'Copy', 'ana@example.com')",
+          "expected": {
+            "error": "duplicate key value violates unique constraint"
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.constraints.check",
+      "categoryId": "m12.constraints",
+      "order": 4,
+      "title": {
+        "en": "Check constraint",
+        "pt-BR": "Restrição CHECK",
+        "es": "Restricción CHECK"
+      },
+      "intent": {
+        "en": "Reject a row for which a condition is false.",
+        "pt-BR": "Rejeitar uma linha para a qual uma condição é falsa.",
+        "es": "Rechazar una fila para la que una condición es falsa."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m06.unique-and-check"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "price INTEGER CHECK (price >= 0)"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "UPDATE products SET unit_price_cents = -1 WHERE product_id = 1",
+          "expected": {
+            "error": "CHECK constraint failed"
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "UPDATE products SET unit_price_cents = -1 WHERE product_id = 1",
+          "expected": {
+            "error": "violates check constraint"
+          }
+        }
+      ],
+      "note": {
+        "en": "A CHECK whose condition evaluates to NULL passes on both engines.",
+        "pt-BR": "Um CHECK cuja condição resulta em NULL passa nos dois motores.",
+        "es": "Un CHECK cuya condición resulta en NULL pasa en ambos motores."
+      }
+    },
+    {
+      "intentId": "m12.constraints.not-null",
+      "categoryId": "m12.constraints",
+      "order": 5,
+      "title": {
+        "en": "Not null",
+        "pt-BR": "NOT NULL",
+        "es": "NOT NULL"
+      },
+      "intent": {
+        "en": "Reject a missing value in a required column.",
+        "pt-BR": "Rejeitar um valor ausente numa coluna obrigatória.",
+        "es": "Rechazar un valor ausente en una columna obligatoria."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m06.not-null-default"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "name VARCHAR(100) NOT NULL"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "INSERT INTO categories (category_id, name) VALUES (9, NULL)",
+          "expected": {
+            "error": "NOT NULL constraint failed: categories.name"
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "INSERT INTO categories (category_id, name) VALUES (9, NULL)",
+          "expected": {
+            "error": "violates not-null constraint"
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.constraints.default-value",
+      "categoryId": "m12.constraints",
+      "order": 6,
+      "title": {
+        "en": "Default value",
+        "pt-BR": "Valor padrão",
+        "es": "Valor por defecto"
+      },
+      "intent": {
+        "en": "Fill an omitted column with its declared default.",
+        "pt-BR": "Preencher uma coluna omitida com o seu valor padrão declarado.",
+        "es": "Rellenar una columna omitida con su valor por defecto declarado."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m06.not-null-default"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "active INTEGER DEFAULT 1 NOT NULL"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "INSERT INTO products (product_id, sku, name, category_id, supplier_id, unit_price_cents) VALUES (13, 'STO-004', 'Bin lid', 4, 1, 390)"
+          ],
+          "example": "SELECT active FROM products WHERE product_id = 13",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "INSERT INTO products (product_id, sku, name, category_id, supplier_id, unit_price_cents) VALUES (13, 'STO-004', 'Bin lid', 4, 1, 390)"
+          ],
+          "example": "SELECT active FROM products WHERE product_id = 13",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.modification-transactions.insert-values",
+      "categoryId": "m12.modification-transactions",
+      "order": 1,
+      "title": {
+        "en": "Insert rows",
+        "pt-BR": "Inserir linhas",
+        "es": "Insertar filas"
+      },
+      "intent": {
+        "en": "Add rows with explicit columns and values.",
+        "pt-BR": "Adicionar linhas com colunas e valores explícitos.",
+        "es": "Añadir filas con columnas y valores explícitos."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m07.insert"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "INSERT INTO name (column_a, column_b) VALUES (1, 'x')"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "INSERT INTO warehouses (warehouse_id, code, name) VALUES (3, 'WH-E', 'East Hub')"
+          ],
+          "example": "SELECT count(*) FROM warehouses",
+          "expected": {
+            "rows": [
+              [
+                "3"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "INSERT INTO warehouses (warehouse_id, code, name) VALUES (3, 'WH-E', 'East Hub')"
+          ],
+          "example": "SELECT count(*) FROM warehouses",
+          "expected": {
+            "rows": [
+              [
+                "3"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.modification-transactions.insert-select",
+      "categoryId": "m12.modification-transactions",
+      "order": 2,
+      "title": {
+        "en": "Insert from a query",
+        "pt-BR": "Inserir a partir de uma consulta",
+        "es": "Insertar desde una consulta"
+      },
+      "intent": {
+        "en": "Copy the rows returned by a query into a table.",
+        "pt-BR": "Copiar para uma tabela as linhas retornadas por uma consulta.",
+        "es": "Copiar en una tabla las filas devueltas por una consulta."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m07.insert"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "INSERT INTO target (column_a) SELECT column_a FROM source WHERE ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_archive (order_id INTEGER PRIMARY KEY, status TEXT NOT NULL)",
+            "INSERT INTO ref_archive (order_id, status) SELECT order_id, status FROM orders WHERE status = 'cancelled'"
+          ],
+          "example": "SELECT order_id, status FROM ref_archive",
+          "expected": {
+            "rows": [
+              [
+                "4",
+                "cancelled"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE TABLE ref_archive (order_id INTEGER PRIMARY KEY, status TEXT NOT NULL)",
+            "INSERT INTO ref_archive (order_id, status) SELECT order_id, status FROM orders WHERE status = 'cancelled'"
+          ],
+          "example": "SELECT order_id, status FROM ref_archive",
+          "expected": {
+            "rows": [
+              [
+                "4",
+                "cancelled"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.modification-transactions.update-rows",
+      "categoryId": "m12.modification-transactions",
+      "order": 3,
+      "title": {
+        "en": "Update rows",
+        "pt-BR": "Atualizar linhas",
+        "es": "Actualizar filas"
+      },
+      "intent": {
+        "en": "Change column values in the rows that match WHERE; without WHERE, every row changes.",
+        "pt-BR": "Mudar valores de colunas nas linhas que atendem ao WHERE; sem WHERE, todas as linhas mudam.",
+        "es": "Cambiar valores de columnas en las filas que cumplen el WHERE; sin WHERE, cambian todas las filas."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m07.update"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "UPDATE name SET column_a = column_a + 100 WHERE ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "UPDATE products SET unit_price_cents = unit_price_cents + 100 WHERE category_id = 4"
+          ],
+          "example": "SELECT sum(unit_price_cents) FROM products WHERE category_id = 4",
+          "expected": {
+            "rows": [
+              [
+                "3520"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "UPDATE products SET unit_price_cents = unit_price_cents + 100 WHERE category_id = 4"
+          ],
+          "example": "SELECT sum(unit_price_cents) FROM products WHERE category_id = 4",
+          "expected": {
+            "rows": [
+              [
+                "3520"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.modification-transactions.delete-rows",
+      "categoryId": "m12.modification-transactions",
+      "order": 4,
+      "title": {
+        "en": "Delete rows",
+        "pt-BR": "Excluir linhas",
+        "es": "Eliminar filas"
+      },
+      "intent": {
+        "en": "Remove the rows that match WHERE; check the condition with a SELECT first.",
+        "pt-BR": "Remover as linhas que atendem ao WHERE; confira a condição com um SELECT antes.",
+        "es": "Eliminar las filas que cumplen el WHERE; compruebe la condición con un SELECT antes."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m07.delete"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "DELETE FROM name WHERE ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "DELETE FROM stock_movements WHERE reason = 'adjustment'"
+          ],
+          "example": "SELECT count(*) FROM stock_movements",
+          "expected": {
+            "rows": [
+              [
+                "19"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "DELETE FROM stock_movements WHERE reason = 'adjustment'"
+          ],
+          "example": "SELECT count(*) FROM stock_movements",
+          "expected": {
+            "rows": [
+              [
+                "19"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.modification-transactions.upsert",
+      "categoryId": "m12.modification-transactions",
+      "order": 5,
+      "title": {
+        "en": "Insert or update",
+        "pt-BR": "Inserir ou atualizar",
+        "es": "Insertar o actualizar"
+      },
+      "intent": {
+        "en": "Insert a row or update the existing one when the key conflicts.",
+        "pt-BR": "Inserir uma linha ou atualizar a existente quando a chave entra em conflito.",
+        "es": "Insertar una fila o actualizar la existente cuando la clave entra en conflicto."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m07.upsert"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "MERGE INTO target USING source ON ... WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ..."
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "INSERT INTO categories (category_id, name) VALUES (4, 'Bins') ON CONFLICT (category_id) DO UPDATE SET name = excluded.name"
+          ],
+          "example": "SELECT name FROM categories WHERE category_id = 4",
+          "expected": {
+            "rows": [
+              [
+                "Bins"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "INSERT INTO categories (category_id, name) VALUES (4, 'Bins') ON CONFLICT (category_id) DO UPDATE SET name = excluded.name"
+          ],
+          "example": "SELECT name FROM categories WHERE category_id = 4",
+          "expected": {
+            "rows": [
+              [
+                "Bins"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "INSERT ... ON CONFLICT is an extension shared by both engines. The standard MERGE exists in PostgreSQL since 15 and is not available in SQLite.",
+        "pt-BR": "INSERT ... ON CONFLICT é uma extensão comum aos dois motores. O MERGE padrão existe no PostgreSQL desde a 15 e não está disponível no SQLite.",
+        "es": "INSERT ... ON CONFLICT es una extensión común a ambos motores. El MERGE estándar existe en PostgreSQL desde la 15 y no está disponible en SQLite."
+      }
+    },
+    {
+      "intentId": "m12.modification-transactions.returning",
+      "categoryId": "m12.modification-transactions",
+      "order": 6,
+      "title": {
+        "en": "Return changed rows",
+        "pt-BR": "Retornar as linhas alteradas",
+        "es": "Devolver las filas modificadas"
+      },
+      "intent": {
+        "en": "Get the inserted, updated or deleted rows back with RETURNING.",
+        "pt-BR": "Receber de volta as linhas inseridas, atualizadas ou excluídas com RETURNING.",
+        "es": "Recibir de vuelta las filas insertadas, actualizadas o eliminadas con RETURNING."
+      },
+      "effect": "write",
+      "sourceIds": [
+        "m07.returning"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "INSERT INTO warehouses (warehouse_id, code, name) VALUES (3, 'WH-E', 'East Hub') RETURNING warehouse_id, code",
+          "expected": {
+            "rows": [
+              [
+                "3",
+                "WH-E"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "INSERT INTO warehouses (warehouse_id, code, name) VALUES (3, 'WH-E', 'East Hub') RETURNING warehouse_id, code",
+          "expected": {
+            "rows": [
+              [
+                "3",
+                "WH-E"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "RETURNING is an extension; SQLite supports it since 3.35.",
+        "pt-BR": "RETURNING é uma extensão; o SQLite a suporta desde a 3.35.",
+        "es": "RETURNING es una extensión; SQLite la admite desde la 3.35."
+      }
+    },
+    {
+      "intentId": "m12.modification-transactions.commit-transaction",
+      "categoryId": "m12.modification-transactions",
+      "order": 7,
+      "title": {
+        "en": "Commit a transaction",
+        "pt-BR": "Confirmar uma transação",
+        "es": "Confirmar una transacción"
+      },
+      "intent": {
+        "en": "Group statements so that they take effect together when COMMIT succeeds.",
+        "pt-BR": "Agrupar comandos para que tenham efeito juntos quando o COMMIT for bem-sucedido.",
+        "es": "Agrupar sentencias para que surtan efecto juntas cuando el COMMIT tiene éxito."
+      },
+      "effect": "transaction",
+      "sourceIds": [
+        "m07.transactions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "START TRANSACTION; ...; COMMIT"
+        },
+        {
+          "engine": "sqlite",
+          "status": "documentary",
+          "example": "BEGIN; UPDATE products SET active = 0 WHERE product_id = 6; COMMIT;",
+          "evidence": "m07.transactions"
+        },
+        {
+          "engine": "postgresql",
+          "status": "documentary",
+          "example": "BEGIN; UPDATE products SET active = 0 WHERE product_id = 6; COMMIT;",
+          "evidence": "m07.transactions"
+        }
+      ],
+      "note": {
+        "en": "The reference checks run inside their own transaction, so transaction control is covered by the M07 session checks.",
+        "pt-BR": "As verificações da referência rodam dentro da própria transação, então o controle de transações é coberto pelas verificações de sessão do M07.",
+        "es": "Las comprobaciones de la referencia se ejecutan dentro de su propia transacción, así que el control de transacciones lo cubren las comprobaciones de sesión del M07."
+      }
+    },
+    {
+      "intentId": "m12.modification-transactions.rollback-transaction",
+      "categoryId": "m12.modification-transactions",
+      "order": 8,
+      "title": {
+        "en": "Roll back a transaction",
+        "pt-BR": "Desfazer uma transação",
+        "es": "Deshacer una transacción"
+      },
+      "intent": {
+        "en": "Discard every change made since BEGIN.",
+        "pt-BR": "Descartar todas as alterações feitas desde o BEGIN.",
+        "es": "Descartar todos los cambios hechos desde el BEGIN."
+      },
+      "effect": "transaction",
+      "sourceIds": [
+        "m07.transactions"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "START TRANSACTION; ...; ROLLBACK"
+        },
+        {
+          "engine": "sqlite",
+          "status": "documentary",
+          "example": "BEGIN; DELETE FROM order_items WHERE order_id = 6; ROLLBACK;",
+          "evidence": "m07.transactions"
+        },
+        {
+          "engine": "postgresql",
+          "status": "documentary",
+          "example": "BEGIN; DELETE FROM order_items WHERE order_id = 6; ROLLBACK;",
+          "evidence": "m07.transactions"
+        }
+      ]
+    },
+    {
+      "intentId": "m12.modification-transactions.savepoint",
+      "categoryId": "m12.modification-transactions",
+      "order": 9,
+      "title": {
+        "en": "Savepoint",
+        "pt-BR": "Savepoint",
+        "es": "Savepoint"
+      },
+      "intent": {
+        "en": "Undo part of a transaction by rolling back to a named savepoint.",
+        "pt-BR": "Desfazer parte de uma transação voltando a um savepoint nomeado.",
+        "es": "Deshacer parte de una transacción volviendo a un savepoint con nombre."
+      },
+      "effect": "transaction",
+      "sourceIds": [
+        "m07.savepoints"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SAVEPOINT name; ...; ROLLBACK TO SAVEPOINT name"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "SAVEPOINT ref_step",
+            "UPDATE products SET active = 0 WHERE product_id = 1",
+            "ROLLBACK TO SAVEPOINT ref_step",
+            "RELEASE SAVEPOINT ref_step"
+          ],
+          "example": "SELECT active FROM products WHERE product_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "SAVEPOINT ref_step",
+            "UPDATE products SET active = 0 WHERE product_id = 1",
+            "ROLLBACK TO SAVEPOINT ref_step",
+            "RELEASE SAVEPOINT ref_step"
+          ],
+          "example": "SELECT active FROM products WHERE product_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.modification-transactions.isolation-level",
+      "categoryId": "m12.modification-transactions",
+      "order": 10,
+      "title": {
+        "en": "Choose an isolation level",
+        "pt-BR": "Escolher um nível de isolamento",
+        "es": "Elegir un nivel de aislamiento"
+      },
+      "intent": {
+        "en": "Select how much a transaction sees of concurrent changes.",
+        "pt-BR": "Escolher o quanto uma transação enxerga de alterações concorrentes.",
+        "es": "Elegir cuánto ve una transacción de los cambios concurrentes."
+      },
+      "effect": "transaction",
+      "sourceIds": [
+        "m07.isolation-levels",
+        "m07.locking-concurrency"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"
+        },
+        {
+          "engine": "sqlite",
+          "status": "unsupported"
+        },
+        {
+          "engine": "postgresql",
+          "status": "documentary",
+          "example": "BEGIN ISOLATION LEVEL REPEATABLE READ; SELECT count(*) FROM orders; COMMIT;",
+          "evidence": "m07.isolation-levels"
+        }
+      ],
+      "note": {
+        "en": "SQLite has no isolation level setting: transactions are serializable, and BEGIN IMMEDIATE takes the write lock early. PostgreSQL defaults to READ COMMITTED.",
+        "pt-BR": "O SQLite não tem configuração de nível de isolamento: as transações são serializáveis, e BEGIN IMMEDIATE obtém o bloqueio de escrita antes. O PostgreSQL usa READ COMMITTED por padrão.",
+        "es": "SQLite no tiene configuración de nivel de aislamiento: las transacciones son serializables, y BEGIN IMMEDIATE obtiene antes el bloqueo de escritura. PostgreSQL usa READ COMMITTED por defecto."
+      }
+    },
+    {
+      "intentId": "m12.indexes-performance.create-index",
+      "categoryId": "m12.indexes-performance",
+      "order": 1,
+      "title": {
+        "en": "Create an index",
+        "pt-BR": "Criar um índice",
+        "es": "Crear un índice"
+      },
+      "intent": {
+        "en": "Speed up lookups on a column; results stay the same, only the access path changes.",
+        "pt-BR": "Acelerar buscas numa coluna; os resultados continuam iguais, só o caminho de acesso muda.",
+        "es": "Acelerar búsquedas en una columna; los resultados siguen iguales, solo cambia el camino de acceso."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m09.btree-indexes"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE INDEX ref_idx_orders_customer ON orders (customer_id)"
+          ],
+          "example": "SELECT count(*) FROM orders WHERE customer_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "2"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE INDEX ref_idx_orders_customer ON orders (customer_id)"
+          ],
+          "example": "SELECT count(*) FROM orders WHERE customer_id = 1",
+          "expected": {
+            "rows": [
+              [
+                "2"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "The SQL standard does not define indexes; both engines use CREATE INDEX. Plans are checked in M09, not here.",
+        "pt-BR": "O padrão SQL não define índices; os dois motores usam CREATE INDEX. Os planos são verificados no M09, não aqui.",
+        "es": "El estándar SQL no define índices; ambos motores usan CREATE INDEX. Los planes se comprueban en el M09, no aquí."
+      }
+    },
+    {
+      "intentId": "m12.indexes-performance.unique-index",
+      "categoryId": "m12.indexes-performance",
+      "order": 2,
+      "title": {
+        "en": "Unique index",
+        "pt-BR": "Índice único",
+        "es": "Índice único"
+      },
+      "intent": {
+        "en": "Index a column and reject duplicate values at the same time.",
+        "pt-BR": "Indexar uma coluna e rejeitar valores duplicados ao mesmo tempo.",
+        "es": "Indexar una columna y rechazar valores duplicados al mismo tiempo."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m09.btree-indexes",
+        "m06.unique-and-check"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE UNIQUE INDEX ref_idx_warehouse_name ON warehouses (name)"
+          ],
+          "example": "INSERT INTO warehouses (warehouse_id, code, name) VALUES (3, 'WH-X', 'North Hub')",
+          "expected": {
+            "error": "UNIQUE constraint failed: warehouses.name"
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE UNIQUE INDEX ref_idx_warehouse_name ON warehouses (name)"
+          ],
+          "example": "INSERT INTO warehouses (warehouse_id, code, name) VALUES (3, 'WH-X', 'North Hub')",
+          "expected": {
+            "error": "duplicate key value violates unique constraint"
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.indexes-performance.composite-index",
+      "categoryId": "m12.indexes-performance",
+      "order": 3,
+      "title": {
+        "en": "Composite index",
+        "pt-BR": "Índice composto",
+        "es": "Índice compuesto"
+      },
+      "intent": {
+        "en": "Index several columns in a chosen order; the leading column matters most.",
+        "pt-BR": "Indexar várias colunas numa ordem escolhida; a primeira coluna é a mais importante.",
+        "es": "Indexar varias columnas en un orden elegido; la primera columna es la más importante."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m09.composite-indexes"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE INDEX ref_idx_movements_product_day ON stock_movements (product_id, moved_on)"
+          ],
+          "example": "SELECT count(*) FROM stock_movements WHERE product_id = 1 AND moved_on >= '2026-01-03'",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE INDEX ref_idx_movements_product_day ON stock_movements (product_id, moved_on)"
+          ],
+          "example": "SELECT count(*) FROM stock_movements WHERE product_id = 1 AND moved_on >= '2026-01-03'",
+          "expected": {
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "intentId": "m12.indexes-performance.partial-index",
+      "categoryId": "m12.indexes-performance",
+      "order": 4,
+      "title": {
+        "en": "Partial index",
+        "pt-BR": "Índice parcial",
+        "es": "Índice parcial"
+      },
+      "intent": {
+        "en": "Index only the rows that match a WHERE condition.",
+        "pt-BR": "Indexar apenas as linhas que atendem a uma condição WHERE.",
+        "es": "Indexar solo las filas que cumplen una condición WHERE."
+      },
+      "effect": "schema",
+      "sourceIds": [
+        "m09.index-friendly-predicates"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "setup": [
+            "CREATE INDEX ref_idx_pending_orders ON orders (ordered_on) WHERE status = 'pending'"
+          ],
+          "example": "SELECT order_id FROM orders WHERE status = 'pending' ORDER BY ordered_on",
+          "expected": {
+            "rows": [
+              [
+                "3"
+              ],
+              [
+                "6"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "CREATE INDEX ref_idx_pending_orders ON orders (ordered_on) WHERE status = 'pending'"
+          ],
+          "example": "SELECT order_id FROM orders WHERE status = 'pending' ORDER BY ordered_on",
+          "expected": {
+            "rows": [
+              [
+                "3"
+              ],
+              [
+                "6"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "A query can use a partial index only when its WHERE implies the index condition.",
+        "pt-BR": "Uma consulta só pode usar um índice parcial quando o seu WHERE implica a condição do índice.",
+        "es": "Una consulta solo puede usar un índice parcial cuando su WHERE implica la condición del índice."
+      }
+    },
+    {
+      "intentId": "m12.indexes-performance.explain-plan",
+      "categoryId": "m12.indexes-performance",
+      "order": 5,
+      "title": {
+        "en": "Show the query plan",
+        "pt-BR": "Mostrar o plano da consulta",
+        "es": "Mostrar el plan de la consulta"
+      },
+      "intent": {
+        "en": "Ask the engine how it will run a query, without changing data.",
+        "pt-BR": "Perguntar ao motor como ele vai executar uma consulta, sem alterar dados.",
+        "es": "Preguntar al motor cómo va a ejecutar una consulta, sin cambiar datos."
+      },
+      "effect": "plan",
+      "sourceIds": [
+        "m09.execution-plans"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "documentary",
+          "example": "EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 1;",
+          "evidence": "m09.execution-plans"
+        },
+        {
+          "engine": "postgresql",
+          "status": "documentary",
+          "example": "EXPLAIN SELECT * FROM orders WHERE customer_id = 1;",
+          "evidence": "m09.execution-plans"
+        }
+      ],
+      "note": {
+        "en": "Plan text, costs and timings change between versions, so the M09 checks assert only stable fragments. PostgreSQL EXPLAIN ANALYZE runs the query.",
+        "pt-BR": "O texto do plano, os custos e os tempos mudam entre versões, por isso as verificações do M09 conferem apenas trechos estáveis. O EXPLAIN ANALYZE do PostgreSQL executa a consulta.",
+        "es": "El texto del plan, los costes y los tiempos cambian entre versiones, por eso las comprobaciones del M09 verifican solo fragmentos estables. EXPLAIN ANALYZE de PostgreSQL ejecuta la consulta."
+      }
+    },
+    {
+      "intentId": "m12.indexes-performance.update-statistics",
+      "categoryId": "m12.indexes-performance",
+      "order": 6,
+      "title": {
+        "en": "Update planner statistics",
+        "pt-BR": "Atualizar estatísticas do planejador",
+        "es": "Actualizar estadísticas del planificador"
+      },
+      "intent": {
+        "en": "Refresh the statistics the planner uses to choose plans.",
+        "pt-BR": "Atualizar as estatísticas que o planejador usa para escolher planos.",
+        "es": "Actualizar las estadísticas que el planificador usa para elegir planes."
+      },
+      "effect": "plan",
+      "sourceIds": [
+        "m09.statistics-maintenance"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "documentary",
+          "example": "ANALYZE;",
+          "evidence": "m09.statistics-maintenance"
+        },
+        {
+          "engine": "postgresql",
+          "status": "documentary",
+          "example": "ANALYZE products;",
+          "evidence": "m09.statistics-maintenance"
+        }
+      ],
+      "note": {
+        "en": "SQLite stores statistics in sqlite_stat1; PostgreSQL also refreshes them in the background through autovacuum.",
+        "pt-BR": "O SQLite guarda estatísticas em sqlite_stat1; o PostgreSQL também as atualiza em segundo plano pelo autovacuum.",
+        "es": "SQLite guarda estadísticas en sqlite_stat1; PostgreSQL también las actualiza en segundo plano mediante autovacuum."
+      }
+    },
+    {
+      "intentId": "m12.security-administration.create-role",
+      "categoryId": "m12.security-administration",
+      "order": 1,
+      "title": {
+        "en": "Create a role",
+        "pt-BR": "Criar uma role",
+        "es": "Crear un rol"
+      },
+      "intent": {
+        "en": "Create a database role that can own objects or receive privileges.",
+        "pt-BR": "Criar uma role de banco que pode ser dona de objetos ou receber privilégios.",
+        "es": "Crear un rol de base de datos que puede ser dueño de objetos o recibir privilegios."
+      },
+      "effect": "access",
+      "sourceIds": [
+        "m10.roles-privileges"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "CREATE ROLE inventory_reader"
+        },
+        {
+          "engine": "sqlite",
+          "status": "unsupported"
+        },
+        {
+          "engine": "postgresql",
+          "status": "documentary",
+          "example": "CREATE ROLE inventory_reader NOLOGIN;",
+          "evidence": "m10.roles-privileges"
+        }
+      ],
+      "note": {
+        "en": "SQLite has no users or roles: access is controlled by file permissions and the application. The M10 roles session runs on a disposable PostgreSQL server in CI.",
+        "pt-BR": "O SQLite não tem usuários nem roles: o acesso é controlado pelas permissões do arquivo e pela aplicação. A sessão de roles do M10 roda num servidor PostgreSQL descartável na CI.",
+        "es": "SQLite no tiene usuarios ni roles: el acceso se controla con los permisos del archivo y la aplicación. La sesión de roles del M10 se ejecuta en un servidor PostgreSQL desechable en la CI."
+      }
+    },
+    {
+      "intentId": "m12.security-administration.grant-privilege",
+      "categoryId": "m12.security-administration",
+      "order": 2,
+      "title": {
+        "en": "Grant a privilege",
+        "pt-BR": "Conceder um privilégio",
+        "es": "Conceder un privilegio"
+      },
+      "intent": {
+        "en": "Allow a role to perform an action on an object, and nothing more.",
+        "pt-BR": "Permitir que uma role execute uma ação num objeto, e nada além disso.",
+        "es": "Permitir que un rol realice una acción sobre un objeto, y nada más."
+      },
+      "effect": "access",
+      "sourceIds": [
+        "m10.roles-privileges"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "GRANT SELECT ON products TO inventory_reader"
+        },
+        {
+          "engine": "sqlite",
+          "status": "unsupported"
+        },
+        {
+          "engine": "postgresql",
+          "status": "documentary",
+          "example": "GRANT SELECT ON products TO inventory_reader;",
+          "evidence": "m10.roles-privileges"
+        }
+      ],
+      "note": {
+        "en": "SQLite has no GRANT: restrict access with file permissions and a read-only connection. Grant the smallest privilege the application needs.",
+        "pt-BR": "O SQLite não tem GRANT: restrinja o acesso com permissões de arquivo e uma conexão somente leitura. Conceda o menor privilégio de que a aplicação precisa.",
+        "es": "SQLite no tiene GRANT: restrinja el acceso con permisos de archivo y una conexión de solo lectura. Conceda el menor privilegio que la aplicación necesita."
+      }
+    },
+    {
+      "intentId": "m12.security-administration.revoke-privilege",
+      "categoryId": "m12.security-administration",
+      "order": 3,
+      "title": {
+        "en": "Revoke a privilege",
+        "pt-BR": "Revogar um privilégio",
+        "es": "Revocar un privilegio"
+      },
+      "intent": {
+        "en": "Remove a previously granted privilege from a role.",
+        "pt-BR": "Remover de uma role um privilégio concedido antes.",
+        "es": "Quitar a un rol un privilegio concedido antes."
+      },
+      "effect": "access",
+      "sourceIds": [
+        "m10.roles-privileges"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "REVOKE SELECT ON products FROM inventory_reader"
+        },
+        {
+          "engine": "sqlite",
+          "status": "unsupported"
+        },
+        {
+          "engine": "postgresql",
+          "status": "documentary",
+          "example": "REVOKE SELECT ON products FROM inventory_reader;",
+          "evidence": "m10.roles-privileges"
+        }
+      ],
+      "note": {
+        "en": "SQLite has no REVOKE. In PostgreSQL, privileges granted to PUBLIC still apply after revoking them from one role.",
+        "pt-BR": "O SQLite não tem REVOKE. No PostgreSQL, privilégios concedidos a PUBLIC continuam valendo depois de revogados de uma role.",
+        "es": "SQLite no tiene REVOKE. En PostgreSQL, los privilegios concedidos a PUBLIC siguen vigentes después de revocarlos de un rol."
+      }
+    },
+    {
+      "intentId": "m12.security-administration.parameterized-statement",
+      "categoryId": "m12.security-administration",
+      "order": 4,
+      "title": {
+        "en": "Parameterized statement",
+        "pt-BR": "Comando parametrizado",
+        "es": "Sentencia parametrizada"
+      },
+      "intent": {
+        "en": "Send values separately from the SQL text so that input is never parsed as SQL.",
+        "pt-BR": "Enviar os valores separados do texto SQL para que a entrada nunca seja interpretada como SQL.",
+        "es": "Enviar los valores separados del texto SQL para que la entrada nunca se interprete como SQL."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m10.parameterized-queries",
+        "m10.sql-injection"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "documentary",
+          "example": "SELECT sku FROM products WHERE category_id = ?",
+          "evidence": "m10.python-sqlite3"
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "setup": [
+            "PREPARE ref_by_category (integer) AS SELECT sku FROM products WHERE category_id = $1 ORDER BY sku"
+          ],
+          "example": "EXECUTE ref_by_category(4)",
+          "expected": {
+            "rows": [
+              [
+                "STO-001"
+              ],
+              [
+                "STO-002"
+              ],
+              [
+                "STO-003"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "Placeholders depend on the driver: Python sqlite3 uses ?, PostgreSQL uses $1 in PREPARE and drivers such as psycopg use %s. Never build SQL by concatenating input.",
+        "pt-BR": "Os placeholders dependem do driver: o sqlite3 do Python usa ?, o PostgreSQL usa $1 no PREPARE e drivers como o psycopg usam %s. Nunca monte SQL concatenando entradas.",
+        "es": "Los marcadores dependen del driver: sqlite3 de Python usa ?, PostgreSQL usa $1 en PREPARE y drivers como psycopg usan %s. Nunca construya SQL concatenando entradas."
+      }
+    },
+    {
+      "intentId": "m12.security-administration.backup-copy",
+      "categoryId": "m12.security-administration",
+      "order": 5,
+      "title": {
+        "en": "Back up a database",
+        "pt-BR": "Fazer backup de um banco",
+        "es": "Hacer copia de seguridad de una base"
+      },
+      "intent": {
+        "en": "Write a consistent copy of a database to a file you can restore later.",
+        "pt-BR": "Gravar uma cópia consistente de um banco num arquivo que possa ser restaurado depois.",
+        "es": "Escribir una copia consistente de una base en un archivo que pueda restaurarse después."
+      },
+      "effect": "file",
+      "sourceIds": [
+        "m10.backup-restore"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "extension"
+        },
+        {
+          "engine": "sqlite",
+          "status": "documentary",
+          "example": "VACUUM INTO 'inventory-backup.db';",
+          "evidence": "m10.backup-restore"
+        },
+        {
+          "engine": "postgresql",
+          "status": "documentary",
+          "example": "pg_dump --format=custom --file=inventory.dump inventory_practice",
+          "evidence": "none"
+        }
+      ],
+      "note": {
+        "en": "VACUUM INTO is SQL that the M10 checks run on a practice file. pg_dump is a client program, not SQL, and is documented without being executed. Store backups outside the repository.",
+        "pt-BR": "VACUUM INTO é SQL e as verificações do M10 o executam num arquivo de prática. O pg_dump é um programa cliente, não SQL, e é documentado sem ser executado. Guarde backups fora do repositório.",
+        "es": "VACUUM INTO es SQL y las comprobaciones del M10 lo ejecutan sobre un archivo de práctica. pg_dump es un programa cliente, no SQL, y se documenta sin ejecutarse. Guarde las copias fuera del repositorio."
+      }
+    },
+    {
+      "intentId": "m12.security-administration.inspect-columns",
+      "categoryId": "m12.security-administration",
+      "order": 6,
+      "title": {
+        "en": "Inspect table columns",
+        "pt-BR": "Inspecionar colunas de uma tabela",
+        "es": "Inspeccionar columnas de una tabla"
+      },
+      "intent": {
+        "en": "List the columns of a table from the catalog instead of guessing them.",
+        "pt-BR": "Listar as colunas de uma tabela pelo catálogo em vez de adivinhá-las.",
+        "es": "Listar las columnas de una tabla desde el catálogo en lugar de adivinarlas."
+      },
+      "effect": "read",
+      "sourceIds": [
+        "m01.tables-rows-columns",
+        "m00.sql-clients"
+      ],
+      "variants": [
+        {
+          "engine": "standard",
+          "status": "standard",
+          "syntax": "SELECT column_name FROM information_schema.columns WHERE table_name = 'products'"
+        },
+        {
+          "engine": "sqlite",
+          "status": "verified",
+          "example": "SELECT count(*) FROM pragma_table_info('products')",
+          "expected": {
+            "rows": [
+              [
+                "7"
+              ]
+            ]
+          }
+        },
+        {
+          "engine": "postgresql",
+          "status": "verified",
+          "example": "SELECT count(*) FROM information_schema.columns WHERE table_name = 'products' AND table_schema = current_schema()",
+          "expected": {
+            "rows": [
+              [
+                "7"
+              ]
+            ]
+          }
+        }
+      ],
+      "note": {
+        "en": "SQLite exposes table metadata through PRAGMA table_info; PostgreSQL implements the standard information_schema.",
+        "pt-BR": "O SQLite expõe metadados de tabela por PRAGMA table_info; o PostgreSQL implementa o information_schema padrão.",
+        "es": "SQLite expone metadatos de tabla mediante PRAGMA table_info; PostgreSQL implementa el information_schema estándar."
+      }
+    }
+  ]
+}

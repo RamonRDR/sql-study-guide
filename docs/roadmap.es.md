@@ -15,8 +15,8 @@
 - 10 · Modelado de datos y normalización: cerrado
 - 11 · Rendimiento e índices: cerrado
 - 12 · Seguridad e integración con aplicaciones: cerrado
-- 13 · Proyectos prácticos: candidato, gates pendientes
-- 14 · Referencia SQL: planificado
+- 13 · Proyectos prácticos: cerrado
+- 14 · Referencia SQL: candidato, gates pendientes
 - 15 · Quizzes y ejercicios: planificado
 - 16 · Entrevistas técnicas: planificado
 - 17 · Simulacros de entrevista: planificado
@@ -51,3 +51,5 @@ Sprint 10 cerrado, 11/11 aceptados. 2026-12-15 · main `064745fca179f835933e2260
 Sprint 11 cerrado, 11/11 aceptados. 2026-12-15 · main `05cc49e1489f3a7fb66c6eeac0744463eb55a6a3` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719933825) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49438178902).
 
 Sprint 12 cerrado, 11/11 aceptados. 2026-12-15 · main `dc6a78c0dcab7e64bc2f1e2f784523ca7cf057f8` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/13#issuecomment-7722899910) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49459255825).
+
+Sprint 13 cerrado, 11/11 aceptados. 2026-12-15 · main `0dffddb83579a6ba0b04f922dedf7d47773fee31` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723121576) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49460809656).
