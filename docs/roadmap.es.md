@@ -15,7 +15,7 @@
 - 10 · Modelado de datos y normalización: cerrado
 - 11 · Rendimiento e índices: candidato, gates pendientes
 - 12 · Seguridad e integración con aplicaciones: candidato, gates pendientes
-- 13 · Proyectos prácticos: planificado
+- 13 · Proyectos prácticos: candidato, gates pendientes
 - 14 · Referencia SQL: planificado
 - 15 · Quizzes y ejercicios: planificado
 - 16 · Entrevistas técnicas: planificado
