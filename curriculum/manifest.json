@@ -2799,7 +2799,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/query-execution/README.md",
             "pt-BR": "modules/m09/query-execution/README.pt-BR.md",
@@ -2832,7 +2832,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/execution-plans/README.md",
             "pt-BR": "modules/m09/execution-plans/README.pt-BR.md",
@@ -2866,7 +2866,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/btree-indexes/README.md",
             "pt-BR": "modules/m09/btree-indexes/README.pt-BR.md",
@@ -2899,7 +2899,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/composite-indexes/README.md",
             "pt-BR": "modules/m09/composite-indexes/README.pt-BR.md",
@@ -2932,7 +2932,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/index-friendly-predicates/README.md",
             "pt-BR": "modules/m09/index-friendly-predicates/README.pt-BR.md",
@@ -2966,7 +2966,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/n-plus-one/README.md",
             "pt-BR": "modules/m09/n-plus-one/README.pt-BR.md",
@@ -3000,7 +3000,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/keyset-pagination/README.md",
             "pt-BR": "modules/m09/keyset-pagination/README.pt-BR.md",
@@ -3033,7 +3033,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/statistics-maintenance/README.md",
             "pt-BR": "modules/m09/statistics-maintenance/README.pt-BR.md",

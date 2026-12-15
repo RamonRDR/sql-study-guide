@@ -60,6 +60,7 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/m06_smoke.py",
                   "scripts/m07_smoke.py",
                   "scripts/m08_smoke.py",
+                  "scripts/m09_smoke.py",
                   "dataset/inventory/schema.sql",
                   "dataset/inventory/seed.sql")
 

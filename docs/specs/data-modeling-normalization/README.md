@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-10.01 · Sprint 09 closure recorded after its merge
-- [ ] AC-10.02 · Trilingual specification and evidence scope
-- [ ] AC-10.03 · Exactly eight M08 lessons, 24 localized files
-- [ ] AC-10.04 · Controlled structure, objectives and navigation validated
-- [ ] AC-10.05 · 122 IDs, paths and dependencies preserved; 44 entries planned
-- [ ] AC-10.06 · Modeling rules and normal-form checks verified on both engines with temporary tables
-- [ ] AC-10.07 · Catalog differences and identifier folding made explicit
-- [ ] AC-10.08 · Every published statement verified and present in all locales
-- [ ] AC-10.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-10.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-10.11 · Authorized squash and post-merge closure
+- [x] AC-10.01 · Sprint 09 closure recorded after its merge
+- [x] AC-10.02 · Trilingual specification and evidence scope
+- [x] AC-10.03 · Exactly eight M08 lessons, 24 localized files
+- [x] AC-10.04 · Controlled structure, objectives and navigation validated
+- [x] AC-10.05 · 122 IDs, paths and dependencies preserved; 44 entries planned
+- [x] AC-10.06 · Modeling rules and normal-form checks verified on both engines with temporary tables
+- [x] AC-10.07 · Catalog differences and identifier folding made explicit
+- [x] AC-10.08 · Every published statement verified and present in all locales
+- [x] AC-10.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-10.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-10.11 · Authorized squash and post-merge closure
+
+Sprint 10 closed, 11/11 accepted. 2026-12-15 · main `064745fca179f835933e2260aeb4f7134084bb38` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/11#issuecomment-7718870287) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49429489305).

@@ -12,8 +12,8 @@
 - 07 · Subqueries, CTEs e window functions: encerrada
 - 08 · Definição de dados e integridade: encerrada
 - 09 · Modificação de dados e transações: encerrada
-- 10 · Modelagem de dados e normalização: candidata, gates pendentes
-- 11 · Desempenho e índices: planejado
+- 10 · Modelagem de dados e normalização: encerrada
+- 11 · Desempenho e índices: candidata, gates pendentes
 - 12 · Segurança e integração com aplicações: planejado
 - 13 · Projetos práticos: planejado
 - 14 · Referência SQL: planejado
@@ -45,3 +45,5 @@ Sprint 07 encerrada, 11/11 aceitos. 2026-12-14 · main `27e5d773e3e9eba9633c0fc4
 Sprint 08 encerrada, 11/11 aceitos. 2026-12-14 · main `a265c00746c122c7802932546d85e1360c0f0304` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/9#issuecomment-7717920297) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49423300608).
 
 Sprint 09 encerrada, 11/11 aceitos. 2026-12-14 · main `e74be7edc28286c5e889cdb4862fc94b48144901` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718084019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49424500359).
+
+Sprint 10 encerrada, 11/11 aceitos. 2026-12-15 · main `064745fca179f835933e2260aeb4f7134084bb38` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/11#issuecomment-7718870287) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49429489305).
