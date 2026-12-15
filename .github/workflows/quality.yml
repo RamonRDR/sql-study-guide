@@ -71,6 +71,10 @@ jobs:
         run: python -m scripts.reference_catalog
       - name: M12 reference examples (SQLite)
         run: python -m scripts.m12_smoke
+      - name: M13 assessment catalog and generated pages
+        run: python -m scripts.assessment_catalog
+      - name: M13 quiz checks and exercise solutions (SQLite)
+        run: python -m scripts.m13_smoke
 
   postgresql:
     name: PostgreSQL Smoke (ubuntu-latest)
@@ -121,6 +125,7 @@ jobs:
           python -m scripts.m10_smoke --postgres
           python -m scripts.m11_smoke --postgres
           python -m scripts.m12_smoke --postgres
+          python -m scripts.m13_smoke --postgres
       - name: Start preinstalled PostgreSQL and create login role
         run: |
           sudo systemctl start postgresql.service
@@ -145,3 +150,4 @@ jobs:
           python -m scripts.m10_smoke --postgres
           python -m scripts.m11_smoke --postgres
           python -m scripts.m12_smoke --postgres
+          python -m scripts.m13_smoke --postgres

@@ -76,3 +76,7 @@ Sprint 12 encerrada, 11/11 aceitos. 2026-12-15 · main `dc6a78c0dcab7e64bc2f1e2f
 ## Encerramento da Sprint 13
 
 Sprint 13 encerrada, 11/11 aceitos. 2026-12-15 · main `0dffddb83579a6ba0b04f922dedf7d47773fee31` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723121576) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49460809656). Squash do HEAD auditado `e178e58`; tree `665cf5da0423cadc1d40119110bbeedf327e44f5`, parent `dc6a78c`, assinatura verificada; dois achados P2 do Codex (proteção contra e-mail vazio, limpeza antes de recarregar) foram corrigidos, respondidos e resolvidos, e as revisões finais terminaram sem achados; [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723076570).
+
+## Encerramento da Sprint 14
+
+Sprint 14 encerrada, 11/11 aceitos. 2026-12-15 · main `3a68c3aaf03aead5812203bd43449e4abc3e372d` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723727120) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49464624681). Squash do HEAD auditado `180c927`; tree `4e81db6483eca4bd987444e96479d2e72a679384`, parent `0dffddb`, assinatura verificada; um achado P2 do Codex (outer joins no SQLite antes da 3.39) foi corrigido, respondido e resolvido, e a revisão final terminou sem achados; [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723686139).
