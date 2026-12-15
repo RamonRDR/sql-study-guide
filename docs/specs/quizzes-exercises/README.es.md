@@ -12,14 +12,16 @@ Secuencia: especificación → casos fijos → contenido → validación y prueb
 
 ## Criterios de aceptación
 
-- [ ] AC-15.01 · Cierre del Sprint 14 registrado
-- [ ] AC-15.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-15.03 · Catálogo y esquema 1.0.0 con 160 quizzes y 30 ejercicios
-- [ ] AC-15.04 · IDs estables, formatos, dificultad y seniority recomendado en cada registro
-- [ ] AC-15.05 · 122 IDs, rutas y dependencias preservados; 4 entradas planificadas
-- [ ] AC-15.06 · Comprobaciones de quiz y soluciones de ejercicios verificadas en ambos motores con resultados exactos
-- [ ] AC-15.07 · Las respuestas explican cada respuesta; las reglas de texto son explícitas
-- [ ] AC-15.08 · 12 páginas generadas idénticas al catálogo en los tres idiomas
-- [ ] AC-15.09 · Tres runners y job PostgreSQL aprobados con logs reales
-- [ ] AC-15.10 · Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-15.11 · Squash autorizado y cierre post-merge
+- [x] AC-15.01 · Cierre del Sprint 14 registrado
+- [x] AC-15.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-15.03 · Catálogo y esquema 1.0.0 con 160 quizzes y 30 ejercicios
+- [x] AC-15.04 · IDs estables, formatos, dificultad y seniority recomendado en cada registro
+- [x] AC-15.05 · 122 IDs, rutas y dependencias preservados; 4 entradas planificadas
+- [x] AC-15.06 · Comprobaciones de quiz y soluciones de ejercicios verificadas en ambos motores con resultados exactos
+- [x] AC-15.07 · Las respuestas explican cada respuesta; las reglas de texto son explícitas
+- [x] AC-15.08 · 12 páginas generadas idénticas al catálogo en los tres idiomas
+- [x] AC-15.09 · Tres runners y job PostgreSQL aprobados con logs reales
+- [x] AC-15.10 · Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-15.11 · Squash autorizado y cierre post-merge
+
+Sprint 15 cerrado, 11/11 aceptados. 2026-12-15 · main `560bb6bf46ac1c56fda0823edfaa98680c955bfe` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/16#issuecomment-7735055364) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49539881355).

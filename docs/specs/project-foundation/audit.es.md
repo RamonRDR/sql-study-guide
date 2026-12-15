@@ -80,3 +80,7 @@ Sprint 13 cerrado, 11/11 aceptados. 2026-12-15 · main `0dffddb83579a6ba0b04f922
 ## Cierre del Sprint 14
 
 Sprint 14 cerrado, 11/11 aceptados. 2026-12-15 · main `3a68c3aaf03aead5812203bd43449e4abc3e372d` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723727120) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49464624681). Squash del HEAD auditado `180c927`; tree `4e81db6483eca4bd987444e96479d2e72a679384`, parent `0dffddb`, firma verificada; un hallazgo P2 de Codex (outer joins en SQLite antes de la 3.39) se corrigió, respondió y resolvió, y la revisión final terminó sin hallazgos; [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723686139).
+
+## Cierre del Sprint 15
+
+Sprint 15 cerrado, 11/11 aceptados. 2026-12-15 · main `560bb6bf46ac1c56fda0823edfaa98680c955bfe` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/16#issuecomment-7735055364) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49539881355). Squash del HEAD auditado `91bdb9f`; tree `414afc23295dac4a63b520367dbbafcf29a28465`, parent `3a68c3a`, firma verificada; un hallazgo P2 de Codex sobre barras invertidas en psql era un falso positivo de escape JSON, respondido con evidencia y una prueba de regresión, y un hallazgo P2 válido sobre la ordenación por clave del QS12 se corrigió; ambos se resolvieron y la revisión final terminó sin hallazgos; [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/16#issuecomment-7724209794).
