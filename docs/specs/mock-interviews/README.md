@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-17.01 · Sprint 16 closure recorded
-- [ ] AC-17.02 · Trilingual specification and evidence scope
-- [ ] AC-17.03 · Catalog and schema 1.0.0 with 3 timed mocks
-- [ ] AC-17.04 · Stable IDs, difficulty, recommended seniority and 30/45/60-minute agendas
-- [ ] AC-17.05 · 122 IDs, paths and dependencies preserved; all entries published
-- [ ] AC-17.06 · Three rounds per mock with questions, follow-ups, model answers, C/J/V/S anchors and common errors
-- [ ] AC-17.07 · Session rubric with thresholds and critical safety veto stated
-- [ ] AC-17.08 · 9 generated pages match the catalog in all locales
-- [ ] AC-17.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-17.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-17.11 · Authorized squash and post-merge closure
+- [x] AC-17.01 · Sprint 16 closure recorded
+- [x] AC-17.02 · Trilingual specification and evidence scope
+- [x] AC-17.03 · Catalog and schema 1.0.0 with 3 timed mocks
+- [x] AC-17.04 · Stable IDs, difficulty, recommended seniority and 30/45/60-minute agendas
+- [x] AC-17.05 · 122 IDs, paths and dependencies preserved; all entries published
+- [x] AC-17.06 · Three rounds per mock with questions, follow-ups, model answers, C/J/V/S anchors and common errors
+- [x] AC-17.07 · Session rubric with thresholds and critical safety veto stated
+- [x] AC-17.08 · 9 generated pages match the catalog in all locales
+- [x] AC-17.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-17.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-17.11 · Authorized squash and post-merge closure
+
+Sprint 17 closed, 11/11 accepted. 2026-12-15 · main `711f4c9cb4dfdfb12d079996c107b9077f29d63d` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/18#issuecomment-7738637271) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49563300611).
