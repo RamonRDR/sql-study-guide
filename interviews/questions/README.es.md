@@ -676,7 +676,7 @@ Referencias curriculares: [CTEs recursivas](../../modules/m05/recursive-ctes/REA
 
 **Pregunta:** Las categorías tienen ahora parent_id. Explique cómo listaría una categoría y todos sus descendientes, y cómo protegería la consulta de datos malos.
 
-**Respuesta modelo:** Use WITH RECURSIVE: el ancla selecciona la categoría inicial, la parte recursiva une las categorías cuyo parent_id está en el paso anterior y UNION ALL las combina, añadiendo una columna de profundidad. Un ciclo en parent_id entraría en un bucle infinito, y UNION por sí solo no lo impide aquí: elimina solo filas idénticas, y la columna de profundidad, que cambia, convierte cada nueva visita en una fila distinta. Deténgalo con un límite de profundidad o una comprobación de la ruta visitada (la columna o array de ruta no debe contener ya el siguiente id); PostgreSQL ofrece además la cláusula CYCLE. Una clave foránea y un CHECK contra la autorreferencia aún permiten un ciclo entre dos categorías, así que la consulta necesita esta protección de todos modos. Añada una clave foránea en parent_id y un CHECK de que la categoría no es su propio padre.
+**Respuesta modelo:** Use WITH RECURSIVE: el ancla selecciona la categoría inicial, la parte recursiva une las categorías cuyo parent_id está en el paso anterior y UNION ALL las combina, añadiendo una columna de profundidad. Un ciclo en parent_id entraría en un bucle infinito, y UNION por sí solo no lo impide aquí: elimina solo filas idénticas, y la columna de profundidad, que cambia, convierte cada nueva visita en una fila distinta. Deténgalo con un límite de profundidad o una comprobación de la ruta visitada (la columna o array de ruta no debe contener ya el siguiente id); PostgreSQL ofrece además la cláusula CYCLE. Añada una clave foránea en parent_id y un CHECK de que la categoría no es su propio padre, pero aún permiten un ciclo entre dos categorías, así que la consulta necesita su propia protección de todos modos.
 
 **Anclas de evaluación (0–2 puntos cada una)**
 
@@ -723,7 +723,7 @@ Referencias curriculares: [Vistas](../../modules/m06/views/README.es.md) · [Col
 
 **Pregunta:** Varios informes repiten quantity * unit_price_cents y los mismos filtros. Explique cuándo usaría una vista y cuándo una columna generada.
 
-**Respuesta modelo:** Una columna generada calcula un valor a partir de otras columnas de la misma fila, como line_total_cents, y lo mantiene coherente automáticamente; sirve para una fórmula simple por fila y se puede indexar cuando se almacena. Una vista guarda una consulta, así que puede unir tablas y aplicar filtros comunes como excluir pedidos cancelados, dando a los informes una definición única. Ninguna guarda verdad adicional: la vista se recalcula al consultarla, y cambiarla puede afectar a todos los informes que dependen de ella.
+**Respuesta modelo:** Una columna generada calcula un valor a partir de otras columnas de la misma fila, como line_total_cents, y lo mantiene coherente automáticamente; sirve para una fórmula simple por fila y se puede indexar (SQLite indexa columnas generadas virtuales o almacenadas; PostgreSQL, solo las almacenadas). Una vista guarda una consulta, así que puede unir tablas y aplicar filtros comunes como excluir pedidos cancelados, dando a los informes una definición única. Ninguna guarda verdad adicional: la vista se recalcula al consultarla, y cambiarla puede afectar a todos los informes que dependen de ella.
 
 **Anclas de evaluación (0–2 puntos cada una)**
 
@@ -1256,7 +1256,7 @@ Referencias curriculares: [Copia de seguridad y restauración](../../modules/m10
 
 **Pregunta:** El negocio dice que perder más de una hora de pedidos es inaceptable y que el sistema debe volver en un máximo de cuatro horas. Explique la estrategia de copia y recuperación que propondría para PostgreSQL.
 
-**Respuesta modelo:** Traduzca los requisitos en objetivos: objetivo de punto de recuperación de una hora y objetivo de tiempo de recuperación de cuatro horas. Un pg_dump nocturno por sí solo no cumple un RPO de una hora, así que añada archivado continuo de WAL con copias base para recuperación a un punto en el tiempo, o una réplica, con copias guardadas por separado y cifradas. Documente el procedimiento de restauración, ensáyelo con regularidad en un servidor desechable y cronométrelo, supervise las tareas de copia y aplique normas de retención y privacidad a las copias.
+**Respuesta modelo:** Traduzca los requisitos en objetivos: objetivo de punto de recuperación de una hora y objetivo de tiempo de recuperación de cuatro horas. Un pg_dump nocturno por sí solo no cumple un RPO de una hora, así que añada copias base conservadas con archivado continuo de WAL para recuperación a un punto en el tiempo, guardadas fuera del servidor y cifradas; así puede restaurar hasta justo antes de un DELETE accidental. Una réplica por streaming ayuda al RTO de cuatro horas como medida de disponibilidad, pero no es una copia de seguridad: repite el mismo error en segundos, así que complementa el archivo y nunca lo sustituye. Documente el procedimiento de restauración, ensáyelo con regularidad en un servidor desechable y cronométrelo, supervise las tareas de copia y aplique normas de retención y privacidad a las copias.
 
 **Anclas de evaluación (0–2 puntos cada una)**
 
@@ -1394,18 +1394,19 @@ Referencias curriculares: [Predicados compatibles con índices](../../modules/m0
 
 **Pregunta:** Soporte busca productos con WHERE lower(name) LIKE '%' || ? || '%' y la búsqueda se vuelve más lenta a medida que crece el catálogo. Explique sus opciones en SQLite y PostgreSQL.
 
-**Respuesta modelo:** Un comodín al inicio y una función sobre la columna impiden que un índice B-tree normal acote la búsqueda, así que se recorren todas las filas. Si la búsqueda por prefijo es aceptable, se puede usar un índice de expresión sobre lower(name) con LIKE 'abc%' (en PostgreSQL con text_pattern_ops o intercalación C). Para buscar subcadenas, PostgreSQL ofrece índices de trigramas (pg_trgm con GIN) y búsqueda de texto completo; SQLite ofrece tablas virtuales FTS5. Elija según el comportamiento de búsqueda que de verdad necesitan los usuarios y compare planes y tiempos con un tamaño realista.
+**Respuesta modelo:** Un comodín al inicio y una función sobre la columna impiden que un índice B-tree normal acote la búsqueda, así que se recorren todas las filas. Si la búsqueda por prefijo es aceptable, indexe la expresión lower(name): PostgreSQL puede usarla en lower(name) LIKE 'abc%' cuando el índice usa text_pattern_ops o intercalación C, mientras que SQLite la usa en el rango lower(name) >= 'abc' AND lower(name) < 'abd', pero no con LIKE. Para mantener el comportamiento actual de subcadena arbitraria, use indexación por trigramas: pg_trgm con un índice GIN en PostgreSQL y una tabla FTS5 con tokenize='trigram' en SQLite (3.34+, patrones de al menos tres caracteres). La búsqueda de texto completo por tokens (tsvector, o FTS5 con el tokenizador por defecto) es otro comportamiento: coincide con palabras, así que 'abl' no encuentra 'cable'; ofrézcala solo si soporte acepta que la búsqueda por palabras es lo que necesita. Elija según el comportamiento de búsqueda que de verdad necesitan los usuarios y compare planes y tiempos con un tamaño realista.
 
 **Anclas de evaluación (0–2 puntos cada una)**
 
 - C: Explica por qué el predicado impide usar un índice B-tree
-- J: Compara opciones de expresión, trigramas y texto completo por motor
+- J: Compara por motor las opciones de expresión, trigramas y tokens y su comportamiento
 - V: Mide planes y tiempos con un tamaño realista
 - S: Aclara las necesidades de los usuarios y mantiene la consulta parametrizada
 
 **Errores comunes**
 
 - Añadir un índice simple en name y esperar que la búsqueda de subcadenas lo use
+- Sustituir la búsqueda por subcadena por búsqueda de texto completo por tokens sin avisar a los usuarios de que el comportamiento cambia
 
 **Profundización:** ¿Qué preguntaría a soporte antes de elegir entre búsqueda por prefijo y por subcadena?
 

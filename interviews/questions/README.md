@@ -676,7 +676,7 @@ Curriculum references: [Recursive CTEs](../../modules/m05/recursive-ctes/README.
 
 **Question:** Categories now have a parent_id. Explain how you would list a category and all its descendants, and how you would protect the query from bad data.
 
-**Model answer:** Use WITH RECURSIVE: the anchor selects the starting category, the recursive part joins categories whose parent_id is in the previous step, and UNION ALL combines them, adding a depth column. A cycle in parent_id would loop forever, and UNION alone does not stop it here: it removes only identical rows, and the changing depth column makes each revisit a new row. Stop it with a depth limit or a visited-path check (the path column or array must not already contain the next id); PostgreSQL also offers a CYCLE clause. A foreign key and a self-parent CHECK still allow a two-category cycle, so the query needs this protection anyway. Add a foreign key on parent_id and a CHECK that a category is not its own parent.
+**Model answer:** Use WITH RECURSIVE: the anchor selects the starting category, the recursive part joins categories whose parent_id is in the previous step, and UNION ALL combines them, adding a depth column. A cycle in parent_id would loop forever, and UNION alone does not stop it here: it removes only identical rows, and the changing depth column makes each revisit a new row. Stop it with a depth limit or a visited-path check (the path column or array must not already contain the next id); PostgreSQL also offers a CYCLE clause. Add a foreign key on parent_id and a CHECK that a category is not its own parent, but these still allow a two-category cycle, so the query needs its own protection anyway.
 
 **Evaluation anchors (0–2 points each)**
 
@@ -723,7 +723,7 @@ Curriculum references: [Views](../../modules/m06/views/README.md) · [Generated 
 
 **Question:** Several reports repeat quantity * unit_price_cents and the same filters. Explain when you would use a view and when a generated column.
 
-**Model answer:** A generated column computes a value from other columns of the same row, such as line_total_cents, and keeps it consistent automatically; it suits a simple per-row formula and can be indexed when stored. A view stores a query, so it can join tables and apply shared filters like excluding cancelled orders, giving reports one definition. Neither stores extra truth: a view is recomputed when queried, and changing it can affect every report that depends on it.
+**Model answer:** A generated column computes a value from other columns of the same row, such as line_total_cents, and keeps it consistent automatically; it suits a simple per-row formula and can be indexed (SQLite indexes virtual or stored generated columns; PostgreSQL indexes only stored ones). A view stores a query, so it can join tables and apply shared filters like excluding cancelled orders, giving reports one definition. Neither stores extra truth: a view is recomputed when queried, and changing it can affect every report that depends on it.
 
 **Evaluation anchors (0–2 points each)**
 
@@ -1256,7 +1256,7 @@ Curriculum references: [Backup and restore](../../modules/m10/backup-restore/REA
 
 **Question:** The business says losing more than one hour of orders is unacceptable and the system must be back within four hours. Explain the backup and recovery strategy you would propose for PostgreSQL.
 
-**Model answer:** Translate the requirements into targets: recovery point objective of one hour and recovery time objective of four hours. Nightly pg_dump alone cannot meet a one-hour RPO, so add continuous WAL archiving with base backups for point-in-time recovery, or a replica, with copies stored separately and encrypted. Document the restore runbook, rehearse it regularly on a disposable server and time it, monitor backup jobs, and apply retention and privacy rules to the copies.
+**Model answer:** Translate the requirements into targets: recovery point objective of one hour and recovery time objective of four hours. Nightly pg_dump alone cannot meet a one-hour RPO, so add retained base backups with continuous WAL archiving for point-in-time recovery, stored separately from the server and encrypted; this lets you restore to just before an accidental DELETE. A streaming replica helps the four-hour RTO as an availability measure, but it is not a backup: it replays the same mistake within seconds, so it complements the archive and never replaces it. Document the restore runbook, rehearse it regularly on a disposable server and time it, monitor backup jobs, and apply retention and privacy rules to the copies.
 
 **Evaluation anchors (0–2 points each)**
 
@@ -1394,18 +1394,19 @@ Curriculum references: [Index-friendly predicates](../../modules/m09/index-frien
 
 **Question:** Customer support searches products with WHERE lower(name) LIKE '%' || ? || '%' and it gets slower as the catalogue grows. Explain your options on SQLite and PostgreSQL.
 
-**Model answer:** A leading wildcard and a function on the column prevent a normal B-tree index from narrowing the search, so every row is scanned. If prefix search is acceptable, an expression index on lower(name) with LIKE 'abc%' can be used (in PostgreSQL with text_pattern_ops or a C collation). For substring search, PostgreSQL offers trigram indexes (pg_trgm with GIN) and full-text search; SQLite offers FTS5 virtual tables. Choose by the search behaviour users really need, and compare plans and timings at realistic size.
+**Model answer:** A leading wildcard and a function on the column prevent a normal B-tree index from narrowing the search, so every row is scanned. If prefix search is acceptable, index the expression lower(name): PostgreSQL can use it for lower(name) LIKE 'abc%' when the index uses text_pattern_ops or a C collation, while SQLite uses it for the range lower(name) >= 'abc' AND lower(name) < 'abd' but not for LIKE. To keep today's arbitrary-substring behaviour, use trigram indexing: pg_trgm with a GIN index in PostgreSQL, and an FTS5 table with tokenize='trigram' in SQLite (3.34+, patterns of at least three characters). Token-based full-text search (tsvector, or FTS5 with its default tokenizer) is a different behaviour: it matches words, so 'abl' does not find 'cable'; offer it only if support agrees that word search is what they need. Choose by the search behaviour users really need, and compare plans and timings at realistic size.
 
 **Evaluation anchors (0–2 points each)**
 
 - C: Explains why the predicate defeats a B-tree index
-- J: Compares expression, trigram and full-text options per engine
+- J: Compares expression, trigram and token-based options per engine and their behaviour
 - V: Measures plans and timings at realistic size
 - S: Clarifies user needs and keeps the query parameterized
 
 **Common errors**
 
 - Add a plain index on name and expect the substring search to use it
+- Replace substring search with token-based full-text search without telling users the behaviour changes
 
 **Follow-up:** What would you ask support before choosing between prefix and substring search?
 
