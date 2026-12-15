@@ -16,8 +16,10 @@ LOCALES = ("en", "pt-BR", "es")
 LOCALIZED = "docs/localized/"
 # GitHub reads these templates only in English; they are repository tooling, not guide content.
 EXEMPT_PREFIX = ".github/"
-# Fences may be indented (up to three spaces at top level, more inside list items); all of them hold code.
-FENCE = re.compile(r"^ *(`{3,}|~{3,})(.*)$")
+# Fences may sit behind container prefixes: indentation (spaces or tabs), blockquote markers and list markers,
+# nested in any order. Whatever the prefix, the fence holds code.
+CONTAINER = r"(?:[ \t>]|[-*+][ \t]|\d{1,9}[.)][ \t])*"
+FENCE = re.compile(CONTAINER + r"(`{3,}|~{3,})(.*)")
 HEADING = re.compile(r"^ {0,3}(#{1,6}) +(.+?)(?: +#+)? *$")
 SETEXT = re.compile(r"^ {0,3}(=+|-+) *$")
 NOT_PARAGRAPH = re.compile(r"^ *(?:$|#|\||>|[-*+] |\d+\. )")
@@ -26,6 +28,8 @@ IMAGE = re.compile(r"!\[[^\]\n]*\]\(([^)\s]+)\)")
 # removing them and inline code (titled links, reference links and definitions, autolinks, raw HTML links)
 # would bypass the checks, so it is refused.
 CODE_SPAN = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
+# Indented code blocks are not compared as code, so prose indented by four spaces or a tab is refused.
+QUOTE = re.compile(r"(?: {0,3}> ?)*")
 LEFTOVER = re.compile(r"\]\s*[(\[:]|<(?:https?|mailto|ftp):|<a\s|\bhref\s*=", re.I)
 LIST_ITEM = re.compile(r"^ *(?:[-*+]|\d+\.) ")
 # The one translated line allowed inside a code block: the empty-result marker of a text result block.
@@ -48,7 +52,7 @@ def blocks(text):
     prose, code, fence, body = [], [], None, []
     for line in text.split("\n"):
         if fence:
-            if re.fullmatch(" *" + re.escape(fence[0]) + "{" + str(len(fence)) + ",} *", line):
+            if re.fullmatch(CONTAINER + re.escape(fence[0]) + "{" + str(len(fence)) + ",}[ \t]*", line):
                 code.append((info, "\n".join(body)))
                 fence = None
             else:
@@ -109,6 +113,10 @@ def form_errors(texts, files):
     """Link forms the other checks cannot follow are refused; local images must be tracked files."""
     errors = []
     for path in sorted(texts):
+        for line in blocks(texts[path])[0]:
+            rest = line[QUOTE.match(line).end():]
+            if rest.startswith(("    ", "\t")) and rest.strip():
+                errors.append(f"{path}: indented code or deep indentation, use a fenced block: {rest.strip()[:40]}")
         for line in prose_lines(texts[path]):
             if LEFTOVER.search(IMAGE.sub("", LINK.sub("", line))):
                 errors.append(f"{path}: unsupported link form: {line.strip()[:60]}")

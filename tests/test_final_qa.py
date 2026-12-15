@@ -164,6 +164,27 @@ class FinalQaTests(unittest.TestCase):
                                                             "    DELETE FROM products;\n    ```")
         self.assertEqual(structure_errors(texts), ["guide.es.md: code blocks differ from guide.md"])
 
+    def test_blockquoted_and_tab_indented_fences_are_code(self):
+        for opening, closing in (("> ```sql", "> ```"), ("> > ~~~sql", "> > ~~~"), ("\t```sql", "\t```"),
+                                 ("- > ```sql", "  > ```")):
+            with self.subTest(opening=opening):
+                texts = tree()
+                for path in [p for p in texts if p.startswith("guide")]:
+                    texts[path] += f"\n{opening}\n> SELECT 1;\n{closing}\n"
+                self.assertEqual(qa_errors(texts), [])
+                texts["guide.es.md"] = texts["guide.es.md"].replace("> SELECT 1;", "> DELETE FROM products;")
+                self.assertEqual(structure_errors(texts), ["guide.es.md: code blocks differ from guide.md"])
+
+    def test_indented_code_blocks_are_refused(self):
+        for block in ("\n    SELECT 1;\n", "\n\tSELECT 1;\n", "\n>     SELECT 1;\n"):
+            with self.subTest(block=block):
+                texts = tree()
+                texts["guide.md"] += block
+                self.assertEqual(len(form_errors(texts, set(texts))), 1, form_errors(texts, set(texts)))
+        texts = tree()
+        texts["guide.md"] += "\n- Step\n\n    ```sql\n    SELECT 1;\n    ```\n\n> Quoted note\n"
+        self.assertEqual(form_errors(texts, set(texts)), [])
+
     def test_unclosed_fence_is_not_equal_to_a_closed_one(self):
         self.assertNotEqual(blocks("```sql\nSELECT 1;\n")[1], blocks("```sql\nSELECT 1;\n```\n")[1])
 
