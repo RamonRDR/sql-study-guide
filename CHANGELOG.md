@@ -2,7 +2,11 @@
 
 [English](CHANGELOG.md) · [Português](docs/localized/CHANGELOG.pt-BR.md) · [Español](docs/localized/CHANGELOG.es.md)
 
-## Unreleased
+## 1.0.0
+
+First release: 14 modules and 122 published entries in English, Portuguese and Spanish, with SQLite as the primary engine and PostgreSQL as the secondary one; the M12 SQL reference (100 operations), the M11 practical projects (8) and the M13 assessments (160 quizzes, 30 SQL exercises, 60 technical questions and 3 mock interviews). See the [release notes](docs/releases/v1.0.0.md).
+
+### Development history
 
 - Proposed Sprint 01B foundation documents, repository configuration and bootstrap quality checks (SQLite and PostgreSQL smoke). No release or tag created.
 - Proposed Sprint 01D planned curriculum manifest (14 modules, 122 entries, Extended inventory), schema, curriculum validator with negative fixtures, preliminary contracts and a digest-pinned PostgreSQL 16 CI smoke with an exact-major check. No lessons published.
@@ -26,3 +30,4 @@
 - Proposed Sprint 19: the curriculum final QA, with a final QA check for locale parity, heading anchors, same-locale links and structural parity of every tracked Markdown page, its tests and a CI step. The PT/ES schema migration project page now uses the localized empty-result marker; no catalog, renderer, schema or lock changed.
 - Proposed Sprint 20: the visual identity V1, with an amber database-cylinder symbol approved by the maintainer, a logo, symbol variants, a banner, a social preview, a card, Study SQL badges in three languages, PNG exports, nine shared badges copied byte for byte, a trilingual assets README and asset tests. No catalog, renderer, schema or lock changed.
 - Proposed Sprint 21: the README presentation in three languages in the Learning Hub study guide pattern, with the banner, language badges, the Learning Hub block, maintainer links, technical badges from a verified CI snapshot and a roadmap table from the manifest; final QA now follows plain HTML links and images with localized variant rules. No catalog, renderer, schema or lock changed.
+- Sprint 22: release preparation for v1.0.0, with this changelog section, the release notes in three languages and the README status and quality snapshot. The tag and the GitHub release are created after the merge, with separate maintainer authorization.

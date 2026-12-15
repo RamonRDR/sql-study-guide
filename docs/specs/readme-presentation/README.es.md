@@ -12,14 +12,16 @@ Los tres README pasan el validador bootstrap y el QA final: misma estructura, mi
 
 ## Criterios de aceptación
 
-- [ ] AC-21.01 · Cierre del Sprint 20 registrado
-- [ ] AC-21.02 · Especificación trilingüe
-- [ ] AC-21.03 · Diseño elegido por el mantenedor: el patrón de Git Study Guide
-- [ ] AC-21.04 · Tres README con banner, badges de idioma, bloque del Learning Hub, enlaces del mantenedor y badges técnicos
-- [ ] AC-21.05 · Ruta de aprendizaje generada a partir del manifest; los números coinciden con los catálogos
-- [ ] AC-21.06 · Badges de idioma copiados byte a byte de una versión publicada
-- [ ] AC-21.07 · El QA final sigue enlaces e imágenes HTML simples y rechaza otras formas, con las reglas de variantes localizadas
-- [ ] AC-21.08 · Pruebas discriminantes para cada regla nueva; el repositorio pasa
-- [ ] AC-21.09 · Renderizadores, catálogos y el lock de referencia sin cambios y el consumidor sigue pasando
-- [ ] AC-21.10 · Tres runners y job PostgreSQL aprobados con logs reales; Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-21.11 · Squash autorizado, cierre post-merge y vista previa social subida por el mantenedor
+- [x] AC-21.01 · Cierre del Sprint 20 registrado
+- [x] AC-21.02 · Especificación trilingüe
+- [x] AC-21.03 · Diseño elegido por el mantenedor: el patrón de Git Study Guide
+- [x] AC-21.04 · Tres README con banner, badges de idioma, bloque del Learning Hub, enlaces del mantenedor y badges técnicos
+- [x] AC-21.05 · Ruta de aprendizaje generada a partir del manifest; los números coinciden con los catálogos
+- [x] AC-21.06 · Badges de idioma copiados byte a byte de una versión publicada
+- [x] AC-21.07 · El QA final sigue enlaces e imágenes HTML simples y rechaza otras formas, con las reglas de variantes localizadas
+- [x] AC-21.08 · Pruebas discriminantes para cada regla nueva; el repositorio pasa
+- [x] AC-21.09 · Renderizadores, catálogos y el lock de referencia sin cambios y el consumidor sigue pasando
+- [x] AC-21.10 · Tres runners y job PostgreSQL aprobados con logs reales; Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-21.11 · Squash autorizado, cierre post-merge y vista previa social subida por el mantenedor
+
+Sprint 21 cerrado, 11/11 aceptados. 2026-12-15 · main `8ed72d164dbbbb44e26b0f0943d4c7becd8f77f2` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/22#issuecomment-7747617812) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479).
