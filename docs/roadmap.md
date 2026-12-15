@@ -13,7 +13,7 @@
 - 08 · Data Definition & Integrity: closed
 - 09 · Data Modification & Transactions: closed
 - 10 · Data Modeling & Normalization: closed
-- 11 · Performance & Indexes: candidate, gates pending
+- 11 · Performance & Indexes: closed
 - 12 · Security & Application Integration: candidate, gates pending
 - 13 · Practical Projects: planned
 - 14 · SQL Reference: planned
@@ -47,3 +47,5 @@ Sprint 08 closed, 11/11 accepted. 2026-12-14 · main `a265c00746c122c7802932546d
 Sprint 09 closed, 11/11 accepted. 2026-12-14 · main `e74be7edc28286c5e889cdb4862fc94b48144901` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718084019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49424500359).
 
 Sprint 10 closed, 11/11 accepted. 2026-12-15 · main `064745fca179f835933e2260aeb4f7134084bb38` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/11#issuecomment-7718870287) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49429489305).
+
+Sprint 11 closed, 11/11 accepted. 2026-12-15 · main `05cc49e1489f3a7fb66c6eeac0744463eb55a6a3` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719933825) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49438178902).

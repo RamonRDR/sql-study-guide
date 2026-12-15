@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Scope: eight M10 lessons (24 Markdown documents) on SQL injection, parameterized queries, Python's sqlite3 module, scripting with psql, roles and privileges, connection settings and secrets, backup and restore, and sensitive data and privacy. Contract 0.2.0 and dataset v1.0.0 are unchanged; IDs, prerequisites, the Extended inventory and the remaining 84 reserved paths are preserved. Injection payloads run only against the local practice data, every Python example uses the standard library only, no example holds a real credential, and the dataset is fictional with reserved example domains. This PR is stacked on the Sprint 11 PR and records no closure: the Sprint 11 closure is recorded here once Sprint 11 is merged. No release, reference catalog, assessment bank or integration changes.
+Scope: eight M10 lessons (24 Markdown documents) on SQL injection, parameterized queries, Python's sqlite3 module, scripting with psql, roles and privileges, connection settings and secrets, backup and restore, and sensitive data and privacy. Contract 0.2.0 and dataset v1.0.0 are unchanged; IDs, prerequisites, the Extended inventory and the remaining 84 reserved paths are preserved. Injection payloads run only against the local practice data, every Python example uses the standard library only, no example holds a real credential, and the dataset is fictional with reserved example domains. The Sprint 11 closure is recorded here. No release, reference catalog, assessment bank or integration changes.
 
 Sequence: specification → fixed cases → content → validation and tests → CI/Codex → audit → authorized squash → post-merge closure. No gate is claimed before its evidence.
 
