@@ -1,4 +1,4 @@
-"""Final curriculum QA: locale parity, heading anchors, locale links and structural parity of tracked Markdown.
+"""Final curriculum QA: locale parity, anchors, locale links, link forms and structural parity of tracked Markdown.
 
 Each check works on a {path: text} mapping, so tests can pass synthetic trees. The repository run reads
 only Git-tracked regular files, like the other validators.
@@ -16,8 +16,14 @@ LOCALES = ("en", "pt-BR", "es")
 LOCALIZED = "docs/localized/"
 # GitHub reads these templates only in English; they are repository tooling, not guide content.
 EXEMPT_PREFIX = ".github/"
-FENCE = re.compile(r"^(`{3,}|~{3,})(.*)$")
-HEADING = re.compile(r"^(#{1,6}) +(.+?) *#* *$")
+# Fences may be indented (up to three spaces at top level, more inside list items); all of them hold code.
+FENCE = re.compile(r"^ *(`{3,}|~{3,})(.*)$")
+HEADING = re.compile(r"^ {0,3}(#{1,6}) +(.+?)(?: +#+)? *$")
+SETEXT = re.compile(r"^ {0,3}(=+|-+) *$")
+NOT_PARAGRAPH = re.compile(r"^ *(?:$|#|\||>|[-*+] |\d+\. )")
+IMAGE = re.compile(r"!\[[^\]\n]*\]\(([^)\s]+)\)")
+# Reference definitions, autolinks and raw HTML links would bypass the link checks, so they are refused.
+UNSUPPORTED = re.compile(r"^ {0,3}\[[^\]]+\]: |<(?:https?|mailto):|<a\s|\bhref\s*=", re.I)
 LIST_ITEM = re.compile(r"^ *(?:[-*+]|\d+\.) ")
 # The one translated line allowed inside a code block: the empty-result marker of a text result block.
 NO_ROWS = {locale: LABELS[locale]["no_rows"] for locale in LOCALES}
@@ -39,7 +45,7 @@ def blocks(text):
     prose, code, fence, body = [], [], None, []
     for line in text.split("\n"):
         if fence:
-            if re.fullmatch(re.escape(fence[0]) + "{" + str(len(fence)) + ",} *", line):
+            if re.fullmatch(" *" + re.escape(fence[0]) + "{" + str(len(fence)) + ",} *", line):
                 code.append((info, "\n".join(body)))
                 fence = None
             else:
@@ -61,14 +67,23 @@ def heading_text(raw):
     return re.sub(r"[`*]|<[^>]+>", "", text)
 
 
+def headings(prose):
+    """(level, text) for ATX headings (up to three spaces of indent) and setext headings."""
+    found = []
+    for n, line in enumerate(prose):
+        match = HEADING.fullmatch(line)
+        if match:
+            found.append((len(match.group(1)), match.group(2)))
+        elif n and SETEXT.fullmatch(line) and not NOT_PARAGRAPH.match(prose[n - 1]):
+            found.append((1 if line.strip()[0] == "=" else 2, prose[n - 1].strip()))
+    return found
+
+
 def slugs(text):
     """GitHub-style heading anchors: lowercase, punctuation dropped, spaces to hyphens, -N for repeats."""
     seen, result = collections.Counter(), set()
-    for line in blocks(text)[0]:
-        match = HEADING.fullmatch(line)
-        if not match:
-            continue
-        slug = re.sub(r"[^\w\- ]", "", heading_text(match.group(2)).strip().lower()).replace(" ", "-")
+    for _, raw in headings(blocks(text)[0]):
+        slug = re.sub(r"[^\w\- ]", "", heading_text(raw).strip().lower()).replace(" ", "-")
         result.add(slug if not seen[slug] else f"{slug}-{seen[slug]}")
         seen[slug] += 1
     return result
@@ -76,6 +91,24 @@ def slugs(text):
 
 def links(text):
     return [target for line in blocks(text)[0] for target in LINK.findall(line)]
+
+
+def images(text):
+    return [target for line in blocks(text)[0] for target in IMAGE.findall(line)]
+
+
+def form_errors(texts, files):
+    """Link forms the other checks cannot follow are refused; local images must be tracked files."""
+    errors = []
+    for path in sorted(texts):
+        for line in blocks(texts[path])[0]:
+            if UNSUPPORTED.search(line):
+                errors.append(f"{path}: unsupported link form: {line.strip()[:60]}")
+        for target in images(texts[path]):
+            destination, _ = resolve(path, target)
+            if destination is not None and destination not in files:
+                errors.append(f"{path}: missing image {target}")
+    return errors
 
 
 def resolve(path, target):
@@ -158,12 +191,13 @@ def shape(path, text, locale="en"):
         else:
             local[split(destination)[0] if destination.endswith(".md") else destination] += 1
     return {
-        "heading levels": [len(m.group(1)) for m in map(HEADING.fullmatch, prose) if m],
+        "heading levels": [level for level, _ in headings(prose)],
         "code blocks": code,
         "table rows": sum(line.lstrip().startswith("|") for line in prose),
         "list items": sum(bool(LIST_ITEM.match(line)) for line in prose),
         "local link targets": local,
         "external links": external,
+        "images": collections.Counter(resolve(path, t)[0] or t for t in images(text)),
     }
 
 
@@ -185,8 +219,10 @@ def structure_errors(texts):
     return errors
 
 
-def qa_errors(texts):
-    return parity_errors(texts) + anchor_errors(texts) + locale_link_errors(texts) + structure_errors(texts)
+def qa_errors(texts, files=None):
+    files = set(texts) if files is None else set(files)
+    return (parity_errors(texts) + anchor_errors(texts) + locale_link_errors(texts) + form_errors(texts, files)
+            + structure_errors(texts))
 
 
 def validate_repository(root=ROOT):
@@ -197,13 +233,13 @@ def validate_repository(root=ROOT):
         texts = {p: f.read_bytes().decode("utf-8") for p, f in paths.items() if p.endswith(".md")}
     except (OSError, UnicodeError) as exc:
         return ["final QA read error: " + str(exc)], 0
-    return qa_errors(texts), len(texts)
+    return qa_errors(texts, paths), len(texts)
 
 
 if __name__ == "__main__":
     errors, count = validate_repository()
     for error in errors:
         print(error, file=sys.stderr)
-    print(f"Final QA: {count} Markdown files; locale parity, anchors, locale links and structure; "
+    print(f"Final QA: {count} Markdown files; locale parity, anchors, locale links, link forms and structure; "
           f"{len(errors)} errors.")
     raise SystemExit(bool(errors))

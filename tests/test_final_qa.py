@@ -1,7 +1,7 @@
 import unittest
 
-from scripts.final_qa import (NO_ROWS, anchor_errors, blocks, locale_link_errors, parity_errors, qa_errors, slugs,
-                              split, structure_errors, validate_repository)
+from scripts.final_qa import (NO_ROWS, anchor_errors, blocks, form_errors, locale_link_errors, parity_errors,
+                              qa_errors, slugs, split, structure_errors, validate_repository)
 from scripts.validate import ROOT
 
 EN = """# Guide
@@ -123,6 +123,38 @@ class FinalQaTests(unittest.TestCase):
         texts = tree()
         texts["guide.pt-BR.md"] = texts["guide.pt-BR.md"].replace("SELECT 1;", NO_ROWS["pt-BR"])
         self.assertEqual(structure_errors(texts), ["guide.pt-BR.md: code blocks differ from guide.md"])
+
+    def test_indented_and_setext_headings(self):
+        self.assertEqual(slugs("   ## Indented ##\nTitle\n=====\nSub title\n---\n\n---\n- item\n---\n"),
+                         {"indented", "title", "sub-title"})
+        texts = tree()
+        texts["guide.pt-BR.md"] = texts["guide.pt-BR.md"].replace("## Notes\n\n## Notes", "## Notes\n\nNotes\n=====")
+        self.assertEqual(structure_errors(texts), ["guide.pt-BR.md: heading levels differ from guide.md"])
+
+    def test_unsupported_link_forms_and_images(self):
+        for name, line in {"reference definition": "[site]: https://example.com/",
+                           "autolink": "See <https://example.com/>.", "html link": '<a href="x.md">x</a>'}.items():
+            with self.subTest(name=name):
+                texts = tree()
+                texts["guide.md"] += "\n" + line + "\n"
+                self.assertEqual(len(form_errors(texts, set(texts))), 1)
+        texts = tree()
+        for path in [p for p in texts if p.startswith("guide")]:
+            texts[path] += "\n![Logo](logo.png)\n\n```text\n<a href=\"code-is-fine\">\n```\n"
+        self.assertEqual(qa_errors(texts, set(texts) | {"logo.png"}), [])
+        self.assertEqual(qa_errors(texts), [f"guide{s}.md: missing image logo.png" for s in (".es", "", ".pt-BR")])
+        texts["guide.es.md"] = texts["guide.es.md"].replace("logo.png", "logo-es.png")
+        self.assertEqual(structure_errors(texts), ["guide.es.md: images differ from guide.md"])
+
+    def test_indented_fences_are_code(self):
+        self.assertEqual(blocks("  ```sql\n  SELECT 1;\n  ```\n# After\n")[1], [("sql", "  SELECT 1;")])
+        texts = tree()
+        for path in [p for p in texts if p.startswith("guide")]:
+            texts[path] += "\n- Step\n\n    ```sql\n    SELECT 1;\n    ```\n"
+        self.assertEqual(qa_errors(texts), [])
+        texts["guide.es.md"] = texts["guide.es.md"].replace("    SELECT 1;\n    ```",
+                                                            "    DELETE FROM products;\n    ```")
+        self.assertEqual(structure_errors(texts), ["guide.es.md: code blocks differ from guide.md"])
 
     def test_unclosed_fence_is_not_equal_to_a_closed_one(self):
         self.assertNotEqual(blocks("```sql\nSELECT 1;\n")[1], blocks("```sql\nSELECT 1;\n```\n")[1])
