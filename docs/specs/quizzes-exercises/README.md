@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-15.01 · Sprint 14 closure recorded
-- [ ] AC-15.02 · Trilingual specification and evidence scope
-- [ ] AC-15.03 · Catalog and schema 1.0.0 with 160 quizzes and 30 exercises
-- [ ] AC-15.04 · Stable IDs, formats, difficulty and recommended seniority for every record
-- [ ] AC-15.05 · 122 IDs, paths and dependencies preserved; 4 entries planned
-- [ ] AC-15.06 · Quiz checks and exercise solutions verified on both engines with exact results
-- [ ] AC-15.07 · Answer keys explain every answer; text rules are explicit
-- [ ] AC-15.08 · 12 generated pages match the catalog in all locales
-- [ ] AC-15.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-15.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-15.11 · Authorized squash and post-merge closure
+- [x] AC-15.01 · Sprint 14 closure recorded
+- [x] AC-15.02 · Trilingual specification and evidence scope
+- [x] AC-15.03 · Catalog and schema 1.0.0 with 160 quizzes and 30 exercises
+- [x] AC-15.04 · Stable IDs, formats, difficulty and recommended seniority for every record
+- [x] AC-15.05 · 122 IDs, paths and dependencies preserved; 4 entries planned
+- [x] AC-15.06 · Quiz checks and exercise solutions verified on both engines with exact results
+- [x] AC-15.07 · Answer keys explain every answer; text rules are explicit
+- [x] AC-15.08 · 12 generated pages match the catalog in all locales
+- [x] AC-15.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-15.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-15.11 · Authorized squash and post-merge closure
+
+Sprint 15 closed, 11/11 accepted. 2026-12-15 · main `560bb6bf46ac1c56fda0823edfaa98680c955bfe` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/16#issuecomment-7735055364) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49539881355).

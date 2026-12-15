@@ -21,6 +21,7 @@ LEVELS = ("junior", "mid-level", "senior")
 QUIZ_ENTRIES = {"junior": "m13.quiz-junior", "mid-level": "m13.quiz-mid", "senior": "m13.quiz-senior"}
 EXERCISE_ENTRY = "m13.exercises"
 PAGE_ENTRIES = (*QUIZ_ENTRIES.values(), EXERCISE_ENTRY)
+NEXT_SECTION = "m13.technical-questions"
 PREFIX = {"junior": "J", "mid-level": "M", "senior": "S"}
 SENIORITY = {"junior": "Junior", "mid-level": "Mid-level", "senior": "Senior"}
 LABELS = {
@@ -214,6 +215,9 @@ def render_page(index, catalog, manifest, locale):
         nav.append(f"[{labels['previous']}: {prev['titles'][locale]}]({base}{prev['localizedPaths'][locale]})")
     if index < len(PAGE_ENTRIES) - 1:
         nxt = entries[PAGE_ENTRIES[index + 1]]
+        nav.append(f"[{labels['next']}: {nxt['titles'][locale]}]({base}{nxt['localizedPaths'][locale]})")
+    elif entries[NEXT_SECTION]["status"] == "published":
+        nxt = entries[NEXT_SECTION]
         nav.append(f"[{labels['next']}: {nxt['titles'][locale]}]({base}{nxt['localizedPaths'][locale]})")
     parts.extend([f"## {labels['nav']}", " · ".join(nav)])
     return "\n\n".join(parts) + "\n"

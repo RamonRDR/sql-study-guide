@@ -10,7 +10,8 @@ from scripts.validate_curriculum import (
 
 # Modules whose lessons are all published; extend once per module sprint.
 PUBLISHED_MODULES = ("M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12")
-PUBLISHED_ENTRIES = ("m13.quiz-junior", "m13.quiz-mid", "m13.quiz-senior", "m13.exercises")
+PUBLISHED_ENTRIES = ("m13.quiz-junior", "m13.quiz-mid", "m13.quiz-senior", "m13.exercises",
+                     "m13.technical-questions")
 
 class CurriculumTests(unittest.TestCase):
     @classmethod

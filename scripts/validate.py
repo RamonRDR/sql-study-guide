@@ -71,6 +71,9 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/assessment_catalog.py",
                   "curriculum/assessment-catalog.json",
                   "schemas/assessment-catalog.schema.json",
+                  "scripts/interview_catalog.py",
+                  "curriculum/interview-catalog.json",
+                  "schemas/interview-catalog.schema.json",
                   "dataset/inventory/schema.sql",
                   "dataset/inventory/seed.sql")
 
