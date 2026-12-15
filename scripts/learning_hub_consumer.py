@@ -47,7 +47,7 @@ LOCKED_PATHS = (MANIFEST, *(m.CATALOG for m in CATALOGS.values()), SCHEMA, *(m.S
                 "dataset/inventory/schema.sql", "dataset/inventory/seed.sql")
 TRUSTED_SCHEMAS = (SCHEMA, *(m.SCHEMA for m in CATALOGS.values()))
 MAX_LOCK_BYTES = 32 * 1024
-MAX_FILES = 2048
+MAX_ENTRIES = 2048  # files and directories of the pinned tree
 MAX_BLOB_BYTES = 4 * 1024 * 1024
 MAX_TOTAL_BYTES = 32 * 1024 * 1024
 MAX_PATH = 240
@@ -133,19 +133,28 @@ def safe_path(path):
 def list_tree(repository, tree):
     if object_type(repository, tree) != "tree":
         raise Hold("objects")
-    entries, folded, spelled, total = {}, set(), {}, 0
-    for record in filter(None, git(repository, "ls-tree", "-r", "-z", "-l", "--full-tree", tree).split(b"\0")):
+    # -t lists every subtree too, so a directory is checked even when no file descends from it.
+    entries, folded, spelled, count, total = {}, set(), {}, 0, 0
+    for record in filter(None, git(repository, "ls-tree", "-r", "-t", "-z", "-l", "--full-tree", tree).split(b"\0")):
         try:
             header, raw_path = record.split(b"\t", 1)
             mode, kind, oid, size = header.decode("ascii").split()
             path = raw_path.decode("ascii")
-            size = int(size)
         except (UnicodeError, ValueError):
             raise Hold("tree") from None
-        if mode != "100644" or kind != "blob" or not FULL_ID.fullmatch(oid) or not safe_path(path):
+        count += 1
+        if count > MAX_ENTRIES or not FULL_ID.fullmatch(oid) or not safe_path(path):
             raise Hold("tree")
         key = path.casefold()
-        if key in folded or any(p in folded for p in prefixes(key)) or size > MAX_BLOB_BYTES:
+        if kind == "tree" and mode == "040000" and size == "-":
+            # One spelling per directory, and no file of the same folded name.
+            if spelled.setdefault(key, path) != path or key in folded:
+                raise Hold("tree")
+            continue
+        if mode != "100644" or kind != "blob" or not size.isdigit():
+            raise Hold("tree")
+        size = int(size)
+        if key in folded or key in spelled or size > MAX_BLOB_BYTES:
             raise Hold("tree")
         # Every directory prefix must keep one spelling, or Docs/ and docs/ merge on case-insensitive disks.
         for directory in prefixes(path):
@@ -154,7 +163,7 @@ def list_tree(repository, tree):
         folded.add(key)
         total += size
         entries[path] = (oid, size)
-        if len(entries) > MAX_FILES or total > MAX_TOTAL_BYTES:
+        if total > MAX_TOTAL_BYTES:
             raise Hold("tree")
     if any(p in folded for key in folded for p in prefixes(key)):
         raise Hold("tree")

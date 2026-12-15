@@ -65,6 +65,30 @@ class LearningHubConsumerTests(unittest.TestCase):
         lock = dict(self.reference, revision=commit, tree=tree, blobs=blobs)
         return self.write_lock(lock), lock
 
+    def with_root_trees(self, *names, depth=1):
+        """Add empty subtrees (nested depth levels) to the reference root; return a matching lock."""
+        empty = run(self.repo, "mktree", data=b"").decode().strip()
+        for _ in range(depth - 1):
+            empty = run(self.repo, "mktree", data=f"040000 tree {empty}\tlevel\n".encode()).decode().strip()
+        listing = run(self.repo, "ls-tree", "-z", self.reference["tree"])
+        listing += b"".join(f"040000 tree {empty}\t{name}".encode() + b"\0" for name in names)
+        tree = run(self.repo, "mktree", "-z", data=listing).decode().strip()
+        commit = run(self.repo, "commit-tree", tree, "-m", "fixture", env=IDENTITY).decode().strip()
+        lock = dict(self.reference, revision=commit, tree=tree)
+        return self.write_lock(lock)
+
+    def test_directory_entries_are_checked_without_files(self):
+        self.assertEqual(consume(str(self.repo), self.with_root_trees("drafts")), "PASS")
+        cases = {
+            "empty reserved Windows directory": (("CON",), 1),
+            "empty directory case collision": (("DOCS",), 1),
+            "empty unsafe directory name": (("my drafts",), 1),
+            "empty directory beyond depth": (("deep",), 17),
+        }
+        for name, (names, depth) in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(consume(str(self.repo), self.with_root_trees(*names, depth=depth)), "tree")
+
     def blob(self, path):
         return run(self.repo, "cat-file", "blob", f"{self.reference['revision']}:{path}")
 
