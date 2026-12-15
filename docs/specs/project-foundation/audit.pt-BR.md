@@ -68,3 +68,7 @@ Sprint 10 encerrada, 11/11 aceitos. 2026-12-15 · main `064745fca179f835933e2260
 ## Encerramento da Sprint 11
 
 Sprint 11 encerrada, 11/11 aceitos. 2026-12-15 · main `05cc49e1489f3a7fb66c6eeac0744463eb55a6a3` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719933825) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49438178902). Squash do HEAD auditado `95859d3`; tree `7f4d4d34bbdb2c4dcd57db498580692a8a3ed94d`, parent `064745f`, assinatura verificada; a revisão do Codex foi concluída sem achados depois de duas tentativas que não terminaram. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719147018).
+
+## Encerramento da Sprint 12
+
+Sprint 12 encerrada, 11/11 aceitos. 2026-12-15 · main `dc6a78c0dcab7e64bc2f1e2f784523ca7cf057f8` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/13#issuecomment-7722899910) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49459255825). Squash do HEAD auditado `ab53a3a`; tree `94d8588b34c146cabdae2fe79e214645476d88b5`, parent `05cc49e`, assinatura verificada; nenhum achado do Codex no trabalho do M10; um P1 que citava um commit inexistente no repositório foi respondido com evidências e resolvido antes da revisão final sem achados. [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/13#issuecomment-7720133735).

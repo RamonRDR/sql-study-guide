@@ -459,24 +459,25 @@ def session_statements(statements):
     return mapped
 
 
-def run_roles_session(prefix, executable):
+def run_roles_session(prefix, executable, name="roles-privileges", statements=ROLE_STATEMENTS,
+                      expected_rows=ROLE_ROWS, expected_errors=ROLE_ERRORS):
     if not can_create_roles(executable):
         if roles_required():
-            raise RuntimeError("PostgreSQL roles session required, but the current role cannot create roles")
-        print(f"{prefix} PostgreSQL roles-privileges: SKIP (the current role cannot create roles)")
+            raise RuntimeError(f"PostgreSQL {name} required, but the current role cannot create roles")
+        print(f"{prefix} PostgreSQL {name}: SKIP (the current role cannot create roles)")
         return
-    script = postgres_prelude() + ["\\set ON_ERROR_STOP off"] + session_statements(ROLE_STATEMENTS) + ["ROLLBACK;"]
+    script = postgres_prelude() + ["\\set ON_ERROR_STOP off"] + session_statements(statements) + ["ROLLBACK;"]
     result = psql(executable, "\n".join(script) + "\n")
     rows = [tuple(line.split(SEPARATOR)) for line in result.stdout.splitlines() if line]
     position = 0
-    for text in ROLE_ERRORS:
+    for text in expected_errors:
         found = result.stderr.find(text, position)
         if found < 0:
-            raise RuntimeError(f"PostgreSQL roles-privileges: missing error {text!r}: {result.stderr.strip()!r}")
+            raise RuntimeError(f"PostgreSQL {name}: missing error {text!r}: {result.stderr.strip()!r}")
         position = found + len(text)
-    if rows != ROLE_ROWS or result.stderr.count("ERROR:") != len(ROLE_ERRORS):
-        raise RuntimeError(f"PostgreSQL roles-privileges: unexpected {rows!r} {result.stderr.strip()!r}")
-    print(f"{prefix} PostgreSQL roles-privileges: {len(ROLE_STATEMENTS)} step(s); PASS")
+    if rows != expected_rows or result.stderr.count("ERROR:") != len(expected_errors):
+        raise RuntimeError(f"PostgreSQL {name}: unexpected {rows!r} {result.stderr.strip()!r}")
+    print(f"{prefix} PostgreSQL {name}: {len(statements)} step(s); PASS")
 
 
 def run(argv=None):

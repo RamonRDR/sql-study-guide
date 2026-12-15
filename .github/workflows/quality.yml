@@ -65,6 +65,8 @@ jobs:
         run: python -m scripts.m09_smoke
       - name: M10 examples (SQLite and Python)
         run: python -m scripts.m10_smoke
+      - name: M11 project checks (SQLite and Python)
+        run: python -m scripts.m11_smoke
 
   postgresql:
     name: PostgreSQL Smoke (ubuntu-latest)
@@ -113,6 +115,7 @@ jobs:
           python -m scripts.m08_smoke --postgres
           python -m scripts.m09_smoke --postgres
           python -m scripts.m10_smoke --postgres
+          python -m scripts.m11_smoke --postgres
       - name: Start preinstalled PostgreSQL and create login role
         run: |
           sudo systemctl start postgresql.service
@@ -135,3 +138,4 @@ jobs:
           python -m scripts.m08_smoke --postgres
           python -m scripts.m09_smoke --postgres
           python -m scripts.m10_smoke --postgres
+          python -m scripts.m11_smoke --postgres
