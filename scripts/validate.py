@@ -77,6 +77,9 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/mock_catalog.py",
                   "curriculum/mock-catalog.json",
                   "schemas/mock-catalog.schema.json",
+                  "scripts/learning_hub_consumer.py",
+                  "schemas/revision-lock.schema.json",
+                  "tests/fixtures/learning-hub/reference-lock.json",
                   "dataset/inventory/schema.sql",
                   "dataset/inventory/seed.sql")
 

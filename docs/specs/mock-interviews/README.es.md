@@ -12,14 +12,16 @@ Secuencia: especificación → casos fijos → contenido → validación y prueb
 
 ## Criterios de aceptación
 
-- [ ] AC-17.01 · Cierre del Sprint 16 registrado
-- [ ] AC-17.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-17.03 · Catálogo y esquema 1.0.0 con 3 simulacros cronometrados
-- [ ] AC-17.04 · IDs estables, dificultad, seniority recomendado y agendas de 30/45/60 minutos
-- [ ] AC-17.05 · 122 IDs, rutas y dependencias preservados; todas las entradas publicadas
-- [ ] AC-17.06 · Tres rondas por simulacro con preguntas, profundizaciones, respuestas modelo, anclas C/J/V/S y errores comunes
-- [ ] AC-17.07 · Rúbrica de la sesión con umbrales y veto crítico de seguridad explícitos
-- [ ] AC-17.08 · 9 páginas generadas idénticas al catálogo en los tres idiomas
-- [ ] AC-17.09 · Tres runners y job PostgreSQL aprobados con logs reales
-- [ ] AC-17.10 · Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-17.11 · Squash autorizado y cierre post-merge
+- [x] AC-17.01 · Cierre del Sprint 16 registrado
+- [x] AC-17.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-17.03 · Catálogo y esquema 1.0.0 con 3 simulacros cronometrados
+- [x] AC-17.04 · IDs estables, dificultad, seniority recomendado y agendas de 30/45/60 minutos
+- [x] AC-17.05 · 122 IDs, rutas y dependencias preservados; todas las entradas publicadas
+- [x] AC-17.06 · Tres rondas por simulacro con preguntas, profundizaciones, respuestas modelo, anclas C/J/V/S y errores comunes
+- [x] AC-17.07 · Rúbrica de la sesión con umbrales y veto crítico de seguridad explícitos
+- [x] AC-17.08 · 9 páginas generadas idénticas al catálogo en los tres idiomas
+- [x] AC-17.09 · Tres runners y job PostgreSQL aprobados con logs reales
+- [x] AC-17.10 · Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-17.11 · Squash autorizado y cierre post-merge
+
+Sprint 17 cerrado, 11/11 aceptados. 2026-12-15 · main `711f4c9cb4dfdfb12d079996c107b9077f29d63d` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/18#issuecomment-7738637271) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49563300611).

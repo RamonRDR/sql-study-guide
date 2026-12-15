@@ -88,3 +88,7 @@ Sprint 15 cerrado, 11/11 aceptados. 2026-12-15 · main `560bb6bf46ac1c56fda0823e
 ## Cierre del Sprint 16
 
 Sprint 16 cerrado, 11/11 aceptados. 2026-12-15 · main `497f09937a209e6aa256cd860d6b4d6af043e3ee` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/17#issuecomment-7737756939) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49557206529). Squash del HEAD auditado `db5f1cf`; tree `94b0b4733e32031beb54441ebc50d003643b1f12`, parent `560bb6b`, firma verificada; ocho hallazgos P2 válidos de contenido de Codex en cinco rondas de revisión se corrigieron, respondieron y resolvieron, una autorrevisión de las 60 respuestas añadió tres correcciones y la revisión final terminó sin hallazgos; [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/17#issuecomment-7737306657).
+
+## Cierre del Sprint 17
+
+Sprint 17 cerrado, 11/11 aceptados. 2026-12-15 · main `711f4c9cb4dfdfb12d079996c107b9077f29d63d` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/18#issuecomment-7738637271) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49563300611). Squash del HEAD auditado `9cbae12`; tree `59cdbbd926af25fa16da4581543dece2d8ff3567`, parent `497f099`, firma verificada; la revisión de Codex terminó sin hallazgos en la primera ronda; [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/18#issuecomment-7738149630).

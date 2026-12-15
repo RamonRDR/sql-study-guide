@@ -1,0 +1,27 @@
+{
+  "lockVersion": "1.0.0",
+  "guideId": "sql-study-guide",
+  "revision": "711f4c9cb4dfdfb12d079996c107b9077f29d63d",
+  "tree": "59cdbbd926af25fa16da4581543dece2d8ff3567",
+  "versions": {
+    "manifest": "0.2.0",
+    "references": "1.0.0",
+    "assessments": "1.0.0",
+    "interviews": "1.0.0",
+    "mocks": "1.0.0"
+  },
+  "blobs": {
+    "curriculum/manifest.json": "6af9a501bd06c86c31ecb98484d161faa7e8e127",
+    "curriculum/reference-catalog.json": "09ec6b386b9d19c5194717648fb6e3aff0a3a091",
+    "curriculum/assessment-catalog.json": "189606f3e1f99cfb9e145b9efb9c7bbbcee18ad4",
+    "curriculum/interview-catalog.json": "b5127895fbb7adcbab156a20334c5b12d0b514c4",
+    "curriculum/mock-catalog.json": "acfff85340c388c33c0041064bfabb88677d8ae7",
+    "schemas/curriculum-manifest.schema.json": "b2d449f034f7191fd97ea56ebb6501bd48566909",
+    "schemas/reference-catalog.schema.json": "f1dc36f55892bce2b051d329f93e85c27d636a43",
+    "schemas/assessment-catalog.schema.json": "36dc571fe6168aeb825838250461e3a8eb59291e",
+    "schemas/interview-catalog.schema.json": "f2542bf2fcf7a53baa3eff98a360138945f8e149",
+    "schemas/mock-catalog.schema.json": "926304cdcefa108638565e22bd5250b20c26efc9",
+    "dataset/inventory/schema.sql": "3b6e8665770afc2146c9eb7d42b2843a75f8934a",
+    "dataset/inventory/seed.sql": "2133ec9af3dd35ce38b818c6ed88289d1a8a90c2"
+  }
+}
