@@ -21,8 +21,8 @@
 - 16 · Entrevistas técnicas: cerrado
 - 17 · Simulacros de entrevista: cerrado
 - 18 · Fundación Learning Hub: cerrado
-- 19 · QA final del currículo: candidato, gates pendientes
-- 20 · Identidad visual: planificado
+- 19 · QA final del currículo: cerrado
+- 20 · Identidad visual: candidato, gates pendientes
 - 21 · README y presentación del repositorio: planificado
 - 22 · Release final v1.0.0: planificado
 
@@ -63,3 +63,5 @@ Sprint 16 cerrado, 11/11 aceptados. 2026-12-15 · main `497f09937a209e6aa256cd86
 Sprint 17 cerrado, 11/11 aceptados. 2026-12-15 · main `711f4c9cb4dfdfb12d079996c107b9077f29d63d` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/18#issuecomment-7738637271) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49563300611).
 
 Sprint 18 cerrado, 11/11 aceptados. 2026-12-15 · main `4d83a4988cc883602226e7c4afc22adcc441784d` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/19#issuecomment-7740197646) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49574316155).
+
+Sprint 19 cerrado, 11/11 aceptados. 2026-12-15 · main `f702ae62602e56c8871efad20053881a78816104` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7741606235) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49583060310).
