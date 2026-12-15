@@ -134,11 +134,22 @@ def locale_link_errors(texts):
     return errors
 
 
+def canonical_result(body, locale):
+    """Map a localized empty-result marker to English; an untranslated English marker stays distinct."""
+    lines = []
+    for line in body.split("\n"):
+        if locale != "en" and line == NO_ROWS["en"]:
+            line = "\0untranslated " + line
+        elif line == NO_ROWS[locale]:
+            line = NO_ROWS["en"]
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def shape(path, text, locale="en"):
     """Locale-independent outline of a page: what translation must not change."""
     prose, code = blocks(text)
-    marker = re.compile(r"(?m)^" + re.escape(NO_ROWS[locale]) + "$")
-    code = [(info, marker.sub(NO_ROWS["en"], body) if info == "text" else body) for info, body in code]
+    code = [(info, canonical_result(body, locale) if info == "text" else body) for info, body in code]
     local, external = collections.Counter(), collections.Counter()
     for target in links(text):
         destination, _ = resolve(path, target)

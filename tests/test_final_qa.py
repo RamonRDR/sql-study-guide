@@ -118,6 +118,9 @@ class FinalQaTests(unittest.TestCase):
         texts["guide.es.md"] = texts["guide.es.md"].replace(NO_ROWS["es"], NO_ROWS["pt-BR"])
         self.assertEqual(structure_errors(texts), ["guide.es.md: code blocks differ from guide.md"])
         texts = tree()
+        texts["guide.pt-BR.md"] = texts["guide.pt-BR.md"].replace(NO_ROWS["pt-BR"], NO_ROWS["en"])
+        self.assertEqual(structure_errors(texts), ["guide.pt-BR.md: code blocks differ from guide.md"])
+        texts = tree()
         texts["guide.pt-BR.md"] = texts["guide.pt-BR.md"].replace("SELECT 1;", NO_ROWS["pt-BR"])
         self.assertEqual(structure_errors(texts), ["guide.pt-BR.md: code blocks differ from guide.md"])
 
