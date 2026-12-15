@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RamonRDR/sql-study-guide/schemas/revision-lock.schema.json",
+  "title": "SQL Study Guide revision lock 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lockVersion",
+    "guideId",
+    "revision",
+    "tree",
+    "versions",
+    "blobs"
+  ],
+  "properties": {
+    "lockVersion": {
+      "const": "1.0.0"
+    },
+    "guideId": {
+      "const": "sql-study-guide"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "[0-9a-f]{40}"
+    },
+    "tree": {
+      "type": "string",
+      "pattern": "[0-9a-f]{40}"
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest",
+        "references",
+        "assessments",
+        "interviews",
+        "mocks"
+      ],
+      "properties": {
+        "manifest": {
+          "const": "0.2.0"
+        },
+        "references": {
+          "const": "1.0.0"
+        },
+        "assessments": {
+          "const": "1.0.0"
+        },
+        "interviews": {
+          "const": "1.0.0"
+        },
+        "mocks": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "blobs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "curriculum/manifest.json",
+        "curriculum/reference-catalog.json",
+        "curriculum/assessment-catalog.json",
+        "curriculum/interview-catalog.json",
+        "curriculum/mock-catalog.json",
+        "schemas/curriculum-manifest.schema.json",
+        "schemas/reference-catalog.schema.json",
+        "schemas/assessment-catalog.schema.json",
+        "schemas/interview-catalog.schema.json",
+        "schemas/mock-catalog.schema.json",
+        "dataset/inventory/schema.sql",
+        "dataset/inventory/seed.sql"
+      ],
+      "properties": {
+        "curriculum/manifest.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "curriculum/reference-catalog.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "curriculum/assessment-catalog.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "curriculum/interview-catalog.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "curriculum/mock-catalog.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "schemas/curriculum-manifest.schema.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "schemas/reference-catalog.schema.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "schemas/assessment-catalog.schema.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "schemas/interview-catalog.schema.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "schemas/mock-catalog.schema.json": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "dataset/inventory/schema.sql": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        },
+        "dataset/inventory/seed.sql": {
+          "type": "string",
+          "pattern": "[0-9a-f]{40}"
+        }
+      }
+    }
+  }
+}

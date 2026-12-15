@@ -20,7 +20,7 @@
 - 15 · Quizzes & Exercises: closed
 - 16 · Technical Interviews: closed
 - 17 · Mock Interviews: candidate, gates pending
-- 18 · Learning Hub Foundation: planned
+- 18 · Learning Hub Foundation: candidate, gates pending
 - 19 · Curriculum Final QA: planned
 - 20 · Visual Identity: planned
 - 21 · README & Repository Presentation: planned

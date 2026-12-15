@@ -20,7 +20,7 @@
 - 15 · Quizzes e exercícios: encerrada
 - 16 · Entrevistas técnicas: encerrada
 - 17 · Simulados de entrevista: candidata, gates pendentes
-- 18 · Fundação Learning Hub: planejado
+- 18 · Fundação Learning Hub: candidata, gates pendentes
 - 19 · QA final do currículo: planejado
 - 20 · Identidade visual: planejado
 - 21 · README e apresentação do repositório: planejado
