@@ -23,8 +23,8 @@
 - 18 · Learning Hub Foundation: closed
 - 19 · Curriculum Final QA: closed
 - 20 · Visual Identity: closed
-- 21 · README & Repository Presentation: candidate, gates pending
-- 22 · Final Release v1.0.0: planned
+- 21 · README & Repository Presentation: closed
+- 22 · Final Release v1.0.0: candidate, gates pending
 
 Sprint 00 discovery approved on 2026-12-12; scope of sprints 00–22 approved in batch, squash authorized per PR. Integration after release requires separate approval.
 
@@ -67,3 +67,5 @@ Sprint 18 closed, 11/11 accepted. 2026-12-15 · main `4d83a4988cc883602226e7c4af
 Sprint 19 closed, 11/11 accepted. 2026-12-15 · main `f702ae62602e56c8871efad20053881a78816104` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7741606235) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49583060310).
 
 Sprint 20 closed, 11/11 accepted. 2026-12-15 · main `a850d0cb41a10117ed8d00bbe05f93196db20892` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7745063407) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756).
+
+Sprint 21 closed, 11/11 accepted. 2026-12-15 · main `8ed72d164dbbbb44e26b0f0943d4c7becd8f77f2` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/22#issuecomment-7747617812) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479).

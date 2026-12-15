@@ -12,14 +12,16 @@ The three READMEs pass the bootstrap validator and final QA: same structure, sam
 
 ## Acceptance criteria
 
-- [ ] AC-21.01 · Sprint 20 closure recorded
-- [ ] AC-21.02 · Trilingual specification
-- [ ] AC-21.03 · Layout chosen by the maintainer: the Git Study Guide pattern
-- [ ] AC-21.04 · Three READMEs with banner, language badges, Learning Hub block, maintainer links and technical badges
-- [ ] AC-21.05 · Learning roadmap built from the manifest; counts match the catalogs
-- [ ] AC-21.06 · Language badges copied byte for byte from a released version
-- [ ] AC-21.07 · Final QA follows plain HTML links and images and refuses other forms, with the localized variant rules
-- [ ] AC-21.08 · Discriminating tests for each new rule; the repository passes
-- [ ] AC-21.09 · Renderers, catalogs and the reference lock unchanged and the consumer still passes
-- [ ] AC-21.10 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
-- [ ] AC-21.11 · Authorized squash, post-merge closure and social preview uploaded by the maintainer
+- [x] AC-21.01 · Sprint 20 closure recorded
+- [x] AC-21.02 · Trilingual specification
+- [x] AC-21.03 · Layout chosen by the maintainer: the Git Study Guide pattern
+- [x] AC-21.04 · Three READMEs with banner, language badges, Learning Hub block, maintainer links and technical badges
+- [x] AC-21.05 · Learning roadmap built from the manifest; counts match the catalogs
+- [x] AC-21.06 · Language badges copied byte for byte from a released version
+- [x] AC-21.07 · Final QA follows plain HTML links and images and refuses other forms, with the localized variant rules
+- [x] AC-21.08 · Discriminating tests for each new rule; the repository passes
+- [x] AC-21.09 · Renderers, catalogs and the reference lock unchanged and the consumer still passes
+- [x] AC-21.10 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
+- [x] AC-21.11 · Authorized squash, post-merge closure and social preview uploaded by the maintainer
+
+Sprint 21 closed, 11/11 accepted. 2026-12-15 · main `8ed72d164dbbbb44e26b0f0943d4c7becd8f77f2` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/22#issuecomment-7747617812) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479).

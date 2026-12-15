@@ -104,3 +104,7 @@ Sprint 19 cerrado, 11/11 aceptados. 2026-12-15 · main `f702ae62602e56c8871efad2
 ## Cierre del Sprint 20
 
 Sprint 20 cerrado, 11/11 aceptados. 2026-12-15 · main `a850d0cb41a10117ed8d00bbe05f93196db20892` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7745063407) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756). Squash del HEAD auditado `36c3214`; tree `fd0cc4f3f31530b0cc78f2a47cea2f2023b01100`, parent `f702ae6`, firma verificada; la Codex Review en el HEAD exacto terminó sin hallazgos, y el mantenedor eligió el símbolo y el color y aprobó el arte; [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7744210386).
+
+## Cierre del Sprint 21
+
+Sprint 21 cerrado, 11/11 aceptados. 2026-12-15 · main `8ed72d164dbbbb44e26b0f0943d4c7becd8f77f2` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/22#issuecomment-7747617812) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479). Squash del HEAD auditado `609aa4a`; tree `10950d5c0f5c19a029f431c6145143902e5b0967`, parent `a850d0c`, firma verificada; dos hallazgos P1 de Codex que citaban commits del entorno de revisión ausentes de este repositorio se respondieron con evidencias y se resolvieron sin cambios de código, la revisión final terminó sin hallazgos, y el mantenedor confirmó la subida de la vista previa social; [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/22#issuecomment-7746539791).

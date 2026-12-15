@@ -57,10 +57,10 @@
 
 <p align="center"><strong>Testes e execução</strong></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756"><img alt="Ubuntu 190 tests PASS" src="https://img.shields.io/badge/Ubuntu-190%20tests%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756"><img alt="Windows 190 tests PASS" src="https://img.shields.io/badge/Windows-190%20tests%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756"><img alt="macOS 190 tests PASS" src="https://img.shields.io/badge/macOS-190%20tests%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756"><img alt="PostgreSQL smoke PASS" src="https://img.shields.io/badge/PostgreSQL%20smoke-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="Ubuntu 192 tests PASS" src="https://img.shields.io/badge/Ubuntu-192%20tests%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="Windows 192 tests PASS" src="https://img.shields.io/badge/Windows-192%20tests%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="macOS 192 tests PASS" src="https://img.shields.io/badge/macOS-192%20tests%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="PostgreSQL smoke PASS" src="https://img.shields.io/badge/PostgreSQL%20smoke-PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -68,11 +68,11 @@
 <p align="center"><strong>Documentação e integridade do repositório</strong></p>
 <p align="center">
   <img alt="Documentation EN · PT-BR · ES" src="https://img.shields.io/badge/Documentation-EN%20%C2%B7%20PT--BR%20%C2%B7%20ES-176B87" />
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756"><img alt="Curriculum contract PASS" src="https://img.shields.io/badge/Curriculum%20contract-PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756"><img alt="Final QA PASS" src="https://img.shields.io/badge/Final%20QA-PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756"><img alt="Locale links PASS" src="https://img.shields.io/badge/Locale%20links-PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756"><img alt="Secrets check PASS" src="https://img.shields.io/badge/Secrets%20check-PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756"><img alt="Learning Hub contract PASS" src="https://img.shields.io/badge/Learning%20Hub%20contract-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="Curriculum contract PASS" src="https://img.shields.io/badge/Curriculum%20contract-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="Final QA PASS" src="https://img.shields.io/badge/Final%20QA-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="Locale links PASS" src="https://img.shields.io/badge/Locale%20links-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="Secrets check PASS" src="https://img.shields.io/badge/Secrets%20check-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="Learning Hub contract PASS" src="https://img.shields.io/badge/Learning%20Hub%20contract-PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -84,7 +84,7 @@
   <a href="../../quizzes/junior/README.pt-BR.md"><img alt="Assessments 253" src="https://img.shields.io/badge/Assessments-253-5B21B6" /></a>
   <a href="../../docs/roadmap.pt-BR.md"><img alt="SDD Specifications" src="https://img.shields.io/badge/SDD-Specifications-5B21B6" /></a>
 </p>
-<sub>Snapshot de qualidade verificado: <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756">GitHub Actions run 49607403756</a>. Main pós-merge a850d0c, 2026-12-15 UTC. Contagens são snapshots, não métricas ao vivo. Cada job de SO roda a mesma suíte de 190 testes; não some. A checagem de segredos é heurística, e as checagens de links cobrem páginas rastreadas, não a disponibilidade de URLs externas.</sub>
+<sub>Snapshot de qualidade verificado: <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479">GitHub Actions run 49626656479</a>. Main pós-merge 8ed72d1, 2026-12-15 UTC. Contagens são snapshots, não métricas ao vivo. Cada job de SO roda a mesma suíte de 192 testes; não some. A checagem de segredos é heurística, e as checagens de links cobrem páginas rastreadas, não a disponibilidade de URLs externas.</sub>
 <!-- technical-badges:end -->
 
 </div>
@@ -123,7 +123,7 @@ Um computador, um terminal e SQLite 3.35 ou mais recente; [instalando o SQLite](
 
 ## Status atual
 
-**SQL Study Guide, fundação encerrada.** Os 14 módulos (M00–M13) estão publicados: 122 entradas, 100 operações de referência catalogadas em 12 categorias, 8 projetos práticos e 253 registros de avaliação (160 quizzes, 30 exercícios SQL, 60 perguntas técnicas e 3 simulados de 30, 45 e 60 minutos, na ordem Junior, Mid-level e Senior). Idiomas e variantes de dialeto não multiplicam contagens. v1.0.0 é meta, não release publicada; veja o [roadmap](../../docs/roadmap.pt-BR.md). O contrato versionado do Learning Hub e seu lock de referência estão preparados; a integração com o site é trabalho separado.
+**SQL Study Guide 1.0.** Os 14 módulos (M00–M13) estão publicados: 122 entradas, 100 operações de referência catalogadas em 12 categorias, 8 projetos práticos e 253 registros de avaliação (160 quizzes, 30 exercícios SQL, 60 perguntas técnicas e 3 simulados de 30, 45 e 60 minutos, na ordem Junior, Mid-level e Senior). Idiomas e variantes de dialeto não multiplicam contagens. Notas da release: [v1.0.0](../../docs/releases/v1.0.0.pt-BR.md); as versões oficiais publicadas estão listadas em [Releases](https://github.com/RamonRDR/sql-study-guide/releases). O contrato versionado do Learning Hub e seu lock de referência estão preparados; a integração com o site é trabalho separado.
 
 - [Handoff do Learning Hub](../../docs/specs/learning-hub-foundation/handoff.pt-BR.md)
 
