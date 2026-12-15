@@ -12,14 +12,16 @@ Secuencia: especificación → casos fijos → contenido → validación y prueb
 
 ## Criterios de aceptación
 
-- [ ] AC-10.01 · Cierre del Sprint 09 registrado después de su merge
-- [ ] AC-10.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-10.03 · Exactamente ocho lecciones del M08, 24 archivos localizados
-- [ ] AC-10.04 · Estructura controlada, objetivos y navegación validados
-- [ ] AC-10.05 · 122 IDs, rutas y dependencias preservados; 44 entradas planificadas
-- [ ] AC-10.06 · Reglas de modelado y comprobaciones de formas normales verificadas en ambos motores con tablas temporales
-- [ ] AC-10.07 · Diferencias de catálogo y conversión de identificadores explícitas
-- [ ] AC-10.08 · Toda sentencia publicada verificada y presente en los tres idiomas
-- [ ] AC-10.09 · Tres runners y job PostgreSQL aprobados con logs reales
-- [ ] AC-10.10 · Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-10.11 · Squash autorizado y cierre post-merge
+- [x] AC-10.01 · Cierre del Sprint 09 registrado después de su merge
+- [x] AC-10.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-10.03 · Exactamente ocho lecciones del M08, 24 archivos localizados
+- [x] AC-10.04 · Estructura controlada, objetivos y navegación validados
+- [x] AC-10.05 · 122 IDs, rutas y dependencias preservados; 44 entradas planificadas
+- [x] AC-10.06 · Reglas de modelado y comprobaciones de formas normales verificadas en ambos motores con tablas temporales
+- [x] AC-10.07 · Diferencias de catálogo y conversión de identificadores explícitas
+- [x] AC-10.08 · Toda sentencia publicada verificada y presente en los tres idiomas
+- [x] AC-10.09 · Tres runners y job PostgreSQL aprobados con logs reales
+- [x] AC-10.10 · Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-10.11 · Squash autorizado y cierre post-merge
+
+Sprint 10 cerrado, 11/11 aceptados. 2026-12-15 · main `064745fca179f835933e2260aeb4f7134084bb38` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/11#issuecomment-7718870287) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49429489305).

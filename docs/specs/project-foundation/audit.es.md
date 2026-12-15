@@ -60,3 +60,7 @@ Sprint 08 cerrado, 11/11 aceptados. 2026-12-14 · main `a265c00746c122c780293254
 ## Cierre del Sprint 09
 
 Sprint 09 cerrado, 11/11 aceptados. 2026-12-14 · main `e74be7edc28286c5e889cdb4862fc94b48144901` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718084019) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49424500359). Squash del HEAD auditado `811887c`; tree `cafcb5641945a6ccf2c6e431eafe4f93507292e3`, parent `a265c00`, firma verificada; un hallazgo P2 de Codex (el ejemplo de savepoint inexistente se ejecutaba fuera de una transacción) corregido y resuelto antes de la revisión final sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/10#issuecomment-7718050042).
+
+## Cierre del Sprint 10
+
+Sprint 10 cerrado, 11/11 aceptados. 2026-12-15 · main `064745fca179f835933e2260aeb4f7134084bb38` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/11#issuecomment-7718870287) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49429489305). Squash del HEAD auditado `db97705`; tree `3b1adbf55cb88b7b54026b5485554b0efcf3ff54`, parent `e74be7e`, firma verificada; tres hallazgos P2 de Codex (la descomposición en BCNF incompleta, la división de la 2FN incompleta y la conciliación que ocultaba grupos ausentes) corregidos y resueltos antes de la revisión final sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/11#issuecomment-7718243434).
