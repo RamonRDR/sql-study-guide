@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-19.01 · Sprint 18 closure recorded
-- [ ] AC-19.02 · Trilingual specification
-- [ ] AC-19.03 · Locale parity for every tracked Markdown page, with documented exemptions
-- [ ] AC-19.04 · Heading anchors resolve and localized pages link to same-locale pages
-- [ ] AC-19.05 · Structural parity: heading levels, verbatim code, tables, lists and links
-- [ ] AC-19.06 · Stated inventory matches the manifest and catalogs
-- [ ] AC-19.07 · Consistency fix limited to the project page's empty-result marker; renderers, catalogs and the reference lock unchanged and the consumer still passes
-- [ ] AC-19.08 · Discriminating synthetic tests for every check; the repository passes
-- [ ] AC-19.09 · Handoff documents how tooling changes affect older pins
-- [ ] AC-19.10 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
-- [ ] AC-19.11 · Authorized squash and post-merge closure
+- [x] AC-19.01 · Sprint 18 closure recorded
+- [x] AC-19.02 · Trilingual specification
+- [x] AC-19.03 · Locale parity for every tracked Markdown page, with documented exemptions
+- [x] AC-19.04 · Heading anchors resolve and localized pages link to same-locale pages
+- [x] AC-19.05 · Structural parity: heading levels, verbatim code, tables, lists and links
+- [x] AC-19.06 · Stated inventory matches the manifest and catalogs
+- [x] AC-19.07 · Consistency fix limited to the project page's empty-result marker; renderers, catalogs and the reference lock unchanged and the consumer still passes
+- [x] AC-19.08 · Discriminating synthetic tests for every check; the repository passes
+- [x] AC-19.09 · Handoff documents how tooling changes affect older pins
+- [x] AC-19.10 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
+- [x] AC-19.11 · Authorized squash and post-merge closure
+
+Sprint 19 closed, 11/11 accepted. 2026-12-15 · main `f702ae62602e56c8871efad20053881a78816104` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7741606235) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49583060310).

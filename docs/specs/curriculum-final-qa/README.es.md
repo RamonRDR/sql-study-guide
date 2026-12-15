@@ -12,14 +12,16 @@ Secuencia: especificación → casos fijos → contenido → validación y prueb
 
 ## Criterios de aceptación
 
-- [ ] AC-19.01 · Cierre del Sprint 18 registrado
-- [ ] AC-19.02 · Especificación trilingüe
-- [ ] AC-19.03 · Paridad de idiomas para cada página Markdown rastreada, con exenciones documentadas
-- [ ] AC-19.04 · Las anclas de título se resuelven y las páginas localizadas enlazan a páginas del mismo idioma
-- [ ] AC-19.05 · Paridad estructural: niveles de título, código idéntico, tablas, listas y enlaces
-- [ ] AC-19.06 · El inventario declarado coincide con el manifest y los catálogos
-- [ ] AC-19.07 · Corrección de consistencia limitada al marcador de resultado vacío de la página del proyecto; renderizadores, catálogos y el lock de referencia sin cambios y el consumidor sigue pasando
-- [ ] AC-19.08 · Pruebas sintéticas discriminantes para cada comprobación; el repositorio pasa
-- [ ] AC-19.09 · El handoff documenta cómo los cambios de herramientas afectan a pines antiguos
-- [ ] AC-19.10 · Tres runners y job PostgreSQL aprobados con logs reales; Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-19.11 · Squash autorizado y cierre post-merge
+- [x] AC-19.01 · Cierre del Sprint 18 registrado
+- [x] AC-19.02 · Especificación trilingüe
+- [x] AC-19.03 · Paridad de idiomas para cada página Markdown rastreada, con exenciones documentadas
+- [x] AC-19.04 · Las anclas de título se resuelven y las páginas localizadas enlazan a páginas del mismo idioma
+- [x] AC-19.05 · Paridad estructural: niveles de título, código idéntico, tablas, listas y enlaces
+- [x] AC-19.06 · El inventario declarado coincide con el manifest y los catálogos
+- [x] AC-19.07 · Corrección de consistencia limitada al marcador de resultado vacío de la página del proyecto; renderizadores, catálogos y el lock de referencia sin cambios y el consumidor sigue pasando
+- [x] AC-19.08 · Pruebas sintéticas discriminantes para cada comprobación; el repositorio pasa
+- [x] AC-19.09 · El handoff documenta cómo los cambios de herramientas afectan a pines antiguos
+- [x] AC-19.10 · Tres runners y job PostgreSQL aprobados con logs reales; Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-19.11 · Squash autorizado y cierre post-merge
+
+Sprint 19 cerrado, 11/11 aceptados. 2026-12-15 · main `f702ae62602e56c8871efad20053881a78816104` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7741606235) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49583060310).

@@ -96,3 +96,7 @@ Sprint 17 encerrada, 11/11 aceitos. 2026-12-15 · main `711f4c9cb4dfdfb12d079996
 ## Encerramento da Sprint 18
 
 Sprint 18 encerrada, 11/11 aceitos. 2026-12-15 · main `4d83a4988cc883602226e7c4afc22adcc441784d` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/19#issuecomment-7740197646) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49574316155). Squash do HEAD auditado `b14172e`; tree `a32a760b0bc66a924b984891f19a378933f338f6`, parent `711f4c9`, assinatura verificada; seis apontamentos P2 válidos do Codex em cinco rodadas de revisão e uma falha de fixture só no Windows foram corrigidos, respondidos e resolvidos, e a revisão final terminou sem apontamentos; [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/19#issuecomment-7739700345).
+
+## Encerramento da Sprint 19
+
+Sprint 19 encerrada, 11/11 aceitos. 2026-12-15 · main `f702ae62602e56c8871efad20053881a78816104` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7741606235) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49583060310). Squash do HEAD auditado `0584926`; tree `6ec84b1261ad0c435c68396e724c057ec8ee5563`, parent `4d83a49`, assinatura verificada; seis apontamentos P2 válidos do Codex em cinco rodadas de revisão e uma falha de revisão do lado do Codex foram corrigidos, respondidos, resolvidos ou solicitados de novo, e a revisão final terminou sem apontamentos; [Auditoria final pré-merge](https://github.com/RamonRDR/sql-study-guide/pull/20#issuecomment-7740900084).
