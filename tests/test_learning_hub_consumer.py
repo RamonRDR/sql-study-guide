@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -72,6 +73,29 @@ class LearningHubConsumerTests(unittest.TestCase):
         self.assertEqual(consume(str(self.repo), str(ROOT / REFERENCE_LOCK)), "PASS")
         self.assertEqual(set(self.reference["blobs"]), set(LOCKED_PATHS))
 
+    def test_lock_schema_patterns_are_anchored(self):
+        # Standard JSON Schema validators search patterns; only anchors make them match whole IDs.
+        schema = json.loads((ROOT / "schemas/revision-lock.schema.json").read_text(encoding="utf-8"))
+        patterns = []
+
+        def walk(node):
+            if isinstance(node, dict):
+                if "pattern" in node:
+                    patterns.append(node["pattern"])
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+
+        walk(schema)
+        self.assertEqual(len(patterns), 2 + len(LOCKED_PATHS))
+        full = self.reference["revision"]
+        for pattern in patterns:
+            self.assertTrue(re.search(pattern, full))
+            for value in ("x" + full, full + "0", full[:39], full.upper()):
+                self.assertIsNone(re.search(pattern, value), (pattern, value))
+
     def test_invalid_locks_are_rejected(self):
         ref = self.reference
         cases = {
@@ -116,6 +140,7 @@ class LearningHubConsumerTests(unittest.TestCase):
             "symlink": [("docs/link.md", "120000", b"../README.md")],
             "executable": [("scripts/run.sh", "100755", b"echo\n")],
             "case collision": [("readme.md", "100644", b"# Copy\n")],
+            "directory case collision": [("Docs/extra.md", "100644", b"# Extra\n")],
             "space in name": [("docs/notes draft.md", "100644", b"# Notes\n")],
             "non-ASCII name": [("docs/notas-ç.md".encode("utf-8").decode("latin-1"), "100644", b"# N\n")],
             "reserved Windows name": [("docs/CON.md", "100644", b"# N\n")],

@@ -133,7 +133,7 @@ def safe_path(path):
 def list_tree(repository, tree):
     if object_type(repository, tree) != "tree":
         raise Hold("objects")
-    entries, folded, total = {}, set(), 0
+    entries, folded, spelled, total = {}, set(), {}, 0
     for record in filter(None, git(repository, "ls-tree", "-r", "-z", "-l", "--full-tree", tree).split(b"\0")):
         try:
             header, raw_path = record.split(b"\t", 1)
@@ -147,6 +147,10 @@ def list_tree(repository, tree):
         key = path.casefold()
         if key in folded or any(p in folded for p in prefixes(key)) or size > MAX_BLOB_BYTES:
             raise Hold("tree")
+        # Every directory prefix must keep one spelling, or Docs/ and docs/ merge on case-insensitive disks.
+        for directory in prefixes(path):
+            if spelled.setdefault(directory.casefold(), directory) != directory:
+                raise Hold("tree")
         folded.add(key)
         total += size
         entries[path] = (oid, size)

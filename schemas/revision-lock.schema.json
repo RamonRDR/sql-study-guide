@@ -21,11 +21,11 @@
     },
     "revision": {
       "type": "string",
-      "pattern": "[0-9a-f]{40}"
+      "pattern": "^[0-9a-f]{40}$"
     },
     "tree": {
       "type": "string",
-      "pattern": "[0-9a-f]{40}"
+      "pattern": "^[0-9a-f]{40}$"
     },
     "versions": {
       "type": "object",
@@ -75,51 +75,51 @@
       "properties": {
         "curriculum/manifest.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "curriculum/reference-catalog.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "curriculum/assessment-catalog.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "curriculum/interview-catalog.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "curriculum/mock-catalog.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "schemas/curriculum-manifest.schema.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "schemas/reference-catalog.schema.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "schemas/assessment-catalog.schema.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "schemas/interview-catalog.schema.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "schemas/mock-catalog.schema.json": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "dataset/inventory/schema.sql": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         },
         "dataset/inventory/seed.sql": {
           "type": "string",
-          "pattern": "[0-9a-f]{40}"
+          "pattern": "^[0-9a-f]{40}$"
         }
       }
     }
