@@ -52,7 +52,9 @@ class LearningHubConsumerTests(unittest.TestCase):
                 run(self.repo, "update-index", "--force-remove", "--", path, env=env)
             else:
                 oid = run(self.repo, "hash-object", "-w", "--stdin", data=data).decode().strip()
-                run(self.repo, "update-index", "--add", "--cacheinfo", f"{mode},{oid},{path}", env=env)
+                # Fixtures are hostile on purpose: let Git for Windows index names it would refuse.
+                run(self.repo, "-c", "core.protectNTFS=false", "update-index", "--add", "--cacheinfo",
+                    f"{mode},{oid},{path}", env=env)
         tree = run(self.repo, "write-tree", env=env).decode().strip()
         commit = run(self.repo, "commit-tree", tree, "-m", "fixture", env=IDENTITY).decode().strip()
         blobs = {}
