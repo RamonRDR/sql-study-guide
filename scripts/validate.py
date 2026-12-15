@@ -74,6 +74,9 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/interview_catalog.py",
                   "curriculum/interview-catalog.json",
                   "schemas/interview-catalog.schema.json",
+                  "scripts/mock_catalog.py",
+                  "curriculum/mock-catalog.json",
+                  "schemas/mock-catalog.schema.json",
                   "dataset/inventory/schema.sql",
                   "dataset/inventory/seed.sql")
 

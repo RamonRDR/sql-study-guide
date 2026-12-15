@@ -4,7 +4,7 @@
 
 Study. Understand. Practice.
 
-A free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; v1.0.0 is a target, not a published release. Learn relational modeling, queries, integrity, transactions, performance and secure data access with SQLite (primary) and PostgreSQL (secondary), locally and without paid services. M00 to M10 lessons, the eight M11 practical projects, the M12 SQL reference (100 operations in 12 categories), the M13 [quizzes](quizzes/junior/README.md) (160), [SQL exercises](exercises/README.md) (30) and [technical interview questions](interviews/questions/README.md) (60), and the practice dataset are available in this repository; mock interviews are planned.
+A free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; v1.0.0 is a target, not a published release. Learn relational modeling, queries, integrity, transactions, performance and secure data access with SQLite (primary) and PostgreSQL (secondary), locally and without paid services. M00 to M10 lessons, the eight M11 practical projects, the M12 SQL reference (100 operations in 12 categories), the M13 [quizzes](quizzes/junior/README.md) (160), [SQL exercises](exercises/README.md) (30) and [technical interview questions](interviews/questions/README.md) (60), the [mock interviews](interviews/mocks/junior/README.md) (3: 30, 45 and 60 minutes) and the practice dataset are available in this repository.
 
 [Start M00: Databases and DBMSs](modules/m00/what-is-a-database/README.md)
 

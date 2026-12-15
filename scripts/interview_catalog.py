@@ -18,11 +18,12 @@ SCHEMA = "schemas/interview-catalog.schema.json"
 SPEC = "docs/specs/technical-interviews/README"
 ENTRY = "m13.technical-questions"
 PREVIOUS = "m13.exercises"
+NEXT = "m13.mock-junior"
 LEVELS = ("junior", "mid-level", "senior")
 DIMENSIONS = ("C", "J", "V", "S")
 LABELS = {
     "en": {"objective": "Objective", "prerequisites": "Prerequisites", "rubric": "Instructions and human rubric",
-           "nav": "Navigation", "guide": "Guide", "previous": "Previous", "difficulty": "Difficulty",
+           "nav": "Navigation", "guide": "Guide", "next": "Next", "previous": "Previous", "difficulty": "Difficulty",
            "seniority": "Recommended seniority", "sources": "Curriculum references", "question": "Question",
            "model": "Model answer", "anchors": "Evaluation anchors (0–2 points each)", "errors": "Common errors",
            "follow": "Follow-up", "catalog": "Canonical catalog", "spec": "Technical specification",
@@ -39,7 +40,7 @@ LABELS = {
                    "{senior} Senior points. Follow-ups probe depth and add no points. This is self-assessment "
                    "or interview practice, not an automatic grader, a certification or a hiring promise."},
     "pt-BR": {"objective": "Objetivo", "prerequisites": "Pré-requisitos", "rubric": "Instruções e rubrica humana",
-              "nav": "Navegação", "guide": "Guia", "previous": "Anterior", "difficulty": "Dificuldade",
+              "nav": "Navegação", "guide": "Guia", "next": "Próximo", "previous": "Anterior", "difficulty": "Dificuldade",
               "seniority": "Senioridade recomendada", "sources": "Referências curriculares", "question": "Pergunta",
               "model": "Resposta modelo", "anchors": "Âncoras de avaliação (0–2 pontos cada)",
               "errors": "Erros comuns", "follow": "Aprofundamento", "catalog": "Catálogo canônico",
@@ -59,7 +60,7 @@ LABELS = {
                       "somam pontos. É autoavaliação ou treino de entrevista, não um corretor automático, uma "
                       "certificação nem uma promessa de contratação."},
     "es": {"objective": "Objetivo", "prerequisites": "Prerrequisitos", "rubric": "Instrucciones y rúbrica humana",
-           "nav": "Navegación", "guide": "Guía", "previous": "Anterior", "difficulty": "Dificultad",
+           "nav": "Navegación", "guide": "Guía", "next": "Siguiente", "previous": "Anterior", "difficulty": "Dificultad",
            "seniority": "Seniority recomendado", "sources": "Referencias curriculares", "question": "Pregunta",
            "model": "Respuesta modelo", "anchors": "Anclas de evaluación (0–2 puntos cada una)",
            "errors": "Errores comunes", "follow": "Profundización", "catalog": "Catálogo canónico",
@@ -120,9 +121,12 @@ def render_page(catalog, manifest, locale):
             if record["recommendedSeniority"] == level:
                 parts.extend(render_record(record, entries, locale, base))
     prev = entries[PREVIOUS]
-    parts.extend([f"## {labels['nav']}",
-                  f"[{labels['guide']}]({base}{GUIDE[locale]}) · "
-                  f"[{labels['previous']}: {prev['titles'][locale]}]({base}{prev['localizedPaths'][locale]})"])
+    nav = [f"[{labels['guide']}]({base}{GUIDE[locale]})",
+           f"[{labels['previous']}: {prev['titles'][locale]}]({base}{prev['localizedPaths'][locale]})"]
+    if entries[NEXT]["status"] == "published":
+        nxt = entries[NEXT]
+        nav.append(f"[{labels['next']}: {nxt['titles'][locale]}]({base}{nxt['localizedPaths'][locale]})")
+    parts.extend([f"## {labels['nav']}", " · ".join(nav)])
     return "\n\n".join(parts) + "\n"
 
 

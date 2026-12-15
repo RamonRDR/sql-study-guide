@@ -12,14 +12,16 @@ Sequência: especificação → casos fixos → conteúdo → validação e test
 
 ## Critérios de aceite
 
-- [ ] AC-16.01 · Encerramento da Sprint 15 registrado
-- [ ] AC-16.02 · Especificação trilíngue e escopo de evidências
-- [ ] AC-16.03 · Catálogo e schema 1.0.0 com 60 perguntas técnicas
-- [ ] AC-16.04 · IDs estáveis, dificuldade e senioridade recomendada em toda pergunta
-- [ ] AC-16.05 · 122 IDs, caminhos e dependências preservados; 3 entradas planejadas
-- [ ] AC-16.06 · Respostas modelo, âncoras C/J/V/S, erros comuns e aprofundamentos em toda pergunta
-- [ ] AC-16.07 · Rubrica humana com limites e prioridade da segurança explícitos
-- [ ] AC-16.08 · 3 páginas geradas idênticas ao catálogo nos três idiomas
-- [ ] AC-16.09 · Três runners e job PostgreSQL aprovados com logs reais
-- [ ] AC-16.10 · Codex Review no HEAD exato e auditoria independente
-- [ ] AC-16.11 · Squash autorizado e encerramento pós-merge
+- [x] AC-16.01 · Encerramento da Sprint 15 registrado
+- [x] AC-16.02 · Especificação trilíngue e escopo de evidências
+- [x] AC-16.03 · Catálogo e schema 1.0.0 com 60 perguntas técnicas
+- [x] AC-16.04 · IDs estáveis, dificuldade e senioridade recomendada em toda pergunta
+- [x] AC-16.05 · 122 IDs, caminhos e dependências preservados; 3 entradas planejadas
+- [x] AC-16.06 · Respostas modelo, âncoras C/J/V/S, erros comuns e aprofundamentos em toda pergunta
+- [x] AC-16.07 · Rubrica humana com limites e prioridade da segurança explícitos
+- [x] AC-16.08 · 3 páginas geradas idênticas ao catálogo nos três idiomas
+- [x] AC-16.09 · Três runners e job PostgreSQL aprovados com logs reais
+- [x] AC-16.10 · Codex Review no HEAD exato e auditoria independente
+- [x] AC-16.11 · Squash autorizado e encerramento pós-merge
+
+Sprint 16 encerrada, 11/11 aceitos. 2026-12-15 · main `497f09937a209e6aa256cd860d6b4d6af043e3ee` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/17#issuecomment-7737756939) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49557206529).

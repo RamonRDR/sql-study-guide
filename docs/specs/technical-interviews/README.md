@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-16.01 · Sprint 15 closure recorded
-- [ ] AC-16.02 · Trilingual specification and evidence scope
-- [ ] AC-16.03 · Catalog and schema 1.0.0 with 60 technical questions
-- [ ] AC-16.04 · Stable IDs, difficulty and recommended seniority for every question
-- [ ] AC-16.05 · 122 IDs, paths and dependencies preserved; 3 entries planned
-- [ ] AC-16.06 · Model answers, C/J/V/S anchors, common errors and follow-ups for every question
-- [ ] AC-16.07 · Human rubric with thresholds and safety override stated
-- [ ] AC-16.08 · 3 generated pages match the catalog in all locales
-- [ ] AC-16.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-16.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-16.11 · Authorized squash and post-merge closure
+- [x] AC-16.01 · Sprint 15 closure recorded
+- [x] AC-16.02 · Trilingual specification and evidence scope
+- [x] AC-16.03 · Catalog and schema 1.0.0 with 60 technical questions
+- [x] AC-16.04 · Stable IDs, difficulty and recommended seniority for every question
+- [x] AC-16.05 · 122 IDs, paths and dependencies preserved; 3 entries planned
+- [x] AC-16.06 · Model answers, C/J/V/S anchors, common errors and follow-ups for every question
+- [x] AC-16.07 · Human rubric with thresholds and safety override stated
+- [x] AC-16.08 · 3 generated pages match the catalog in all locales
+- [x] AC-16.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-16.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-16.11 · Authorized squash and post-merge closure
+
+Sprint 16 closed, 11/11 accepted. 2026-12-15 · main `497f09937a209e6aa256cd860d6b4d6af043e3ee` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/17#issuecomment-7737756939) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49557206529).
