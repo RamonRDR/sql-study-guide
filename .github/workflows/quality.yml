@@ -63,6 +63,8 @@ jobs:
         run: python -m scripts.m08_smoke
       - name: M09 examples (SQLite)
         run: python -m scripts.m09_smoke
+      - name: M10 examples (SQLite and Python)
+        run: python -m scripts.m10_smoke
 
   postgresql:
     name: PostgreSQL Smoke (ubuntu-latest)
@@ -97,6 +99,7 @@ jobs:
           PGPORT: '5433'
           PGUSER: postgres
           SQL_GUIDE_EXPECT_PG_MAJOR: '16'
+          SQL_GUIDE_REQUIRE_PG_ROLES: '1'
         run: |
           python scripts/postgres_smoke.py
           python -m scripts.m00_smoke --postgres
@@ -109,6 +112,7 @@ jobs:
           python -m scripts.m07_smoke --postgres
           python -m scripts.m08_smoke --postgres
           python -m scripts.m09_smoke --postgres
+          python -m scripts.m10_smoke --postgres
       - name: Start preinstalled PostgreSQL and create login role
         run: |
           sudo systemctl start postgresql.service
@@ -130,3 +134,4 @@ jobs:
           python -m scripts.m07_smoke --postgres
           python -m scripts.m08_smoke --postgres
           python -m scripts.m09_smoke --postgres
+          python -m scripts.m10_smoke --postgres

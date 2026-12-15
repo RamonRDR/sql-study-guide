@@ -14,7 +14,7 @@
 - 09 · Modificação de dados e transações: encerrada
 - 10 · Modelagem de dados e normalização: encerrada
 - 11 · Desempenho e índices: candidata, gates pendentes
-- 12 · Segurança e integração com aplicações: planejado
+- 12 · Segurança e integração com aplicações: candidata, gates pendentes
 - 13 · Projetos práticos: planejado
 - 14 · Referência SQL: planejado
 - 15 · Quizzes e exercícios: planejado

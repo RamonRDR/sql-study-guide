@@ -3080,7 +3080,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m10/sql-injection/README.md",
             "pt-BR": "modules/m10/sql-injection/README.pt-BR.md",
@@ -3113,7 +3113,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m10/parameterized-queries/README.md",
             "pt-BR": "modules/m10/parameterized-queries/README.pt-BR.md",
@@ -3147,7 +3147,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m10/python-sqlite3/README.md",
             "pt-BR": "modules/m10/python-sqlite3/README.pt-BR.md",
@@ -3181,7 +3181,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m10/psql-scripting/README.md",
             "pt-BR": "modules/m10/psql-scripting/README.pt-BR.md",
@@ -3214,7 +3214,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m10/roles-privileges/README.md",
             "pt-BR": "modules/m10/roles-privileges/README.pt-BR.md",
@@ -3247,7 +3247,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m10/connection-secrets/README.md",
             "pt-BR": "modules/m10/connection-secrets/README.pt-BR.md",
@@ -3280,7 +3280,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m10/backup-restore/README.md",
             "pt-BR": "modules/m10/backup-restore/README.pt-BR.md",
@@ -3313,7 +3313,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m10/data-privacy/README.md",
             "pt-BR": "modules/m10/data-privacy/README.pt-BR.md",

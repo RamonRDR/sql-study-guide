@@ -14,7 +14,7 @@
 - 09 · Data Modification & Transactions: closed
 - 10 · Data Modeling & Normalization: closed
 - 11 · Performance & Indexes: candidate, gates pending
-- 12 · Security & Application Integration: planned
+- 12 · Security & Application Integration: candidate, gates pending
 - 13 · Practical Projects: planned
 - 14 · SQL Reference: planned
 - 15 · Quizzes & Exercises: planned
