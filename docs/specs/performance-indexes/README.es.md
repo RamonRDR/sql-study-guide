@@ -12,14 +12,16 @@ Secuencia: especificación → casos fijos → contenido → validación y prueb
 
 ## Criterios de aceptación
 
-- [ ] AC-11.01 · Cierre del Sprint 10 registrado
-- [ ] AC-11.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-11.03 · Exactamente ocho lecciones del M09, 24 archivos localizados
-- [ ] AC-11.04 · Estructura controlada, objetivos y navegación validados
-- [ ] AC-11.05 · 122 IDs, rutas y dependencias preservados; 36 entradas planificadas
-- [ ] AC-11.06 · Resultados de consultas y fragmentos estables de planes verificados en ambos motores con una tabla temporal de laboratorio
-- [ ] AC-11.07 · Diferencias entre motores en la resolución de alias, la división por cero, la elección de plan y las estadísticas explícitas
-- [ ] AC-11.08 · Toda sentencia publicada verificada y presente en los tres idiomas
-- [ ] AC-11.09 · Tres runners y job PostgreSQL aprobados con logs reales
-- [ ] AC-11.10 · Codex Review en el HEAD exacto y auditoría independiente
-- [ ] AC-11.11 · Squash autorizado y cierre post-merge
+- [x] AC-11.01 · Cierre del Sprint 10 registrado
+- [x] AC-11.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-11.03 · Exactamente ocho lecciones del M09, 24 archivos localizados
+- [x] AC-11.04 · Estructura controlada, objetivos y navegación validados
+- [x] AC-11.05 · 122 IDs, rutas y dependencias preservados; 36 entradas planificadas
+- [x] AC-11.06 · Resultados de consultas y fragmentos estables de planes verificados en ambos motores con una tabla temporal de laboratorio
+- [x] AC-11.07 · Diferencias entre motores en la resolución de alias, la división por cero, la elección de plan y las estadísticas explícitas
+- [x] AC-11.08 · Toda sentencia publicada verificada y presente en los tres idiomas
+- [x] AC-11.09 · Tres runners y job PostgreSQL aprobados con logs reales
+- [x] AC-11.10 · Codex Review en el HEAD exacto y auditoría independiente
+- [x] AC-11.11 · Squash autorizado y cierre post-merge
+
+Sprint 11 cerrado, 11/11 aceptados. 2026-12-15 · main `05cc49e1489f3a7fb66c6eeac0744463eb55a6a3` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719933825) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49438178902).

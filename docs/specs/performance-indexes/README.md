@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-11.01 · Sprint 10 closure recorded
-- [ ] AC-11.02 · Trilingual specification and evidence scope
-- [ ] AC-11.03 · Exactly eight M09 lessons, 24 localized files
-- [ ] AC-11.04 · Controlled structure, objectives and navigation validated
-- [ ] AC-11.05 · 122 IDs, paths and dependencies preserved; 36 entries planned
-- [ ] AC-11.06 · Query results and stable plan fragments verified on both engines with a temporary lab table
-- [ ] AC-11.07 · Engine differences in alias resolution, division by zero, plan choice and statistics made explicit
-- [ ] AC-11.08 · Every published statement verified and present in all locales
-- [ ] AC-11.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-11.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-11.11 · Authorized squash and post-merge closure
+- [x] AC-11.01 · Sprint 10 closure recorded
+- [x] AC-11.02 · Trilingual specification and evidence scope
+- [x] AC-11.03 · Exactly eight M09 lessons, 24 localized files
+- [x] AC-11.04 · Controlled structure, objectives and navigation validated
+- [x] AC-11.05 · 122 IDs, paths and dependencies preserved; 36 entries planned
+- [x] AC-11.06 · Query results and stable plan fragments verified on both engines with a temporary lab table
+- [x] AC-11.07 · Engine differences in alias resolution, division by zero, plan choice and statistics made explicit
+- [x] AC-11.08 · Every published statement verified and present in all locales
+- [x] AC-11.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-11.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-11.11 · Authorized squash and post-merge closure
+
+Sprint 11 closed, 11/11 accepted. 2026-12-15 · main `05cc49e1489f3a7fb66c6eeac0744463eb55a6a3` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719933825) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49438178902).
