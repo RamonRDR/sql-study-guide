@@ -15,4 +15,6 @@ Run it from separately approved tooling with an existing local repository that a
 python -m scripts.learning_hub_consumer --repository PATH --lock PATH
 ```
 
+Maintenance: the consumer checks a pinned snapshot with the current trusted validators and renderers. A change to generated output, a schema or a validator therefore makes an older pin HOLD (content). Plan such a change together with a separately reviewed update of the reference lock to a revision the new tooling accepts; the lock can never point at the change's own commit.
+
 Next steps outside this sprint, each with its own approval: the repository's visual identity, social preview and a tagged release; then a reviewed registry change that adds an sql adapter, appends this guide after the existing published guides with the approved release pin, and adds reciprocal README links across the Learning Hub.

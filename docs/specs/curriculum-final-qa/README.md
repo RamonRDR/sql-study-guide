@@ -1,0 +1,25 @@
+# Sprint 19 · Curriculum Final QA
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+Scope: a final quality pass over the whole published curriculum, with no new content. It adds `scripts/final_qa.py`, its tests and a CI step. Every tracked Markdown page is checked for locale parity: an English page has its Portuguese and Spanish pages, and the root community files are localized under docs/localized/; the two GitHub templates under .github/ are exempt because GitHub reads them only in English. Every local heading anchor must resolve. A localized page must link to the same-locale version of another page; language switchers are the exception. Each trilingual page must keep the English structure: heading levels, fenced code blocks byte for byte (only the empty-result marker of a text result block is translated), table rows, list items, local link targets and external links. A manual review checked the stated inventory against the manifest and catalogs. One consistency fix: the PT/ES schema migration project page now uses the same localized empty-result marker as the generated exercise pages. Renderers, catalogs, schemas, the manifest, contract 0.2.0, dataset v1.0.0 and the reference lock are unchanged. The Sprint 18 closure is recorded here.
+
+Sequence: specification → fixed cases → content → validation and tests → CI/Codex → audit → authorized squash → post-merge closure. No gate is claimed before its evidence.
+
+## Evidence scope
+
+`python -m scripts.final_qa` checks the 506 tracked Markdown files. tests/test_final_qa.py runs it on this repository and on a small synthetic trilingual tree. A missing locale, a missing or repeated-heading anchor, an anchor to another page, and a localized page that links to the English version of another page must each be reported. So must a change in any one of the six structure keys in a single locale, and an empty-result marker in the wrong locale or outside a text result block; code inside fences is ignored for links and headings. The manual review found that the inventory stated in the README, the ADR and the page objectives matches the manifest and catalogs: 14 modules, 122 entries, 100 reference operations, 160 quizzes, 30 exercises, 60 technical questions, 3 mocks and 8 projects, with 253 assessment records. It also found that every link with a fragment points to external closure or CI pages, so no internal anchor is in use yet; the anchor check guards future content. The Learning Hub consumer still returns PASS for the reference lock, because no renderer, catalog or schema changed. These checks prove structure and links on fixed cases; they do not replace a person reading for meaning or translation quality.
+
+## Acceptance criteria
+
+- [ ] AC-19.01 · Sprint 18 closure recorded
+- [ ] AC-19.02 · Trilingual specification
+- [ ] AC-19.03 · Locale parity for every tracked Markdown page, with documented exemptions
+- [ ] AC-19.04 · Heading anchors resolve and localized pages link to same-locale pages
+- [ ] AC-19.05 · Structural parity: heading levels, verbatim code, tables, lists and links
+- [ ] AC-19.06 · Stated inventory matches the manifest and catalogs
+- [ ] AC-19.07 · Consistency fix limited to the project page's empty-result marker; renderers, catalogs and the reference lock unchanged and the consumer still passes
+- [ ] AC-19.08 · Discriminating synthetic tests for every check; the repository passes
+- [ ] AC-19.09 · Handoff documents how tooling changes affect older pins
+- [ ] AC-19.10 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
+- [ ] AC-19.11 · Authorized squash and post-merge closure

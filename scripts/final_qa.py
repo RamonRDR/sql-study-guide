@@ -1,0 +1,198 @@
+"""Final curriculum QA: locale parity, heading anchors, locale links and structural parity of tracked Markdown.
+
+Each check works on a {path: text} mapping, so tests can pass synthetic trees. The repository run reads
+only Git-tracked regular files, like the other validators.
+"""
+import collections
+import posixpath
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+from scripts.assessment_catalog import LABELS
+from scripts.validate import LINK, ROOT, tracked_regular_files
+
+LOCALES = ("en", "pt-BR", "es")
+LOCALIZED = "docs/localized/"
+# GitHub reads these templates only in English; they are repository tooling, not guide content.
+EXEMPT_PREFIX = ".github/"
+FENCE = re.compile(r"^(`{3,}|~{3,})(.*)$")
+HEADING = re.compile(r"^(#{1,6}) +(.+?) *#* *$")
+LIST_ITEM = re.compile(r"^ *(?:[-*+]|\d+\.) ")
+# The one translated line allowed inside a code block: the empty-result marker of a text result block.
+NO_ROWS = {locale: LABELS[locale]["no_rows"] for locale in LOCALES}
+
+
+def split(path):
+    """Return (group, locale) for a Markdown path; root community files are localized under docs/localized/."""
+    match = re.fullmatch(r"(.*)\.(pt-BR|es)\.md", path)
+    if not match:
+        return path, "en"
+    stem, locale = match.groups()
+    if stem.startswith(LOCALIZED) and "/" not in stem[len(LOCALIZED):]:
+        stem = stem[len(LOCALIZED):]
+    return stem + ".md", locale
+
+
+def blocks(text):
+    """Split Markdown into prose lines and fenced code blocks (opening info string plus body)."""
+    prose, code, fence, body = [], [], None, []
+    for line in text.split("\n"):
+        if fence:
+            if re.fullmatch(re.escape(fence[0]) + "{" + str(len(fence)) + ",} *", line):
+                code.append((info, "\n".join(body)))
+                fence = None
+            else:
+                body.append(line)
+            continue
+        match = FENCE.fullmatch(line)
+        if match:
+            fence, info, body = match.group(1), match.group(2).strip(), []
+            prose.append("")
+        else:
+            prose.append(line)
+    if fence:
+        code.append((info, "\n".join(body) + "\0unclosed"))
+    return prose, code
+
+
+def heading_text(raw):
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", raw)
+    return re.sub(r"[`*]|<[^>]+>", "", text)
+
+
+def slugs(text):
+    """GitHub-style heading anchors: lowercase, punctuation dropped, spaces to hyphens, -N for repeats."""
+    seen, result = collections.Counter(), set()
+    for line in blocks(text)[0]:
+        match = HEADING.fullmatch(line)
+        if not match:
+            continue
+        slug = re.sub(r"[^\w\- ]", "", heading_text(match.group(2)).strip().lower()).replace(" ", "-")
+        result.add(slug if not seen[slug] else f"{slug}-{seen[slug]}")
+        seen[slug] += 1
+    return result
+
+
+def links(text):
+    return [target for line in blocks(text)[0] for target in LINK.findall(line)]
+
+
+def resolve(path, target):
+    parsed = urlsplit(target)
+    if parsed.scheme or parsed.netloc:
+        return None, None
+    destination = path if not parsed.path else posixpath.normpath(
+        posixpath.join(posixpath.dirname(path), unquote(parsed.path)))
+    return destination, unquote(parsed.fragment)
+
+
+def parity_errors(texts):
+    groups = collections.defaultdict(set)
+    for path in texts:
+        if not path.startswith(EXEMPT_PREFIX):
+            group, locale = split(path)
+            groups[group].add(locale)
+    return [f"{group}: missing locale {locale}" for group, found in sorted(groups.items())
+            for locale in LOCALES if locale not in found]
+
+
+def anchor_errors(texts):
+    anchors, errors = {}, []
+    for path in sorted(texts):
+        for target in links(texts[path]):
+            destination, fragment = resolve(path, target)
+            if not fragment or destination is None:
+                continue
+            if destination not in texts:
+                if destination.endswith(".md"):
+                    errors.append(f"{path}: link to untracked page {target}")
+                continue
+            if destination not in anchors:
+                anchors[destination] = slugs(texts[destination])
+            if fragment.lower() not in anchors[destination]:
+                errors.append(f"{path}: missing anchor {target}")
+    return errors
+
+
+def locale_link_errors(texts):
+    """A localized page links to another page's own locale when that locale exists; language switchers excepted."""
+    groups = collections.defaultdict(set)
+    for path in texts:
+        groups[split(path)[0]].add(split(path)[1])
+    errors = []
+    for path in sorted(texts):
+        own, locale = split(path)
+        if path.startswith(EXEMPT_PREFIX):
+            continue
+        for target in links(texts[path]):
+            destination, _ = resolve(path, target)
+            if destination in texts and destination.endswith(".md"):
+                group, other = split(destination)
+                if group != own and other != locale and locale in groups[group]:
+                    errors.append(f"{path}: links to the {other} page {target}")
+    return errors
+
+
+def shape(path, text, locale="en"):
+    """Locale-independent outline of a page: what translation must not change."""
+    prose, code = blocks(text)
+    marker = re.compile(r"(?m)^" + re.escape(NO_ROWS[locale]) + "$")
+    code = [(info, marker.sub(NO_ROWS["en"], body) if info == "text" else body) for info, body in code]
+    local, external = collections.Counter(), collections.Counter()
+    for target in links(text):
+        destination, _ = resolve(path, target)
+        if destination is None:
+            external[target] += 1
+        else:
+            local[split(destination)[0] if destination.endswith(".md") else destination] += 1
+    return {
+        "heading levels": [len(m.group(1)) for m in map(HEADING.fullmatch, prose) if m],
+        "code blocks": code,
+        "table rows": sum(line.lstrip().startswith("|") for line in prose),
+        "list items": sum(bool(LIST_ITEM.match(line)) for line in prose),
+        "local link targets": local,
+        "external links": external,
+    }
+
+
+def structure_errors(texts):
+    groups = collections.defaultdict(dict)
+    for path in texts:
+        if not path.startswith(EXEMPT_PREFIX):
+            group, locale = split(path)
+            groups[group][locale] = path
+    errors = []
+    for group, paths in sorted(groups.items()):
+        if set(paths) != set(LOCALES):
+            continue
+        english = shape(paths["en"], texts[paths["en"]])
+        for locale in LOCALES[1:]:
+            other = shape(paths[locale], texts[paths[locale]], locale)
+            errors += [f"{paths[locale]}: {key} differ from {paths['en']}" for key in english
+                       if other[key] != english[key]]
+    return errors
+
+
+def qa_errors(texts):
+    return parity_errors(texts) + anchor_errors(texts) + locale_link_errors(texts) + structure_errors(texts)
+
+
+def validate_repository(root=ROOT):
+    paths, errors = tracked_regular_files(root.resolve(strict=True))
+    if errors:
+        return errors, 0
+    try:
+        texts = {p: f.read_bytes().decode("utf-8") for p, f in paths.items() if p.endswith(".md")}
+    except (OSError, UnicodeError) as exc:
+        return ["final QA read error: " + str(exc)], 0
+    return qa_errors(texts), len(texts)
+
+
+if __name__ == "__main__":
+    errors, count = validate_repository()
+    for error in errors:
+        print(error, file=sys.stderr)
+    print(f"Final QA: {count} Markdown files; locale parity, anchors, locale links and structure; "
+          f"{len(errors)} errors.")
+    raise SystemExit(bool(errors))
