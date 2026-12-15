@@ -7550,9 +7550,9 @@
         "m09.keyset-pagination"
       ],
       "prompt": {
-        "en": "Pages are ordered by ordered_on, which has ties. Which condition continues after the row (2026-01-12, 3)?",
-        "pt-BR": "As páginas são ordenadas por ordered_on, que tem empates. Qual condição continua depois da linha (2026-01-12, 3)?",
-        "es": "Las páginas se ordenan por ordered_on, que tiene empates. ¿Qué condición continúa después de la fila (2026-01-12, 3)?"
+        "en": "Pages are ordered by ordered_on, then order_id as a unique tie-breaker, because dates can tie. Which condition continues after the row (2026-01-12, 3)?",
+        "pt-BR": "As páginas são ordenadas por ordered_on e depois por order_id como desempate único, porque datas podem empatar. Qual condição continua depois da linha (2026-01-12, 3)?",
+        "es": "Las páginas se ordenan por ordered_on y luego por order_id como desempate único, porque las fechas pueden empatar. ¿Qué condición continúa después de la fila (2026-01-12, 3)?"
       },
       "options": [
         {
@@ -7577,9 +7577,9 @@
         "value": "B"
       },
       "explanation": {
-        "en": "B: comparing the pair (ordered_on, order_id) with a unique tie-breaker neither skips nor repeats rows. Both engines accept row values.",
-        "pt-BR": "B: comparar o par (ordered_on, order_id) com um desempate único não pula nem repete linhas. Os dois motores aceitam valores de linha.",
-        "es": "B: comparar el par (ordered_on, order_id) con un desempate único no salta ni repite filas. Ambos motores aceptan valores de fila."
+        "en": "B: with every page ordered by (ordered_on, order_id), comparing that same pair neither skips nor repeats rows. Both engines accept row values.",
+        "pt-BR": "B: com toda página ordenada por (ordered_on, order_id), comparar esse mesmo par não pula nem repete linhas. Os dois motores aceitam valores de linha.",
+        "es": "B: con cada página ordenada por (ordered_on, order_id), comparar ese mismo par no salta ni repite filas. Ambos motores aceptan valores de fila."
       },
       "check": {
         "sql": "SELECT order_id FROM orders WHERE (ordered_on, order_id) > ('2026-01-12', 3) ORDER BY ordered_on, order_id LIMIT 2",

@@ -152,7 +152,7 @@ Difficulty: Advanced · Recommended seniority: Senior · Format: Single choice.
 
 Curriculum references: [Keyset pagination](../../modules/m09/keyset-pagination/README.md)
 
-Pages are ordered by ordered_on, which has ties. Which condition continues after the row (2026-01-12, 3)?
+Pages are ordered by ordered_on, then order_id as a unique tie-breaker, because dates can tie. Which condition continues after the row (2026-01-12, 3)?
 
 - A. `WHERE ordered_on > '2026-01-12'`
 - B. `WHERE (ordered_on, order_id) > ('2026-01-12', 3)`
@@ -450,7 +450,7 @@ False: only the referenced side needs a unique index. Index the referencing colu
 
 **QS12 · Answer:** B.
 
-B: comparing the pair (ordered_on, order_id) with a unique tie-breaker neither skips nor repeats rows. Both engines accept row values.
+B: with every page ordered by (ordered_on, order_id), comparing that same pair neither skips nor repeats rows. Both engines accept row values.
 
 **QS13 · Answer:** A.
 

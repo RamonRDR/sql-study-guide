@@ -152,7 +152,7 @@ Dificultad: Avanzada · Seniority recomendado: Senior · Formato: Opción única
 
 Referencias curriculares: [Paginación por clave](../../modules/m09/keyset-pagination/README.es.md)
 
-Las páginas se ordenan por ordered_on, que tiene empates. ¿Qué condición continúa después de la fila (2026-01-12, 3)?
+Las páginas se ordenan por ordered_on y luego por order_id como desempate único, porque las fechas pueden empatar. ¿Qué condición continúa después de la fila (2026-01-12, 3)?
 
 - A. `WHERE ordered_on > '2026-01-12'`
 - B. `WHERE (ordered_on, order_id) > ('2026-01-12', 3)`
@@ -450,7 +450,7 @@ Falso: solo el lado referenciado necesita un índice único. Indexe usted la col
 
 **QS12 · Respuesta:** B.
 
-B: comparar el par (ordered_on, order_id) con un desempate único no salta ni repite filas. Ambos motores aceptan valores de fila.
+B: con cada página ordenada por (ordered_on, order_id), comparar ese mismo par no salta ni repite filas. Ambos motores aceptan valores de fila.
 
 **QS13 · Respuesta:** A.
 
