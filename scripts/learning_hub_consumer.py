@@ -93,7 +93,7 @@ def read_lock(path):
             raise Hold("lock")
         lock = parse_json(raw.decode("utf-8"))
         schema = parse_json((ROOT / LOCK_SCHEMA).read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, ValueError):
+    except (OSError, UnicodeError, ValueError, RecursionError):  # deep nesting is a rejected lock
         raise Hold("lock") from None
     if schema_errors(lock, schema) or set(lock["blobs"]) != set(LOCKED_PATHS):
         raise Hold("lock")
@@ -254,7 +254,8 @@ def consume(repository, lock_path):
         blobs = read_blobs(repository, entries)
         try:
             validate_snapshot(lock, blobs)
-        except (ValueError, KeyError, TypeError, IndexError, StopIteration, UnicodeError, OSError, re.error):
+        except (ValueError, KeyError, TypeError, IndexError, StopIteration, UnicodeError, OSError, re.error,
+                RecursionError):
             raise Hold("content") from None
         return "PASS"
     except Hold as hold:

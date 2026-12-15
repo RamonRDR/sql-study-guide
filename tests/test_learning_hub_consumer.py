@@ -139,7 +139,8 @@ class LearningHubConsumerTests(unittest.TestCase):
         raw = json.dumps(ref)
         for name, text in {"duplicate key": raw[:-1] + ', "tree": "' + ref["tree"] + '"}',
                            "not JSON": raw[:-1], "constant": raw.replace('"1.0.0"', "NaN", 1),
-                           "oversized": raw + " " * MAX_LOCK_BYTES}.items():
+                           "oversized": raw + " " * MAX_LOCK_BYTES,
+                           "deeply nested": "[" * 16000 + "]" * 16000}.items():
             with self.subTest(name=name):
                 path = self.base / f"raw-{name.replace(' ', '-')}.json"
                 path.write_text(text, encoding="utf-8")
@@ -193,6 +194,7 @@ class LearningHubConsumerTests(unittest.TestCase):
             "broken local link": [("docs/extra.md", "100644", b"# Extra\n\n[Missing](missing.md)\n")],
             "invalid UTF-8": [("docs/extra.md", "100644", b"# Extra \xff\n")],
             "published page removed": [(page, "100644", None)],
+            "deeply nested manifest": [("curriculum/manifest.json", "100644", b"[" * 100000 + b"]" * 100000)],
         }
         for name, changes in cases.items():
             with self.subTest(name=name):
