@@ -67,6 +67,10 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/reference_catalog.py",
                   "curriculum/reference-catalog.json",
                   "schemas/reference-catalog.schema.json",
+                  "scripts/m13_smoke.py",
+                  "scripts/assessment_catalog.py",
+                  "curriculum/assessment-catalog.json",
+                  "schemas/assessment-catalog.schema.json",
                   "dataset/inventory/schema.sql",
                   "dataset/inventory/seed.sql")
 

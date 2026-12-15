@@ -76,3 +76,7 @@ Sprint 12 closed, 11/11 accepted. 2026-12-15 · main `dc6a78c0dcab7e64bc2f1e2f78
 ## Sprint 13 closure
 
 Sprint 13 closed, 11/11 accepted. 2026-12-15 · main `0dffddb83579a6ba0b04f922dedf7d47773fee31` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723121576) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49460809656). Squash of the audited HEAD `e178e58`; tree `665cf5da0423cadc1d40119110bbeedf327e44f5`, parent `dc6a78c`, verified signature; two Codex P2 findings (empty email guard, reset before reload) were fixed, answered and resolved, and the final reviews completed without findings; [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723076570).
+
+## Sprint 14 closure
+
+Sprint 14 closed, 11/11 accepted. 2026-12-15 · main `3a68c3aaf03aead5812203bd43449e4abc3e372d` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723727120) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49464624681). Squash of the audited HEAD `180c927`; tree `4e81db6483eca4bd987444e96479d2e72a679384`, parent `0dffddb`, verified signature; one Codex P2 finding (outer joins on SQLite before 3.39) was fixed, answered and resolved, and the final review completed without findings; [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723686139).
