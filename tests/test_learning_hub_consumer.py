@@ -157,6 +157,14 @@ class LearningHubConsumerTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(consume(str(self.repo), self.write_lock(lock)), "objects")
         self.assertEqual(consume(str(self.base / "not-a-repository"), str(ROOT / REFERENCE_LOCK)), "objects")
+        # Malformed commit headers written with --literally must give HOLD, not a traceback.
+        for name, header in {"non-ASCII tree header": b"tree \xff" + b"0" * 39,
+                             "short tree header": b"tree abc"}.items():
+            with self.subTest(name=name):
+                body = header + b"\nauthor F <f@example.com> 0 +0000\ncommitter F <f@example.com> 0 +0000\n\nbad\n"
+                bad = run(self.repo, "hash-object", "-t", "commit", "-w", "--literally", "--stdin",
+                          data=body).decode().strip()
+                self.assertEqual(consume(str(self.repo), self.write_lock(dict(ref, revision=bad))), "objects")
         wrong_blob = dict(ref, blobs=dict(ref["blobs"], **{LOCKED_PATHS[0]: ref["blobs"][LOCKED_PATHS[1]]}))
         self.assertEqual(consume(str(self.repo), self.write_lock(wrong_blob)), "tree")
 
@@ -200,6 +208,12 @@ class LearningHubConsumerTests(unittest.TestCase):
             with self.subTest(name=name):
                 lock_path, _ = self.synthetic(*changes)
                 self.assertEqual(consume(str(self.repo), lock_path), "content")
+
+    def test_root_directory_links_are_valid(self):
+        for target in (".", "./"):
+            with self.subTest(target=target):
+                lock_path, _ = self.synthetic(("extra.md", "100644", f"# Extra\n\n[Home]({target})\n".encode()))
+                self.assertEqual(consume(str(self.repo), lock_path), "PASS")
 
     def test_rollback_keeps_the_approved_revision_until_a_candidate_passes(self):
         def select(current, candidate):

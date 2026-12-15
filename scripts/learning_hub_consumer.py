@@ -110,15 +110,21 @@ def check_repository(repository):
 
 
 def object_type(repository, oid):
-    return git(repository, "cat-file", "-t", oid).strip().decode("ascii")
+    try:
+        return git(repository, "cat-file", "-t", oid).strip().decode("ascii")
+    except UnicodeError:
+        raise Hold("objects") from None
 
 
 def commit_tree(repository, revision):
     if object_type(repository, revision) != "commit":
         raise Hold("objects")
     header = git(repository, "cat-file", "commit", revision).split(b"\n\n", 1)[0]
-    trees = [line[5:].decode("ascii") for line in header.split(b"\n") if line.startswith(b"tree ")]
-    if len(trees) != 1:
+    try:
+        trees = [line[5:].decode("ascii") for line in header.split(b"\n") if line.startswith(b"tree ")]
+    except UnicodeError:  # a malformed commit header is an object failure, not a crash
+        raise Hold("objects") from None
+    if len(trees) != 1 or not FULL_ID.fullmatch(trees[0]):
         raise Hold("objects")
     return trees[0]
 
@@ -203,7 +209,7 @@ def text(blobs, path):
 
 def link_errors(blobs):
     files = set(blobs)
-    directories = {p for path in files for p in prefixes(path)}
+    directories = {"."} | {p for path in files for p in prefixes(path)}  # "." is the snapshot root
     errors = []
     for path in sorted(p for p in files if p.endswith(".md")):
         for target in LINK.findall(text(blobs, path)):
