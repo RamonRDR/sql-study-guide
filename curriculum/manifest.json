@@ -3644,7 +3644,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/querying/README.md",
             "pt-BR": "reference/querying/README.pt-BR.md",
@@ -3676,7 +3676,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/filtering-operators/README.md",
             "pt-BR": "reference/filtering-operators/README.pt-BR.md",
@@ -3708,7 +3708,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/text-date-functions/README.md",
             "pt-BR": "reference/text-date-functions/README.pt-BR.md",
@@ -3740,7 +3740,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/aggregation/README.md",
             "pt-BR": "reference/aggregation/README.pt-BR.md",
@@ -3772,7 +3772,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/joins-set-operations/README.md",
             "pt-BR": "reference/joins-set-operations/README.pt-BR.md",
@@ -3804,7 +3804,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/subqueries-ctes/README.md",
             "pt-BR": "reference/subqueries-ctes/README.pt-BR.md",
@@ -3836,7 +3836,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/window-functions/README.md",
             "pt-BR": "reference/window-functions/README.pt-BR.md",
@@ -3868,7 +3868,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/data-definition/README.md",
             "pt-BR": "reference/data-definition/README.pt-BR.md",
@@ -3900,7 +3900,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/constraints/README.md",
             "pt-BR": "reference/constraints/README.pt-BR.md",
@@ -3932,7 +3932,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/modification-transactions/README.md",
             "pt-BR": "reference/modification-transactions/README.pt-BR.md",
@@ -3964,7 +3964,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/indexes-performance/README.md",
             "pt-BR": "reference/indexes-performance/README.pt-BR.md",
@@ -3996,7 +3996,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/security-administration/README.md",
             "pt-BR": "reference/security-administration/README.pt-BR.md",

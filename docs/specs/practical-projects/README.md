@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-13.01 · Sprint 12 closure recorded
-- [ ] AC-13.02 · Trilingual specification and evidence scope
-- [ ] AC-13.03 · Exactly eight M11 projects, 24 localized files
-- [ ] AC-13.04 · Scenario, tasks, expected results, validation, reference solution and rubric in every project
-- [ ] AC-13.05 · 122 IDs, paths, dependencies and seniorities preserved; 20 entries planned
-- [ ] AC-13.06 · Reference solutions and validation queries verified on both engines
-- [ ] AC-13.07 · Transactions, plans, Python layer and roles verified, with explicit SKIP rules
-- [ ] AC-13.08 · Every published statement and file present in all locales
-- [ ] AC-13.09 · Three runners and PostgreSQL job pass with actual logs
-- [ ] AC-13.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-13.11 · Authorized squash and post-merge closure
+- [x] AC-13.01 · Sprint 12 closure recorded
+- [x] AC-13.02 · Trilingual specification and evidence scope
+- [x] AC-13.03 · Exactly eight M11 projects, 24 localized files
+- [x] AC-13.04 · Scenario, tasks, expected results, validation, reference solution and rubric in every project
+- [x] AC-13.05 · 122 IDs, paths, dependencies and seniorities preserved; 20 entries planned
+- [x] AC-13.06 · Reference solutions and validation queries verified on both engines
+- [x] AC-13.07 · Transactions, plans, Python layer and roles verified, with explicit SKIP rules
+- [x] AC-13.08 · Every published statement and file present in all locales
+- [x] AC-13.09 · Three runners and PostgreSQL job pass with actual logs
+- [x] AC-13.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-13.11 · Authorized squash and post-merge closure
+
+Sprint 13 closed, 11/11 accepted. 2026-12-15 · main `0dffddb83579a6ba0b04f922dedf7d47773fee31` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723121576) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49460809656).

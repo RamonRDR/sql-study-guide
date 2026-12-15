@@ -72,3 +72,7 @@ Sprint 11 cerrado, 11/11 aceptados. 2026-12-15 · main `05cc49e1489f3a7fb66c6eea
 ## Cierre del Sprint 12
 
 Sprint 12 cerrado, 11/11 aceptados. 2026-12-15 · main `dc6a78c0dcab7e64bc2f1e2f784523ca7cf057f8` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/13#issuecomment-7722899910) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49459255825). Squash del HEAD auditado `ab53a3a`; tree `94d8588b34c146cabdae2fe79e214645476d88b5`, parent `05cc49e`, firma verificada; ningún hallazgo de Codex en el trabajo del M10; un P1 que citaba un commit inexistente en el repositorio se respondió con evidencias y se resolvió antes de la revisión final sin hallazgos. [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/13#issuecomment-7720133735).
+
+## Cierre del Sprint 13
+
+Sprint 13 cerrado, 11/11 aceptados. 2026-12-15 · main `0dffddb83579a6ba0b04f922dedf7d47773fee31` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723121576) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49460809656). Squash del HEAD auditado `e178e58`; tree `665cf5da0423cadc1d40119110bbeedf327e44f5`, parent `dc6a78c`, firma verificada; dos hallazgos P2 de Codex (protección contra correo vacío, limpieza antes de recargar) se corrigieron, respondieron y resolvieron, y las revisiones finales terminaron sin hallazgos; [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723076570).
