@@ -11,7 +11,7 @@ from scripts.validate_curriculum import (
 # Modules whose lessons are all published; extend once per module sprint.
 PUBLISHED_MODULES = ("M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12")
 PUBLISHED_ENTRIES = ("m13.quiz-junior", "m13.quiz-mid", "m13.quiz-senior", "m13.exercises",
-                     "m13.technical-questions")
+                     "m13.technical-questions", "m13.mock-junior", "m13.mock-mid", "m13.mock-senior")
 
 class CurriculumTests(unittest.TestCase):
     @classmethod
@@ -47,7 +47,7 @@ class CurriculumTests(unittest.TestCase):
         actual = [e for m in self.published["modules"] for e in m["entries"]]
         self.assertEqual([e["id"] for e in actual if e["status"] == "published"],
                          [e["id"] for e in actual if e["moduleId"] in PUBLISHED_MODULES or e["id"] in PUBLISHED_ENTRIES])
-        self.assertEqual(self.published["status"], "in-progress")
+        self.assertEqual(self.published["status"], "published")
 
     def test_negative_fixtures(self):
         for fixture in self.fixtures:
@@ -158,10 +158,14 @@ class CurriculumTests(unittest.TestCase):
 
     def test_planned_collision_after_publication(self):
         paths, contents = self.publication_data()
-        planned = next(e for m in self.published["modules"] for e in m["entries"]
-                       if e["status"] == "planned")["localizedPaths"]["en"]
+        data = copy.deepcopy(self.published)
+        data["status"] = "in-progress"
+        entry = data["modules"][-1]["entries"][-1]
+        entry["status"] = "planned"
+        planned = entry["localizedPaths"]["en"]
         self.assertTrue(any("planned path already tracked" in e for e in
-                            validate_manifest(self.published, self.schema, paths + [planned], contents)))
+                            validate_manifest(data, self.schema, paths, contents)))
+        self.assertIn(planned, paths)
 
     def test_guide_status_and_unpublished_dependency(self):
         paths, contents = self.publication_data()

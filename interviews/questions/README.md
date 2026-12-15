@@ -1413,4 +1413,4 @@ Curriculum references: [Index-friendly predicates](../../modules/m09/index-frien
 
 ## Navigation
 
-[Guide](../../README.md) · [Previous: SQL exercises](../../exercises/README.md)
+[Guide](../../README.md) · [Previous: SQL exercises](../../exercises/README.md) · [Next: Junior mock interview](../../interviews/mocks/junior/README.md)
