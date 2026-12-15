@@ -12,14 +12,16 @@ Sequence: specification → fixed cases → content → validation and tests →
 
 ## Acceptance criteria
 
-- [ ] AC-12.01 · Sprint 11 closure recorded
-- [ ] AC-12.02 · Trilingual specification and evidence scope
-- [ ] AC-12.03 · Exactly eight M10 lessons, 24 localized files
-- [ ] AC-12.04 · Controlled structure, objectives and navigation validated
-- [ ] AC-12.05 · 122 IDs, paths and dependencies preserved; 28 entries planned
-- [ ] AC-12.06 · Injection, parameters, masking and pseudonymization verified on both engines
-- [ ] AC-12.07 · Python programs, psql scripts and SQLite backups executed with exact output
-- [ ] AC-12.08 · Roles session required on the pinned PostgreSQL container, explicit SKIP elsewhere
-- [ ] AC-12.09 · Every published example present in all locales; no real credential
-- [ ] AC-12.10 · Codex Review on exact HEAD and independent audit
-- [ ] AC-12.11 · Authorized squash and post-merge closure
+- [x] AC-12.01 · Sprint 11 closure recorded
+- [x] AC-12.02 · Trilingual specification and evidence scope
+- [x] AC-12.03 · Exactly eight M10 lessons, 24 localized files
+- [x] AC-12.04 · Controlled structure, objectives and navigation validated
+- [x] AC-12.05 · 122 IDs, paths and dependencies preserved; 28 entries planned
+- [x] AC-12.06 · Injection, parameters, masking and pseudonymization verified on both engines
+- [x] AC-12.07 · Python programs, psql scripts and SQLite backups executed with exact output
+- [x] AC-12.08 · Roles session required on the pinned PostgreSQL container, explicit SKIP elsewhere
+- [x] AC-12.09 · Every published example present in all locales; no real credential
+- [x] AC-12.10 · Codex Review on exact HEAD and independent audit
+- [x] AC-12.11 · Authorized squash and post-merge closure
+
+Sprint 12 closed, 11/11 accepted. 2026-12-15 · main `dc6a78c0dcab7e64bc2f1e2f784523ca7cf057f8` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/13#issuecomment-7722899910) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49459255825).

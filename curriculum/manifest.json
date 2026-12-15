@@ -3362,7 +3362,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/inventory-catalog-database/README.md",
             "pt-BR": "projects/inventory-catalog-database/README.pt-BR.md",
@@ -3396,7 +3396,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/sales-stock-reports/README.md",
             "pt-BR": "projects/sales-stock-reports/README.pt-BR.md",
@@ -3430,7 +3430,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/data-cleanup-validation/README.md",
             "pt-BR": "projects/data-cleanup-validation/README.pt-BR.md",
@@ -3464,7 +3464,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/order-processing-transactions/README.md",
             "pt-BR": "projects/order-processing-transactions/README.pt-BR.md",
@@ -3499,7 +3499,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/window-analytics/README.md",
             "pt-BR": "projects/window-analytics/README.pt-BR.md",
@@ -3533,7 +3533,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/schema-migration-refactoring/README.md",
             "pt-BR": "projects/schema-migration-refactoring/README.pt-BR.md",
@@ -3567,7 +3567,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/query-performance-tuning/README.md",
             "pt-BR": "projects/query-performance-tuning/README.pt-BR.md",
@@ -3601,7 +3601,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/secure-data-access-layer/README.md",
             "pt-BR": "projects/secure-data-access-layer/README.pt-BR.md",

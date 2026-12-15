@@ -229,16 +229,16 @@ def sqlite_plan(check):
         connection.close()
 
 
-def run_sqlite_plans(prefix):
-    for check in PLANS:
+def run_sqlite_plans(prefix, plans=None):
+    for check in PLANS if plans is None else plans:
         if check["sqlite"] is None:
             continue
         check_plan("sqlite", check, sqlite_plan(check))
         print(f"{prefix} SQLite plan {check['name']}: PASS")
 
 
-def postgres_plans():
-    checks = [c for c in PLANS if c["postgresql"] is not None]
+def postgres_plans(plans=None):
+    checks = [c for c in (PLANS if plans is None else plans) if c["postgresql"] is not None]
     parts = postgres_prelude()
     for check in checks:
         parts.append("SAVEPOINT plan_check;")
@@ -250,11 +250,11 @@ def postgres_plans():
     return checks, "\n".join(parts) + "\n"
 
 
-def run_postgres_plans(prefix):
+def run_postgres_plans(prefix, plans=None):
     located = shutil.which("psql")
     if located is None:
         raise RuntimeError("required client missing: psql")
-    checks, script = postgres_plans()
+    checks, script = postgres_plans(plans)
     result = psql(str(Path(located).absolute()), script)
     if result.returncode != 0 or result.stderr.strip():
         raise RuntimeError("unexpected psql failure: " + result.stderr.strip())

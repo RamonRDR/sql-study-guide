@@ -68,3 +68,7 @@ Sprint 10 closed, 11/11 accepted. 2026-12-15 · main `064745fca179f835933e2260ae
 ## Sprint 11 closure
 
 Sprint 11 closed, 11/11 accepted. 2026-12-15 · main `05cc49e1489f3a7fb66c6eeac0744463eb55a6a3` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719933825) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49438178902). Squash of the audited HEAD `95859d3`; tree `7f4d4d34bbdb2c4dcd57db498580692a8a3ed94d`, parent `064745f`, verified signature; the Codex review completed without findings after two attempts that did not complete. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/12#issuecomment-7719147018).
+
+## Sprint 12 closure
+
+Sprint 12 closed, 11/11 accepted. 2026-12-15 · main `dc6a78c0dcab7e64bc2f1e2f784523ca7cf057f8` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/13#issuecomment-7722899910) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49459255825). Squash of the audited HEAD `ab53a3a`; tree `94d8588b34c146cabdae2fe79e214645476d88b5`, parent `05cc49e`, verified signature; no Codex findings on the M10 work; one P1 citing a commit absent from the repository was answered with evidence and resolved before the final review without findings. [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/13#issuecomment-7720133735).
