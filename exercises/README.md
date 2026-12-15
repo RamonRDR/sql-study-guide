@@ -945,4 +945,4 @@ A ROWS frame with a unique ordering makes each balance depend on exactly the ear
 
 ## Navigation
 
-[Guide](../README.md) · [Previous: Senior quizzes](../quizzes/senior/README.md)
+[Guide](../README.md) · [Previous: Senior quizzes](../quizzes/senior/README.md) · [Next: Technical interview questions](../interviews/questions/README.md)

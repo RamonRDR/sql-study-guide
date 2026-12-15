@@ -80,3 +80,7 @@ Sprint 13 closed, 11/11 accepted. 2026-12-15 · main `0dffddb83579a6ba0b04f922de
 ## Sprint 14 closure
 
 Sprint 14 closed, 11/11 accepted. 2026-12-15 · main `3a68c3aaf03aead5812203bd43449e4abc3e372d` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723727120) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49464624681). Squash of the audited HEAD `180c927`; tree `4e81db6483eca4bd987444e96479d2e72a679384`, parent `0dffddb`, verified signature; one Codex P2 finding (outer joins on SQLite before 3.39) was fixed, answered and resolved, and the final review completed without findings; [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723686139).
+
+## Sprint 15 closure
+
+Sprint 15 closed, 11/11 accepted. 2026-12-15 · main `560bb6bf46ac1c56fda0823edfaa98680c955bfe` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/16#issuecomment-7735055364) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49539881355). Squash of the audited HEAD `91bdb9f`; tree `414afc23295dac4a63b520367dbbafcf29a28465`, parent `3a68c3a`, verified signature; one Codex P2 finding on psql backslashes was a JSON-escape false positive, answered with evidence and a regression test, and one valid P2 finding on the QS12 keyset ordering was fixed; both were resolved and the final review completed without findings; [Final Pre-Merge Audit](https://github.com/RamonRDR/sql-study-guide/pull/16#issuecomment-7724209794).

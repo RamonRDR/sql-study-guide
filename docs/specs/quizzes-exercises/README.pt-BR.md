@@ -12,14 +12,16 @@ Sequência: especificação → casos fixos → conteúdo → validação e test
 
 ## Critérios de aceite
 
-- [ ] AC-15.01 · Encerramento da Sprint 14 registrado
-- [ ] AC-15.02 · Especificação trilíngue e escopo de evidências
-- [ ] AC-15.03 · Catálogo e schema 1.0.0 com 160 quizzes e 30 exercícios
-- [ ] AC-15.04 · IDs estáveis, formatos, dificuldade e senioridade recomendada em todo registro
-- [ ] AC-15.05 · 122 IDs, caminhos e dependências preservados; 4 entradas planejadas
-- [ ] AC-15.06 · Verificações de quiz e soluções de exercícios conferidas nos dois motores com resultados exatos
-- [ ] AC-15.07 · Gabaritos explicam toda resposta; regras de texto são explícitas
-- [ ] AC-15.08 · 12 páginas geradas idênticas ao catálogo nos três idiomas
-- [ ] AC-15.09 · Três runners e job PostgreSQL aprovados com logs reais
-- [ ] AC-15.10 · Codex Review no HEAD exato e auditoria independente
-- [ ] AC-15.11 · Squash autorizado e encerramento pós-merge
+- [x] AC-15.01 · Encerramento da Sprint 14 registrado
+- [x] AC-15.02 · Especificação trilíngue e escopo de evidências
+- [x] AC-15.03 · Catálogo e schema 1.0.0 com 160 quizzes e 30 exercícios
+- [x] AC-15.04 · IDs estáveis, formatos, dificuldade e senioridade recomendada em todo registro
+- [x] AC-15.05 · 122 IDs, caminhos e dependências preservados; 4 entradas planejadas
+- [x] AC-15.06 · Verificações de quiz e soluções de exercícios conferidas nos dois motores com resultados exatos
+- [x] AC-15.07 · Gabaritos explicam toda resposta; regras de texto são explícitas
+- [x] AC-15.08 · 12 páginas geradas idênticas ao catálogo nos três idiomas
+- [x] AC-15.09 · Três runners e job PostgreSQL aprovados com logs reais
+- [x] AC-15.10 · Codex Review no HEAD exato e auditoria independente
+- [x] AC-15.11 · Squash autorizado e encerramento pós-merge
+
+Sprint 15 encerrada, 11/11 aceitos. 2026-12-15 · main `560bb6bf46ac1c56fda0823edfaa98680c955bfe` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/16#issuecomment-7735055364) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49539881355).

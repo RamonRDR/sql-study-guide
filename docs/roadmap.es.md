@@ -17,8 +17,8 @@
 - 12 · Seguridad e integración con aplicaciones: cerrado
 - 13 · Proyectos prácticos: cerrado
 - 14 · Referencia SQL: cerrado
-- 15 · Quizzes y ejercicios: candidato, gates pendientes
-- 16 · Entrevistas técnicas: planificado
+- 15 · Quizzes y ejercicios: cerrado
+- 16 · Entrevistas técnicas: candidato, gates pendientes
 - 17 · Simulacros de entrevista: planificado
 - 18 · Fundación Learning Hub: planificado
 - 19 · QA final del currículo: planificado
@@ -55,3 +55,5 @@ Sprint 12 cerrado, 11/11 aceptados. 2026-12-15 · main `dc6a78c0dcab7e64bc2f1e2f
 Sprint 13 cerrado, 11/11 aceptados. 2026-12-15 · main `0dffddb83579a6ba0b04f922dedf7d47773fee31` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/14#issuecomment-7723121576) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49460809656).
 
 Sprint 14 cerrado, 11/11 aceptados. 2026-12-15 · main `3a68c3aaf03aead5812203bd43449e4abc3e372d` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/15#issuecomment-7723727120) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49464624681).
+
+Sprint 15 cerrado, 11/11 aceptados. 2026-12-15 · main `560bb6bf46ac1c56fda0823edfaa98680c955bfe` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/16#issuecomment-7735055364) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49539881355).
