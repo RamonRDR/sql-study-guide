@@ -22,8 +22,11 @@ HEADING = re.compile(r"^ {0,3}(#{1,6}) +(.+?)(?: +#+)? *$")
 SETEXT = re.compile(r"^ {0,3}(=+|-+) *$")
 NOT_PARAGRAPH = re.compile(r"^ *(?:$|#|\||>|[-*+] |\d+\. )")
 IMAGE = re.compile(r"!\[[^\]\n]*\]\(([^)\s]+)\)")
-# Reference definitions, autolinks and raw HTML links would bypass the link checks, so they are refused.
-UNSUPPORTED = re.compile(r"^ {0,3}\[[^\]]+\]: |<(?:https?|mailto):|<a\s|\bhref\s*=", re.I)
+# Only plain [text](target) links and ![alt](target) images are checked. Whatever link syntax is left after
+# removing them and inline code (titled links, reference links and definitions, autolinks, raw HTML links)
+# would bypass the checks, so it is refused.
+CODE_SPAN = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
+LEFTOVER = re.compile(r"\]\s*[(\[:]|<(?:https?|mailto|ftp):|<a\s|\bhref\s*=", re.I)
 LIST_ITEM = re.compile(r"^ *(?:[-*+]|\d+\.) ")
 # The one translated line allowed inside a code block: the empty-result marker of a text result block.
 NO_ROWS = {locale: LABELS[locale]["no_rows"] for locale in LOCALES}
@@ -89,21 +92,29 @@ def slugs(text):
     return result
 
 
+def prose_lines(text):
+    """Prose lines with inline code spans removed: GitHub renders no link inside code."""
+    return [CODE_SPAN.sub("", line) for line in blocks(text)[0]]
+
+
 def links(text):
-    return [target for line in blocks(text)[0] for target in LINK.findall(line)]
+    return [target for line in prose_lines(text) for target in LINK.findall(line)]
 
 
 def images(text):
-    return [target for line in blocks(text)[0] for target in IMAGE.findall(line)]
+    return [target for line in prose_lines(text) for target in IMAGE.findall(line)]
 
 
 def form_errors(texts, files):
     """Link forms the other checks cannot follow are refused; local images must be tracked files."""
     errors = []
     for path in sorted(texts):
-        for line in blocks(texts[path])[0]:
-            if UNSUPPORTED.search(line):
+        for line in prose_lines(texts[path]):
+            if LEFTOVER.search(IMAGE.sub("", LINK.sub("", line))):
                 errors.append(f"{path}: unsupported link form: {line.strip()[:60]}")
+        for target in links(texts[path]) + images(texts[path]):
+            if target.startswith("<"):
+                errors.append(f"{path}: unsupported link form: {target[:60]}")
         for target in images(texts[path]):
             destination, _ = resolve(path, target)
             if destination is not None and destination not in files:

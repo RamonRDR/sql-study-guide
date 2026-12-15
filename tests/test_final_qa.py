@@ -132,12 +132,20 @@ class FinalQaTests(unittest.TestCase):
         self.assertEqual(structure_errors(texts), ["guide.pt-BR.md: heading levels differ from guide.md"])
 
     def test_unsupported_link_forms_and_images(self):
-        for name, line in {"reference definition": "[site]: https://example.com/",
-                           "autolink": "See <https://example.com/>.", "html link": '<a href="x.md">x</a>'}.items():
+        forms = {"reference definition": "[site]: https://example.com/", "definition without space": "[o]:other.md#x",
+                 "definition with tab": "[o]:\tother.md", "reference link": "[Wrong][o]",
+                 "collapsed reference": "[o][]",
+                 "titled link": '[Wrong](other.md#missing "See more")', "spaced title": "[Wrong] (other.md)",
+                 "angle destination": "[Wrong](<other.md>)", "link across lines": "[Wrong\nlocale](other.md)",
+                 "autolink": "See <https://example.com/>.", "html link": '<a href="x.md">x</a>'}
+        for name, line in forms.items():
             with self.subTest(name=name):
                 texts = tree()
                 texts["guide.md"] += "\n" + line + "\n"
-                self.assertEqual(len(form_errors(texts, set(texts))), 1)
+                self.assertEqual(len(form_errors(texts, set(texts))), 1, form_errors(texts, set(texts)))
+        texts = tree()
+        texts["guide.md"] += "\nUse `[a](b)` and ``x](y`` in code spans.\n"
+        self.assertEqual(form_errors(texts, set(texts)), [])
         texts = tree()
         for path in [p for p in texts if p.startswith("guide")]:
             texts[path] += "\n![Logo](logo.png)\n\n```text\n<a href=\"code-is-fine\">\n```\n"
