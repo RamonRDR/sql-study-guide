@@ -45,6 +45,17 @@ class M12ReferenceTests(unittest.TestCase):
         self.assertIn(("m12.text-date-functions.format-date", False, True), cases)
         self.assertIn(("m12.text-date-functions.format-date", True, False), cases)
 
+    def test_older_sqlite_expects_documented_error(self):
+        old = {c["name"]: c["sqlite"] for c in m12_smoke.build_cases(self.catalog, (3, 35, 5))}
+        new = {c["name"]: c["sqlite"] for c in m12_smoke.build_cases(self.catalog, (3, 39, 0))}
+        gated = {r["intentId"] for r in self.catalog["records"] if "minimumVersion" in r["variants"][1]}
+        self.assertEqual(gated, {"m12.joins-set-operations.right-join", "m12.joins-set-operations.full-join"})
+        for name in gated:
+            self.assertIsInstance(old[name], sql_cases.Error)
+            self.assertIsInstance(new[name], list)
+        self.assertEqual({n for n, v in old.items() if isinstance(v, sql_cases.Error)} - gated,
+                         {n for n, v in new.items() if isinstance(v, sql_cases.Error)})
+
     def test_rendering_is_deterministic_and_trilingual(self):
         pages = render_all(self.catalog, self.manifest)
         self.assertEqual(len(pages), 36)
@@ -80,6 +91,8 @@ class M12ReferenceTests(unittest.TestCase):
             "unsupported without note": lambda d: next(r for r in d["records"] if r["variants"][1]["status"] == "unsupported").pop("note"),
             "missing locale": lambda d: d["records"][0]["title"].pop("es"),
             "unexpected field": lambda d: d["records"][0].update(extra=True),
+            "minimum version on PostgreSQL": lambda d: variant(0, 2)(d).update(minimumVersion="3.39.0"),
+            "minimum version below floor": lambda d: variant(0, 1)(d).update(minimumVersion="3.30.0"),
         }
         for name, change in mutations.items():
             with self.subTest(name=name):

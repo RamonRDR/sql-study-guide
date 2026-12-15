@@ -83,6 +83,8 @@ def same_engine_variants(a, b):
 def engine_section(names, variant, catalog, entries, locale, labels):
     status = variant["status"]
     head = f"**{' · '.join(ENGINE_NAMES[n] for n in names)}** · `{status}`"
+    if "minimumVersion" in variant:
+        head += f" · SQLite {variant['minimumVersion']}+"
     if status == "unsupported":
         return [head + ". " + catalog["statuses"]["unsupported"][locale]]
     parts = [head, example_block(variant)]
@@ -190,7 +192,8 @@ def catalog_errors(catalog, schema, manifest):
             elif status in ("extension", "unsupported") and keys:
                 errors.append(f"{rid}: {status} variant takes no fields")
             elif status == "verified":
-                if not {"example", "expected"} <= keys <= {"setup", "example", "expected"}:
+                allowed = {"setup", "example", "expected"} | ({"minimumVersion"} if engine == "sqlite" else set())
+                if not {"example", "expected"} <= keys <= allowed:
                     errors.append(f"{rid}: verified {engine} variant needs example and expected only")
                 elif len(variant["expected"]) != 1:
                     errors.append(f"{rid}: {engine} expects rows or error")

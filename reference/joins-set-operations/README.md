@@ -77,7 +77,7 @@ Effect: Reads data only. · Related lessons: [RIGHT and FULL OUTER JOIN](../../m
 
 **Standard SQL** · `standard`: `SELECT ... FROM a RIGHT JOIN b ON b.key = a.key`
 
-**SQLite · PostgreSQL** · `verified`
+**SQLite · PostgreSQL** · `verified` · SQLite 3.39.0+
 
 ```sql
 SELECT c.name, o.order_id FROM orders o RIGHT JOIN customers c ON c.customer_id = o.customer_id WHERE o.order_id IS NULL;
@@ -99,7 +99,7 @@ Effect: Reads data only. · Related lessons: [RIGHT and FULL OUTER JOIN](../../m
 
 **Standard SQL** · `standard`: `SELECT ... FROM a FULL JOIN b ON b.key = a.key`
 
-**SQLite · PostgreSQL** · `verified`
+**SQLite · PostgreSQL** · `verified` · SQLite 3.39.0+
 
 ```sql
 SELECT c.name, p.sku FROM (SELECT * FROM categories WHERE category_id <= 2) c FULL JOIN (SELECT * FROM products WHERE unit_price_cents > 2400) p ON p.category_id = c.category_id ORDER BY coalesce(p.sku, ''), coalesce(c.name, '');

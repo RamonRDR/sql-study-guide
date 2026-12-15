@@ -16,14 +16,25 @@ from scripts.reference_catalog import validate_repository
 from scripts.validate import ROOT
 from scripts.validate_curriculum import parse_json
 
-def expectation(variant):
+# Variants marked with minimumVersion run only on newer SQLite releases; the
+# guide's floor is 3.35. Older releases must fail with the documented error.
+OLDER_SQLITE_ERRORS = {"3.39.0": "RIGHT and FULL OUTER JOINs are not currently supported"}
+
+def version(text):
+    return tuple(int(part) for part in text.split("."))
+
+
+def expectation(variant, sqlite_version=sqlite3.sqlite_version_info):
+    minimum = variant.get("minimumVersion")
+    if minimum and tuple(sqlite_version[:3]) < version(minimum):
+        return sql_cases.Error(OLDER_SQLITE_ERRORS[minimum])
     expected = variant["expected"]
     if "error" in expected:
         return sql_cases.Error(expected["error"])
     return [tuple(row) for row in expected["rows"]]
 
 
-def build_cases(catalog):
+def build_cases(catalog, sqlite_version=sqlite3.sqlite_version_info):
     """One case per verified variant; identical variants share one case."""
     cases = []
     for record in catalog["records"]:
@@ -36,7 +47,7 @@ def build_cases(catalog):
             case = {"name": record["intentId"], "setup": list(group[0].get("setup", [])),
                     "sql": group[0]["example"], "sqlite": None, "postgresql": None}
             for variant in group:
-                case[variant["engine"]] = expectation(variant)
+                case[variant["engine"]] = expectation(variant, sqlite_version)
             cases.append(case)
     return cases
 
@@ -54,6 +65,8 @@ def run(argv=None):
     print("M12 OS:", platform.platform())
     print("M12 SQLite:", sqlite3.sqlite_version)
     print("M12 Python:", platform.python_version())
+    if sqlite3.sqlite_version_info < (3, 39, 0):
+        print("M12 SQLite below 3.39.0: RIGHT and FULL OUTER JOIN variants expect the documented error.")
     cases = load_cases()
     sql_cases.run_sqlite(cases, "M12")
     if "--postgres" in argv:

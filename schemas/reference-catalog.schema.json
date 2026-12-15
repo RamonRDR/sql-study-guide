@@ -520,6 +520,10 @@
                     }
                   }
                 },
+                "minimumVersion": {
+                  "type": "string",
+                  "pattern": "3\\.(3[6-9]|[4-9][0-9])\\.[0-9]+"
+                },
                 "evidence": {
                   "type": "string",
                   "pattern": "none|m(0[0-9]|10)\\.[a-z0-9]+(-[a-z0-9]+)*"
