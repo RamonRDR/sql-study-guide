@@ -629,7 +629,7 @@ Curriculum references: [Ranking functions](../../modules/m05/ranking-functions/R
 
 **Question:** Product managers want "the top 2 products per category by revenue". Two products tie. Explain which ranking function you would use and why.
 
-**Model answer:** row_number gives unique positions, so exactly two rows per category, with ties broken by the ORDER BY tie-breaker you add; rank gives equal values the same rank and skips the next, so a tie can return three rows; dense_rank does not skip. The choice is a business rule: ask whether ties should all appear. Whatever you choose, add a deterministic tie-breaker such as product_id so reruns give the same answer.
+**Model answer:** row_number gives unique positions, so exactly two rows per category, with ties broken by the ORDER BY tie-breaker you add; rank gives equal values the same rank and skips the next, so a tie can return three rows; dense_rank does not skip. The choice is a business rule: ask whether ties should all appear. With row_number, add a unique tie-breaker such as product_id to the window ORDER BY so reruns pick the same rows; with rank or dense_rank, keep the window ordered by revenue alone, because a unique tie-breaker there would break the ties you wanted to keep, and add product_id only to the outer ORDER BY for a stable presentation.
 
 **Evaluation anchors (0–2 points each)**
 
@@ -641,6 +641,7 @@ Curriculum references: [Ranking functions](../../modules/m05/ranking-functions/R
 **Common errors**
 
 - Pick a function without asking how ties should be handled
+- Add a unique tie-breaker to the window ORDER BY of rank or dense_rank, which removes the ties
 
 **Follow-up:** What result would each function give for prices 30, 20, 20, 10?
 
@@ -675,7 +676,7 @@ Curriculum references: [Recursive CTEs](../../modules/m05/recursive-ctes/README.
 
 **Question:** Categories now have a parent_id. Explain how you would list a category and all its descendants, and how you would protect the query from bad data.
 
-**Model answer:** Use WITH RECURSIVE: the anchor selects the starting category, the recursive part joins categories whose parent_id is in the previous step, and UNION ALL combines them, adding a depth column. A cycle in parent_id would loop forever, so track depth with a limit or the visited path, or use UNION to drop repeated rows; PostgreSQL also offers a CYCLE clause. Add a foreign key on parent_id and a CHECK that a category is not its own parent.
+**Model answer:** Use WITH RECURSIVE: the anchor selects the starting category, the recursive part joins categories whose parent_id is in the previous step, and UNION ALL combines them, adding a depth column. A cycle in parent_id would loop forever, and UNION alone does not stop it here: it removes only identical rows, and the changing depth column makes each revisit a new row. Stop it with a depth limit or a visited-path check (the path column or array must not already contain the next id); PostgreSQL also offers a CYCLE clause. A foreign key and a self-parent CHECK still allow a two-category cycle, so the query needs this protection anyway. Add a foreign key on parent_id and a CHECK that a category is not its own parent.
 
 **Evaluation anchors (0–2 points each)**
 
@@ -687,6 +688,7 @@ Curriculum references: [Recursive CTEs](../../modules/m05/recursive-ctes/README.
 **Common errors**
 
 - Ignore the possibility of cycles
+- Rely on UNION to stop a cycle while carrying a depth or path column
 
 **Follow-up:** How would you show the full path from the root to each category?
 
@@ -1183,7 +1185,7 @@ Curriculum references: [Schema Migration & Refactoring](../../projects/schema-mi
 
 **Question:** You must rename customers.name to full_name in PostgreSQL while two application versions run during a rolling deploy. Explain your plan.
 
-**Model answer:** A direct rename breaks the old version immediately. Use expand and contract: add full_name, write both columns from the new version (or keep them in sync with a trigger), backfill existing rows in batches, switch reads to full_name, and once no old version runs, stop writing name and drop it in a later release. Each step is backward compatible and reversible, takes short locks, and is verified by comparing the two columns before the contract step.
+**Model answer:** A direct rename breaks the old version immediately. Use expand and contract: add full_name and keep it in sync with name for every writer, including old instances that know nothing about full_name: a trigger that copies name on insert and update does that, whereas dual writes from the new version alone leave old-version inserts and updates unsynchronized. Backfill existing rows in batches, reconcile any rows that still differ, then switch reads to full_name, and once no old version runs, stop writing name and drop it in a later release. Each step is backward compatible and reversible, takes short locks, and is verified by comparing the two columns before the contract step.
 
 **Evaluation anchors (0–2 points each)**
 
@@ -1195,6 +1197,7 @@ Curriculum references: [Schema Migration & Refactoring](../../projects/schema-mi
 **Common errors**
 
 - Rename and deploy at the same time, accepting errors during the rollout
+- Dual-write only from the new version and switch reads while old instances still write
 
 **Follow-up:** How would you backfill a large table without long locks?
 

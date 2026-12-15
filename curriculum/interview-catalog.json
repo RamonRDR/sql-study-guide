@@ -1676,9 +1676,9 @@
         "es": "Los responsables de producto quieren \"los 2 mejores productos por categoría en ingresos\". Dos productos empatan. Explique qué función de ranking usaría y por qué."
       },
       "modelAnswer": {
-        "en": "row_number gives unique positions, so exactly two rows per category, with ties broken by the ORDER BY tie-breaker you add; rank gives equal values the same rank and skips the next, so a tie can return three rows; dense_rank does not skip. The choice is a business rule: ask whether ties should all appear. Whatever you choose, add a deterministic tie-breaker such as product_id so reruns give the same answer.",
-        "pt-BR": "row_number dá posições únicas, então exatamente duas linhas por categoria, com empates resolvidos pelo desempate que você adicionar no ORDER BY; rank dá a mesma posição a valores iguais e pula a seguinte, então um empate pode retornar três linhas; dense_rank não pula. A escolha é uma regra de negócio: pergunte se todos os empatados devem aparecer. Seja qual for a escolha, adicione um desempate determinístico como product_id para reexecuções darem a mesma resposta.",
-        "es": "row_number da posiciones únicas, así que exactamente dos filas por categoría, con los empates resueltos por el desempate que añada en ORDER BY; rank da la misma posición a valores iguales y salta la siguiente, así que un empate puede devolver tres filas; dense_rank no salta. La elección es una regla de negocio: pregunte si deben aparecer todos los empatados. Elija lo que elija, añada un desempate determinista como product_id para que las reejecuciones den la misma respuesta."
+        "en": "row_number gives unique positions, so exactly two rows per category, with ties broken by the ORDER BY tie-breaker you add; rank gives equal values the same rank and skips the next, so a tie can return three rows; dense_rank does not skip. The choice is a business rule: ask whether ties should all appear. With row_number, add a unique tie-breaker such as product_id to the window ORDER BY so reruns pick the same rows; with rank or dense_rank, keep the window ordered by revenue alone, because a unique tie-breaker there would break the ties you wanted to keep, and add product_id only to the outer ORDER BY for a stable presentation.",
+        "pt-BR": "row_number dá posições únicas, então exatamente duas linhas por categoria, com empates resolvidos pelo desempate que você adicionar no ORDER BY; rank dá a mesma posição a valores iguais e pula a seguinte, então um empate pode retornar três linhas; dense_rank não pula. A escolha é uma regra de negócio: pergunte se todos os empatados devem aparecer. Com row_number, adicione um desempate único como product_id ao ORDER BY da janela para reexecuções escolherem as mesmas linhas; com rank ou dense_rank, mantenha a janela ordenada só pela receita, porque um desempate único ali desfaria os empates que você queria manter, e use product_id apenas no ORDER BY externo para uma apresentação estável.",
+        "es": "row_number da posiciones únicas, así que exactamente dos filas por categoría, con los empates resueltos por el desempate que añada en ORDER BY; rank da la misma posición a valores iguales y salta la siguiente, así que un empate puede devolver tres filas; dense_rank no salta. La elección es una regla de negocio: pregunte si deben aparecer todos los empatados. Con row_number, añada un desempate único como product_id al ORDER BY de la ventana para que las reejecuciones elijan las mismas filas; con rank o dense_rank, mantenga la ventana ordenada solo por ingresos, porque un desempate único ahí desharía los empates que quería conservar, y use product_id solo en el ORDER BY externo para una presentación estable."
       },
       "evaluationAnchors": {
         "C": {
@@ -1707,6 +1707,11 @@
           "en": "Pick a function without asking how ties should be handled",
           "pt-BR": "Escolher uma função sem perguntar como empates devem ser tratados",
           "es": "Elegir una función sin preguntar cómo tratar los empates"
+        },
+        {
+          "en": "Add a unique tie-breaker to the window ORDER BY of rank or dense_rank, which removes the ties",
+          "pt-BR": "Adicionar um desempate único ao ORDER BY da janela de rank ou dense_rank, o que elimina os empates",
+          "es": "Añadir un desempate único al ORDER BY de la ventana de rank o dense_rank, lo que elimina los empates"
         }
       ],
       "followUp": {
@@ -1801,9 +1806,9 @@
         "es": "Las categorías tienen ahora parent_id. Explique cómo listaría una categoría y todos sus descendientes, y cómo protegería la consulta de datos malos."
       },
       "modelAnswer": {
-        "en": "Use WITH RECURSIVE: the anchor selects the starting category, the recursive part joins categories whose parent_id is in the previous step, and UNION ALL combines them, adding a depth column. A cycle in parent_id would loop forever, so track depth with a limit or the visited path, or use UNION to drop repeated rows; PostgreSQL also offers a CYCLE clause. Add a foreign key on parent_id and a CHECK that a category is not its own parent.",
-        "pt-BR": "Use WITH RECURSIVE: a âncora seleciona a categoria inicial, a parte recursiva faz join das categorias cujo parent_id está na etapa anterior e UNION ALL as combina, acrescentando uma coluna de profundidade. Um ciclo em parent_id entraria em laço infinito, então acompanhe a profundidade com um limite ou o caminho visitado, ou use UNION para descartar linhas repetidas; o PostgreSQL também oferece a cláusula CYCLE. Adicione uma chave estrangeira em parent_id e um CHECK de que a categoria não é pai de si mesma.",
-        "es": "Use WITH RECURSIVE: el ancla selecciona la categoría inicial, la parte recursiva une las categorías cuyo parent_id está en el paso anterior y UNION ALL las combina, añadiendo una columna de profundidad. Un ciclo en parent_id entraría en un bucle infinito, así que siga la profundidad con un límite o la ruta visitada, o use UNION para descartar filas repetidas; PostgreSQL ofrece además la cláusula CYCLE. Añada una clave foránea en parent_id y un CHECK de que la categoría no es su propio padre."
+        "en": "Use WITH RECURSIVE: the anchor selects the starting category, the recursive part joins categories whose parent_id is in the previous step, and UNION ALL combines them, adding a depth column. A cycle in parent_id would loop forever, and UNION alone does not stop it here: it removes only identical rows, and the changing depth column makes each revisit a new row. Stop it with a depth limit or a visited-path check (the path column or array must not already contain the next id); PostgreSQL also offers a CYCLE clause. A foreign key and a self-parent CHECK still allow a two-category cycle, so the query needs this protection anyway. Add a foreign key on parent_id and a CHECK that a category is not its own parent.",
+        "pt-BR": "Use WITH RECURSIVE: a âncora seleciona a categoria inicial, a parte recursiva faz join das categorias cujo parent_id está na etapa anterior e UNION ALL as combina, acrescentando uma coluna de profundidade. Um ciclo em parent_id entraria em laço infinito, e só UNION não o impede aqui: ele remove apenas linhas idênticas, e a coluna de profundidade, que muda, torna cada revisita uma linha nova. Interrompa com um limite de profundidade ou uma verificação do caminho visitado (a coluna ou array de caminho não pode já conter o próximo id); o PostgreSQL também oferece a cláusula CYCLE. Uma chave estrangeira e um CHECK contra autorreferência ainda permitem um ciclo entre duas categorias, então a consulta precisa dessa proteção de qualquer forma. Adicione uma chave estrangeira em parent_id e um CHECK de que a categoria não é pai de si mesma.",
+        "es": "Use WITH RECURSIVE: el ancla selecciona la categoría inicial, la parte recursiva une las categorías cuyo parent_id está en el paso anterior y UNION ALL las combina, añadiendo una columna de profundidad. Un ciclo en parent_id entraría en un bucle infinito, y UNION por sí solo no lo impide aquí: elimina solo filas idénticas, y la columna de profundidad, que cambia, convierte cada nueva visita en una fila distinta. Deténgalo con un límite de profundidad o una comprobación de la ruta visitada (la columna o array de ruta no debe contener ya el siguiente id); PostgreSQL ofrece además la cláusula CYCLE. Una clave foránea y un CHECK contra la autorreferencia aún permiten un ciclo entre dos categorías, así que la consulta necesita esta protección de todos modos. Añada una clave foránea en parent_id y un CHECK de que la categoría no es su propio padre."
       },
       "evaluationAnchors": {
         "C": {
@@ -1832,6 +1837,11 @@
           "en": "Ignore the possibility of cycles",
           "pt-BR": "Ignorar a possibilidade de ciclos",
           "es": "Ignorar la posibilidad de ciclos"
+        },
+        {
+          "en": "Rely on UNION to stop a cycle while carrying a depth or path column",
+          "pt-BR": "Contar com UNION para parar um ciclo enquanto carrega uma coluna de profundidade ou caminho",
+          "es": "Confiar en UNION para detener un ciclo mientras arrastra una columna de profundidad o ruta"
         }
       ],
       "followUp": {
@@ -3183,9 +3193,9 @@
         "es": "Debe renombrar customers.name a full_name en PostgreSQL mientras dos versiones de la aplicación se ejecutan durante un despliegue gradual. Explique su plan."
       },
       "modelAnswer": {
-        "en": "A direct rename breaks the old version immediately. Use expand and contract: add full_name, write both columns from the new version (or keep them in sync with a trigger), backfill existing rows in batches, switch reads to full_name, and once no old version runs, stop writing name and drop it in a later release. Each step is backward compatible and reversible, takes short locks, and is verified by comparing the two columns before the contract step.",
-        "pt-BR": "Um rename direto quebra a versão antiga na hora. Use expandir e contrair: adicione full_name, grave as duas colunas a partir da nova versão (ou mantenha-as sincronizadas com um trigger), preencha as linhas existentes em lotes, mude as leituras para full_name e, quando nenhuma versão antiga estiver rodando, pare de gravar name e remova-a numa release posterior. Cada etapa é compatível com a anterior e reversível, usa bloqueios curtos e é verificada comparando as duas colunas antes da etapa de contração.",
-        "es": "Un renombrado directo rompe la versión antigua al instante. Use ampliar y contraer: añada full_name, escriba ambas columnas desde la nueva versión (o manténgalas sincronizadas con un trigger), rellene las filas existentes por lotes, cambie las lecturas a full_name y, cuando ya no se ejecute ninguna versión antigua, deje de escribir name y elimínela en una versión posterior. Cada paso es compatible con el anterior y reversible, usa bloqueos cortos y se verifica comparando ambas columnas antes del paso de contracción."
+        "en": "A direct rename breaks the old version immediately. Use expand and contract: add full_name and keep it in sync with name for every writer, including old instances that know nothing about full_name: a trigger that copies name on insert and update does that, whereas dual writes from the new version alone leave old-version inserts and updates unsynchronized. Backfill existing rows in batches, reconcile any rows that still differ, then switch reads to full_name, and once no old version runs, stop writing name and drop it in a later release. Each step is backward compatible and reversible, takes short locks, and is verified by comparing the two columns before the contract step.",
+        "pt-BR": "Um rename direto quebra a versão antiga na hora. Use expandir e contrair: adicione full_name e mantenha-a sincronizada com name para todos os escritores, inclusive instâncias antigas que não conhecem full_name: um trigger que copia name em inserts e updates faz isso, enquanto gravações duplas só a partir da nova versão deixam inserts e updates da versão antiga sem sincronizar. Preencha as linhas existentes em lotes, reconcilie as linhas que ainda divergem e então mude as leituras para full_name e, quando nenhuma versão antiga estiver rodando, pare de gravar name e remova-a numa release posterior. Cada etapa é compatível com a anterior e reversível, usa bloqueios curtos e é verificada comparando as duas colunas antes da etapa de contração.",
+        "es": "Un renombrado directo rompe la versión antigua al instante. Use ampliar y contraer: añada full_name y manténgala sincronizada con name para todos los escritores, incluidas las instancias antiguas que no conocen full_name: un trigger que copia name en inserciones y actualizaciones lo logra, mientras que las escrituras dobles solo desde la nueva versión dejan sin sincronizar las inserciones y actualizaciones de la versión antigua. Rellene las filas existentes por lotes, concilie las filas que aún difieran y luego cambie las lecturas a full_name y, cuando ya no se ejecute ninguna versión antigua, deje de escribir name y elimínela en una versión posterior. Cada paso es compatible con el anterior y reversible, usa bloqueos cortos y se verifica comparando ambas columnas antes del paso de contracción."
       },
       "evaluationAnchors": {
         "C": {
@@ -3214,6 +3224,11 @@
           "en": "Rename and deploy at the same time, accepting errors during the rollout",
           "pt-BR": "Renomear e implantar ao mesmo tempo, aceitando erros durante a implantação",
           "es": "Renombrar y desplegar a la vez, aceptando errores durante el despliegue"
+        },
+        {
+          "en": "Dual-write only from the new version and switch reads while old instances still write",
+          "pt-BR": "Gravar em dobro só a partir da nova versão e mudar as leituras enquanto instâncias antigas ainda gravam",
+          "es": "Escribir en doble solo desde la nueva versión y cambiar las lecturas mientras las instancias antiguas aún escriben"
         }
       ],
       "followUp": {

@@ -629,7 +629,7 @@ Referências curriculares: [Funções de ranking](../../modules/m05/ranking-func
 
 **Pergunta:** Gerentes de produto querem "os 2 melhores produtos por categoria em receita". Dois produtos empatam. Explique qual função de ranking você usaria e por quê.
 
-**Resposta modelo:** row_number dá posições únicas, então exatamente duas linhas por categoria, com empates resolvidos pelo desempate que você adicionar no ORDER BY; rank dá a mesma posição a valores iguais e pula a seguinte, então um empate pode retornar três linhas; dense_rank não pula. A escolha é uma regra de negócio: pergunte se todos os empatados devem aparecer. Seja qual for a escolha, adicione um desempate determinístico como product_id para reexecuções darem a mesma resposta.
+**Resposta modelo:** row_number dá posições únicas, então exatamente duas linhas por categoria, com empates resolvidos pelo desempate que você adicionar no ORDER BY; rank dá a mesma posição a valores iguais e pula a seguinte, então um empate pode retornar três linhas; dense_rank não pula. A escolha é uma regra de negócio: pergunte se todos os empatados devem aparecer. Com row_number, adicione um desempate único como product_id ao ORDER BY da janela para reexecuções escolherem as mesmas linhas; com rank ou dense_rank, mantenha a janela ordenada só pela receita, porque um desempate único ali desfaria os empates que você queria manter, e use product_id apenas no ORDER BY externo para uma apresentação estável.
 
 **Âncoras de avaliação (0–2 pontos cada)**
 
@@ -641,6 +641,7 @@ Referências curriculares: [Funções de ranking](../../modules/m05/ranking-func
 **Erros comuns**
 
 - Escolher uma função sem perguntar como empates devem ser tratados
+- Adicionar um desempate único ao ORDER BY da janela de rank ou dense_rank, o que elimina os empates
 
 **Aprofundamento:** Que resultado cada função daria para os preços 30, 20, 20, 10?
 
@@ -675,7 +676,7 @@ Referências curriculares: [CTEs recursivas](../../modules/m05/recursive-ctes/RE
 
 **Pergunta:** As categorias agora têm parent_id. Explique como você listaria uma categoria e todos os descendentes, e como protegeria a consulta de dados ruins.
 
-**Resposta modelo:** Use WITH RECURSIVE: a âncora seleciona a categoria inicial, a parte recursiva faz join das categorias cujo parent_id está na etapa anterior e UNION ALL as combina, acrescentando uma coluna de profundidade. Um ciclo em parent_id entraria em laço infinito, então acompanhe a profundidade com um limite ou o caminho visitado, ou use UNION para descartar linhas repetidas; o PostgreSQL também oferece a cláusula CYCLE. Adicione uma chave estrangeira em parent_id e um CHECK de que a categoria não é pai de si mesma.
+**Resposta modelo:** Use WITH RECURSIVE: a âncora seleciona a categoria inicial, a parte recursiva faz join das categorias cujo parent_id está na etapa anterior e UNION ALL as combina, acrescentando uma coluna de profundidade. Um ciclo em parent_id entraria em laço infinito, e só UNION não o impede aqui: ele remove apenas linhas idênticas, e a coluna de profundidade, que muda, torna cada revisita uma linha nova. Interrompa com um limite de profundidade ou uma verificação do caminho visitado (a coluna ou array de caminho não pode já conter o próximo id); o PostgreSQL também oferece a cláusula CYCLE. Uma chave estrangeira e um CHECK contra autorreferência ainda permitem um ciclo entre duas categorias, então a consulta precisa dessa proteção de qualquer forma. Adicione uma chave estrangeira em parent_id e um CHECK de que a categoria não é pai de si mesma.
 
 **Âncoras de avaliação (0–2 pontos cada)**
 
@@ -687,6 +688,7 @@ Referências curriculares: [CTEs recursivas](../../modules/m05/recursive-ctes/RE
 **Erros comuns**
 
 - Ignorar a possibilidade de ciclos
+- Contar com UNION para parar um ciclo enquanto carrega uma coluna de profundidade ou caminho
 
 **Aprofundamento:** Como você mostraria o caminho completo da raiz até cada categoria?
 
@@ -1183,7 +1185,7 @@ Referências curriculares: [Migração e refatoração de schema](../../projects
 
 **Pergunta:** Você precisa renomear customers.name para full_name no PostgreSQL enquanto duas versões da aplicação rodam durante um deploy gradual. Explique seu plano.
 
-**Resposta modelo:** Um rename direto quebra a versão antiga na hora. Use expandir e contrair: adicione full_name, grave as duas colunas a partir da nova versão (ou mantenha-as sincronizadas com um trigger), preencha as linhas existentes em lotes, mude as leituras para full_name e, quando nenhuma versão antiga estiver rodando, pare de gravar name e remova-a numa release posterior. Cada etapa é compatível com a anterior e reversível, usa bloqueios curtos e é verificada comparando as duas colunas antes da etapa de contração.
+**Resposta modelo:** Um rename direto quebra a versão antiga na hora. Use expandir e contrair: adicione full_name e mantenha-a sincronizada com name para todos os escritores, inclusive instâncias antigas que não conhecem full_name: um trigger que copia name em inserts e updates faz isso, enquanto gravações duplas só a partir da nova versão deixam inserts e updates da versão antiga sem sincronizar. Preencha as linhas existentes em lotes, reconcilie as linhas que ainda divergem e então mude as leituras para full_name e, quando nenhuma versão antiga estiver rodando, pare de gravar name e remova-a numa release posterior. Cada etapa é compatível com a anterior e reversível, usa bloqueios curtos e é verificada comparando as duas colunas antes da etapa de contração.
 
 **Âncoras de avaliação (0–2 pontos cada)**
 
@@ -1195,6 +1197,7 @@ Referências curriculares: [Migração e refatoração de schema](../../projects
 **Erros comuns**
 
 - Renomear e implantar ao mesmo tempo, aceitando erros durante a implantação
+- Gravar em dobro só a partir da nova versão e mudar as leituras enquanto instâncias antigas ainda gravam
 
 **Aprofundamento:** Como você preencheria uma tabela grande sem bloqueios longos?
 

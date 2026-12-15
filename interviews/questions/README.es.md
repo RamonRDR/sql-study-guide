@@ -629,7 +629,7 @@ Referencias curriculares: [Funciones de ranking](../../modules/m05/ranking-funct
 
 **Pregunta:** Los responsables de producto quieren "los 2 mejores productos por categoría en ingresos". Dos productos empatan. Explique qué función de ranking usaría y por qué.
 
-**Respuesta modelo:** row_number da posiciones únicas, así que exactamente dos filas por categoría, con los empates resueltos por el desempate que añada en ORDER BY; rank da la misma posición a valores iguales y salta la siguiente, así que un empate puede devolver tres filas; dense_rank no salta. La elección es una regla de negocio: pregunte si deben aparecer todos los empatados. Elija lo que elija, añada un desempate determinista como product_id para que las reejecuciones den la misma respuesta.
+**Respuesta modelo:** row_number da posiciones únicas, así que exactamente dos filas por categoría, con los empates resueltos por el desempate que añada en ORDER BY; rank da la misma posición a valores iguales y salta la siguiente, así que un empate puede devolver tres filas; dense_rank no salta. La elección es una regla de negocio: pregunte si deben aparecer todos los empatados. Con row_number, añada un desempate único como product_id al ORDER BY de la ventana para que las reejecuciones elijan las mismas filas; con rank o dense_rank, mantenga la ventana ordenada solo por ingresos, porque un desempate único ahí desharía los empates que quería conservar, y use product_id solo en el ORDER BY externo para una presentación estable.
 
 **Anclas de evaluación (0–2 puntos cada una)**
 
@@ -641,6 +641,7 @@ Referencias curriculares: [Funciones de ranking](../../modules/m05/ranking-funct
 **Errores comunes**
 
 - Elegir una función sin preguntar cómo tratar los empates
+- Añadir un desempate único al ORDER BY de la ventana de rank o dense_rank, lo que elimina los empates
 
 **Profundización:** ¿Qué resultado daría cada función para los precios 30, 20, 20, 10?
 
@@ -675,7 +676,7 @@ Referencias curriculares: [CTEs recursivas](../../modules/m05/recursive-ctes/REA
 
 **Pregunta:** Las categorías tienen ahora parent_id. Explique cómo listaría una categoría y todos sus descendientes, y cómo protegería la consulta de datos malos.
 
-**Respuesta modelo:** Use WITH RECURSIVE: el ancla selecciona la categoría inicial, la parte recursiva une las categorías cuyo parent_id está en el paso anterior y UNION ALL las combina, añadiendo una columna de profundidad. Un ciclo en parent_id entraría en un bucle infinito, así que siga la profundidad con un límite o la ruta visitada, o use UNION para descartar filas repetidas; PostgreSQL ofrece además la cláusula CYCLE. Añada una clave foránea en parent_id y un CHECK de que la categoría no es su propio padre.
+**Respuesta modelo:** Use WITH RECURSIVE: el ancla selecciona la categoría inicial, la parte recursiva une las categorías cuyo parent_id está en el paso anterior y UNION ALL las combina, añadiendo una columna de profundidad. Un ciclo en parent_id entraría en un bucle infinito, y UNION por sí solo no lo impide aquí: elimina solo filas idénticas, y la columna de profundidad, que cambia, convierte cada nueva visita en una fila distinta. Deténgalo con un límite de profundidad o una comprobación de la ruta visitada (la columna o array de ruta no debe contener ya el siguiente id); PostgreSQL ofrece además la cláusula CYCLE. Una clave foránea y un CHECK contra la autorreferencia aún permiten un ciclo entre dos categorías, así que la consulta necesita esta protección de todos modos. Añada una clave foránea en parent_id y un CHECK de que la categoría no es su propio padre.
 
 **Anclas de evaluación (0–2 puntos cada una)**
 
@@ -687,6 +688,7 @@ Referencias curriculares: [CTEs recursivas](../../modules/m05/recursive-ctes/REA
 **Errores comunes**
 
 - Ignorar la posibilidad de ciclos
+- Confiar en UNION para detener un ciclo mientras arrastra una columna de profundidad o ruta
 
 **Profundización:** ¿Cómo mostraría la ruta completa desde la raíz hasta cada categoría?
 
@@ -1183,7 +1185,7 @@ Referencias curriculares: [Migración y refactorización de esquema](../../proje
 
 **Pregunta:** Debe renombrar customers.name a full_name en PostgreSQL mientras dos versiones de la aplicación se ejecutan durante un despliegue gradual. Explique su plan.
 
-**Respuesta modelo:** Un renombrado directo rompe la versión antigua al instante. Use ampliar y contraer: añada full_name, escriba ambas columnas desde la nueva versión (o manténgalas sincronizadas con un trigger), rellene las filas existentes por lotes, cambie las lecturas a full_name y, cuando ya no se ejecute ninguna versión antigua, deje de escribir name y elimínela en una versión posterior. Cada paso es compatible con el anterior y reversible, usa bloqueos cortos y se verifica comparando ambas columnas antes del paso de contracción.
+**Respuesta modelo:** Un renombrado directo rompe la versión antigua al instante. Use ampliar y contraer: añada full_name y manténgala sincronizada con name para todos los escritores, incluidas las instancias antiguas que no conocen full_name: un trigger que copia name en inserciones y actualizaciones lo logra, mientras que las escrituras dobles solo desde la nueva versión dejan sin sincronizar las inserciones y actualizaciones de la versión antigua. Rellene las filas existentes por lotes, concilie las filas que aún difieran y luego cambie las lecturas a full_name y, cuando ya no se ejecute ninguna versión antigua, deje de escribir name y elimínela en una versión posterior. Cada paso es compatible con el anterior y reversible, usa bloqueos cortos y se verifica comparando ambas columnas antes del paso de contracción.
 
 **Anclas de evaluación (0–2 puntos cada una)**
 
@@ -1195,6 +1197,7 @@ Referencias curriculares: [Migración y refactorización de esquema](../../proje
 **Errores comunes**
 
 - Renombrar y desplegar a la vez, aceptando errores durante el despliegue
+- Escribir en doble solo desde la nueva versión y cambiar las lecturas mientras las instancias antiguas aún escriben
 
 **Profundización:** ¿Cómo rellenaría una tabla grande sin bloqueos largos?
 
