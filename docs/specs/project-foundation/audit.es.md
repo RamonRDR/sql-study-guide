@@ -108,3 +108,7 @@ Sprint 20 cerrado, 11/11 aceptados. 2026-12-15 · main `a850d0cb41a10117ed8d00bb
 ## Cierre del Sprint 21
 
 Sprint 21 cerrado, 11/11 aceptados. 2026-12-15 · main `8ed72d164dbbbb44e26b0f0943d4c7becd8f77f2` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/22#issuecomment-7747617812) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479). Squash del HEAD auditado `609aa4a`; tree `10950d5c0f5c19a029f431c6145143902e5b0967`, parent `a850d0c`, firma verificada; dos hallazgos P1 de Codex que citaban commits del entorno de revisión ausentes de este repositorio se respondieron con evidencias y se resolvieron sin cambios de código, la revisión final terminó sin hallazgos, y el mantenedor confirmó la subida de la vista previa social; [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/22#issuecomment-7746539791).
+
+## Cierre del Sprint 22
+
+Sprint 22 cerrado, 11/11 aceptados. 2026-12-16 · main `522f7b6f446b78f61dfd81a26ea3bab5880f6bab` · [Cierre oficial](https://github.com/RamonRDR/sql-study-guide/pull/23#issuecomment-7756230655) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49642239592). Squash del HEAD auditado `b1853f3`; tree `7dcbdce5b3121f99cc8fa2955975ba98774f9666`, parent `8ed72d1`, firma verificada; la Codex Review en el HEAD exacto terminó sin hallazgos, y el mantenedor publicó la release v1.0.0 con la tag v1.0.0 en 522f7b6, sin ser borrador ni pre-release; [Auditoría final pre-merge](https://github.com/RamonRDR/sql-study-guide/pull/23#issuecomment-7748943853).

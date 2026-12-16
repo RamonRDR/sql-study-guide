@@ -12,14 +12,16 @@ O validador bootstrap e o QA final precisam passar no changelog, nas notas da re
 
 ## Critérios de aceite
 
-- [ ] AC-22.01 · Encerramento da Sprint 21 registrado, com o envio da prévia social
-- [ ] AC-22.02 · Especificação trilíngue
-- [ ] AC-22.03 · Seção 1.0.0 do changelog nos três idiomas, mantendo o histórico de desenvolvimento
-- [ ] AC-22.04 · Notas da release nos três idiomas com conteúdo, início, evidências e limitações
-- [ ] AC-22.05 · Os READMEs mostram 1.0, apontam as notas da release e usam um snapshot verificado
-- [ ] AC-22.06 · Os números batem com o manifest e os catálogos
-- [ ] AC-22.07 · Ferramentas, renderizadores, catálogos e o lock de referência inalterados e o consumidor continua passando
-- [ ] AC-22.08 · Três runners e job PostgreSQL aprovados com logs reais; Codex Review no HEAD exato e auditoria independente
-- [ ] AC-22.09 · Squash autorizado e CI pós-merge
-- [ ] AC-22.10 · Tag v1.0.0 autorizada no commit de squash e uma release publicada no GitHub com estas notas
-- [ ] AC-22.11 · Encerramento pós-release; integração entre repositórios deixada para uma aprovação separada
+- [x] AC-22.01 · Encerramento da Sprint 21 registrado, com o envio da prévia social
+- [x] AC-22.02 · Especificação trilíngue
+- [x] AC-22.03 · Seção 1.0.0 do changelog nos três idiomas, mantendo o histórico de desenvolvimento
+- [x] AC-22.04 · Notas da release nos três idiomas com conteúdo, início, evidências e limitações
+- [x] AC-22.05 · Os READMEs mostram 1.0, apontam as notas da release e usam um snapshot verificado
+- [x] AC-22.06 · Os números batem com o manifest e os catálogos
+- [x] AC-22.07 · Ferramentas, renderizadores, catálogos e o lock de referência inalterados e o consumidor continua passando
+- [x] AC-22.08 · Três runners e job PostgreSQL aprovados com logs reais; Codex Review no HEAD exato e auditoria independente
+- [x] AC-22.09 · Squash autorizado e CI pós-merge
+- [x] AC-22.10 · Tag v1.0.0 autorizada no commit de squash e uma release publicada no GitHub com estas notas
+- [x] AC-22.11 · Encerramento pós-release; integração entre repositórios deixada para uma aprovação separada
+
+Sprint 22 encerrada, 11/11 aceitos. 2026-12-16 · main `522f7b6f446b78f61dfd81a26ea3bab5880f6bab` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/23#issuecomment-7756230655) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49642239592).
