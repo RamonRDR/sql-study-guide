@@ -1,0 +1,36 @@
+# Related guides register
+
+[English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
+
+SQL Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together with Python Study Guide v2.0.0 and Git Study Guide v1.0.0. These optional references connect published SQL v1.0.0 topics to the other guides. Every guide remains independently usable; frozen lessons, manifests and tags are preserved.
+
+## Python
+
+| Topic | SQL source (v1.0.0) | Python complement (v2.0.0) |
+| --- | --- | --- |
+| Relational databases and SQL | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m00/relational-overview/README.md) | [Python](https://github.com/RamonRDR/python-study-guide/blob/v2.0.0/technical-interview-preparation/18-relational-databases-and-sql/README.md) |
+| SQLite from Python | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/python-sqlite3/README.md) | [Python](https://github.com/RamonRDR/python-study-guide/blob/v2.0.0/technical-interview-preparation/18-relational-databases-and-sql/README.md) |
+| Transactions | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m07/transactions/README.md) | [Python](https://github.com/RamonRDR/python-study-guide/blob/v2.0.0/technical-interview-preparation/20-transactions-indexes-and-sql-safety/README.md) |
+| Indexes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m09/btree-indexes/README.md) | [Python](https://github.com/RamonRDR/python-study-guide/blob/v2.0.0/technical-interview-preparation/20-transactions-indexes-and-sql-safety/README.md) |
+| Parameterized queries and SQL injection | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/parameterized-queries/README.md) | [Python](https://github.com/RamonRDR/python-study-guide/blob/v2.0.0/technical-interview-preparation/20-transactions-indexes-and-sql-safety/README.md) |
+| Cleaning and validating tabular data | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/projects/data-cleanup-validation/README.md) | [Python](https://github.com/RamonRDR/python-study-guide/blob/v2.0.0/standard-library/04-csv/README.md) |
+| Summarizing data by group | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m03/group-by/README.md) | [Python](https://github.com/RamonRDR/python-study-guide/blob/v2.0.0/practical-projects/04-csv-analyzer/README.md) |
+| Independent integration contracts | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [Python](https://github.com/RamonRDR/python-study-guide/blob/v2.0.0/docs/specs/learning-hub-foundation/integration-contract.md) |
+
+## Git
+
+| Topic | SQL source (v1.0.0) | Git complement (v1.0.0) |
+| --- | --- | --- |
+| Versioning schema changes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/projects/schema-migration-refactoring/README.md) | [Git](https://github.com/RamonRDR/git-study-guide/blob/v1.0.0/fundamentals/01-version-control/README.md) |
+| Atomic units of change | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m07/transactions/README.md) | [Git](https://github.com/RamonRDR/git-study-guide/blob/v1.0.0/basic-commands/02-status-add-commit/README.md) |
+| Recovery and backups | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/backup-restore/README.md) | [Git](https://github.com/RamonRDR/git-study-guide/blob/v1.0.0/history-and-recovery/01-recovery-safety/README.md) |
+| Keeping credentials out of history | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/connection-secrets/README.md) | [Git](https://github.com/RamonRDR/git-study-guide/blob/v1.0.0/basic-commands/05-ignore-and-review/README.md) |
+| Reviewing query changes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m09/execution-plans/README.md) | [Git](https://github.com/RamonRDR/git-study-guide/blob/v1.0.0/github/04-pull-requests-and-review/README.md) |
+| Independent integration contracts | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [Git](https://github.com/RamonRDR/git-study-guide/blob/v1.0.0/docs/specs/project-foundation/integration-contract.md) |
+
+The pairs mirror the Python-side map ([PR #124](https://github.com/RamonRDR/python-study-guide/pull/124)) and the Git-side map ([PR #28](https://github.com/RamonRDR/git-study-guide/pull/28)). Before each update, verify release destinations, language parity and canonical integrity. Web consumers must use approved content SHAs and independent contracts, not these presentation links.
+
+## Related documents
+
+- [Handoff](handoff.md)
+- [Integration contract](integration-contract.md)
