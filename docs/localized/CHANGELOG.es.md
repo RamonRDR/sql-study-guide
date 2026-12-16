@@ -5,6 +5,7 @@
 ## Sin publicar
 
 - Integración con el Learning Hub: la guía está registrada en el Learning Hub; el bloque del hub en el README, generado por el sincronizador del hub, enlaza Python, Git y SQL y el nuevo [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md); el lock de referencia del consumer ahora fija la v1.0.0. Las lecciones, los catálogos y la etiqueta v1.0.0 no cambian.
+- El bloque del Learning Hub ahora lleva el eslogan compartido "Estudia. Comprende. Practica.", proyectado por el sincronizador del hub.
 
 ## 1.0.0
 
