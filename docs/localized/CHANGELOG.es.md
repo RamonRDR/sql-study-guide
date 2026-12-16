@@ -2,11 +2,13 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## Sin publicar
+## 1.0.1
 
 - Integración con el Learning Hub: la guía está registrada en el Learning Hub; el bloque del hub en el README, generado por el sincronizador del hub, enlaza Python, Git y SQL y el nuevo [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md); el lock de referencia del consumer ahora fija la v1.0.0. Las lecciones, los catálogos y la etiqueta v1.0.0 no cambian.
 - El bloque del Learning Hub ahora lleva el eslogan compartido "Estudia. Comprende. Practica.", proyectado por el sincronizador del hub.
 - El banner del README incorpora las franjas de acento en la esquina que usan los banners de Python y Git, en los colores de SQL; nada más cambia en el arte.
+
+Consulta las [notas de la release](../releases/v1.0.1.es.md).
 
 ## 1.0.0
 
