@@ -24,7 +24,7 @@
 - 19 · QA final do currículo: encerrada
 - 20 · Identidade visual: encerrada
 - 21 · README e apresentação do repositório: encerrada
-- 22 · Release final v1.0.0: candidata, gates pendentes
+- 22 · Release final v1.0.0: encerrada
 
 Discovery da Sprint 00 aprovado em 2026-12-12; escopo das sprints 00–22 aprovado em lote, squash autorizado por PR. Integração após a release exige aprovação separada.
 
@@ -69,3 +69,5 @@ Sprint 19 encerrada, 11/11 aceitos. 2026-12-15 · main `f702ae62602e56c8871efad2
 Sprint 20 encerrada, 11/11 aceitos. 2026-12-15 · main `a850d0cb41a10117ed8d00bbe05f93196db20892` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/21#issuecomment-7745063407) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49607403756).
 
 Sprint 21 encerrada, 11/11 aceitos. 2026-12-15 · main `8ed72d164dbbbb44e26b0f0943d4c7becd8f77f2` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/22#issuecomment-7747617812) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479).
+
+Sprint 22 encerrada, 11/11 aceitos. 2026-12-16 · main `522f7b6f446b78f61dfd81a26ea3bab5880f6bab` · [Encerramento oficial](https://github.com/RamonRDR/sql-study-guide/pull/23#issuecomment-7756230655) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49642239592).
