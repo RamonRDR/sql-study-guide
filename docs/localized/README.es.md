@@ -15,13 +15,14 @@
 
 <!-- learning-hub:start -->
 <p align="center"><strong>Ramon Rodriguez Learning Hub</strong><br/><sub>Explora. Aprende. Construye.</sub></p>
-<p align="center"><a href="https://github.com/RamonRDR/learning-hub/blob/main/docs/localized/README.es.md"><img src="../../docs/assets/learning-hub/badge-es.svg" alt="Explora Learning Hub" width="207" height="34" /></a></p>
+<p align="center"><a href="https://github.com/RamonRDR/learning-hub/blob/main/docs/localized/README.es.md"><img src="../assets/learning-hub/badge-es.svg" alt="Explora Learning Hub" width="207" height="34" /></a></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/python-study-guide/blob/main/docs/localized/README.es.md"><img src="../../docs/assets/learning-hub/study-python-es.svg" alt="Estudia Python" width="207" height="34" /></a>
-  <a href="https://github.com/RamonRDR/git-study-guide/blob/main/docs/localized/README.es.md"><img src="../../docs/assets/learning-hub/study-git-es.svg" alt="Estudia Git" width="207" height="34" /></a>
-  <a href="README.es.md" title="Guía actual"><img src="../../docs/assets/learning-hub/study-sql-es.svg" alt="Estudia SQL (Guía actual)" width="207" height="34" /></a>
+  <a href="https://github.com/RamonRDR/python-study-guide/blob/main/docs/localized/README.es.md"><img src="../assets/learning-hub/study-python-es.svg" alt="Estudia Python" width="207" height="34" /></a>
+  <a href="https://github.com/RamonRDR/git-study-guide/blob/main/docs/localized/README.es.md"><img src="../assets/learning-hub/study-git-es.svg" alt="Estudia Git" width="207" height="34" /></a>
+  <a href="README.es.md" title="Guía actual"><img src="../assets/learning-hub/study-sql-es.svg" alt="Estudia SQL (Guía actual)" width="207" height="34" /></a>
   <br/><sub>Guía actual: SQL</sub>
 </p>
+<p align="center"><a href="../specs/learning-hub-foundation/related-guides.es.md">Temas de estudio relacionados: SQL, Python y Git</a></p>
 <!-- learning-hub:end -->
 
 <p align="center"><sub>Creado y mantenido por Ramon Rodriguez</sub></p>

@@ -15,13 +15,14 @@
 
 <!-- learning-hub:start -->
 <p align="center"><strong>Ramon Rodriguez Learning Hub</strong><br/><sub>Explore. Aprenda. Construa.</sub></p>
-<p align="center"><a href="https://github.com/RamonRDR/learning-hub/blob/main/docs/localized/README.pt-BR.md"><img src="../../docs/assets/learning-hub/badge-pt-br.svg" alt="Explore o Learning Hub" width="207" height="34" /></a></p>
+<p align="center"><a href="https://github.com/RamonRDR/learning-hub/blob/main/docs/localized/README.pt-BR.md"><img src="../assets/learning-hub/badge-pt-br.svg" alt="Explore o Learning Hub" width="207" height="34" /></a></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/python-study-guide/blob/main/docs/localized/README.pt-BR.md"><img src="../../docs/assets/learning-hub/study-python-pt-br.svg" alt="Estude Python" width="207" height="34" /></a>
-  <a href="https://github.com/RamonRDR/git-study-guide/blob/main/docs/localized/README.pt-BR.md"><img src="../../docs/assets/learning-hub/study-git-pt-br.svg" alt="Estude Git" width="207" height="34" /></a>
-  <a href="README.pt-BR.md" title="Guia atual"><img src="../../docs/assets/learning-hub/study-sql-pt-br.svg" alt="Estude SQL (Guia atual)" width="207" height="34" /></a>
+  <a href="https://github.com/RamonRDR/python-study-guide/blob/main/docs/localized/README.pt-BR.md"><img src="../assets/learning-hub/study-python-pt-br.svg" alt="Estude Python" width="207" height="34" /></a>
+  <a href="https://github.com/RamonRDR/git-study-guide/blob/main/docs/localized/README.pt-BR.md"><img src="../assets/learning-hub/study-git-pt-br.svg" alt="Estude Git" width="207" height="34" /></a>
+  <a href="README.pt-BR.md" title="Guia atual"><img src="../assets/learning-hub/study-sql-pt-br.svg" alt="Estude SQL (Guia atual)" width="207" height="34" /></a>
   <br/><sub>Guia atual: SQL</sub>
 </p>
+<p align="center"><a href="../specs/learning-hub-foundation/related-guides.pt-BR.md">Temas de estudo relacionados: SQL, Python e Git</a></p>
 <!-- learning-hub:end -->
 
 <p align="center"><sub>Criado e mantido por Ramon Rodriguez</sub></p>

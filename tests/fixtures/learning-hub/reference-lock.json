@@ -1,8 +1,8 @@
 {
   "lockVersion": "1.0.0",
   "guideId": "sql-study-guide",
-  "revision": "711f4c9cb4dfdfb12d079996c107b9077f29d63d",
-  "tree": "59cdbbd926af25fa16da4581543dece2d8ff3567",
+  "revision": "522f7b6f446b78f61dfd81a26ea3bab5880f6bab",
+  "tree": "7dcbdce5b3121f99cc8fa2955975ba98774f9666",
   "versions": {
     "manifest": "0.2.0",
     "references": "1.0.0",

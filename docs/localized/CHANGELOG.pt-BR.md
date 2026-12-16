@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
+## Não lançado
+
+- Integração com o Learning Hub: o guia está registrado no Learning Hub; o bloco do hub no README, gerado pelo sincronizador do hub, liga Python, Git e SQL e o novo [registro de guias relacionados](../specs/learning-hub-foundation/related-guides.pt-BR.md); o lock de referência do consumer agora fixa a v1.0.0. Aulas, catálogos e a tag v1.0.0 não mudam.
+
 ## 1.0.0
 
 Primeira release: 14 módulos e 122 entradas publicadas em inglês, português e espanhol, com SQLite como motor principal e PostgreSQL como secundário; a referência SQL do M12 (100 operações), os projetos práticos do M11 (8) e as avaliações do M13 (160 quizzes, 30 exercícios SQL, 60 perguntas técnicas e 3 simulados de entrevista). Veja as [notas da release](../releases/v1.0.0.pt-BR.md).
