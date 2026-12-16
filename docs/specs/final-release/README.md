@@ -12,14 +12,16 @@ The bootstrap validator and final QA must pass on the changelog, the release not
 
 ## Acceptance criteria
 
-- [ ] AC-22.01 · Sprint 21 closure recorded, with the social preview upload
-- [ ] AC-22.02 · Trilingual specification
-- [ ] AC-22.03 · Changelog 1.0.0 section in three languages, with the development history kept
-- [ ] AC-22.04 · Release notes in three languages with contents, start, evidence and limitations
-- [ ] AC-22.05 · READMEs show 1.0, link the release notes and use a verified snapshot
-- [ ] AC-22.06 · Counts match the manifest and catalogs
-- [ ] AC-22.07 · Tools, renderers, catalogs and the reference lock unchanged and the consumer still passes
-- [ ] AC-22.08 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
-- [ ] AC-22.09 · Authorized squash and post-merge CI
-- [ ] AC-22.10 · Authorized tag v1.0.0 on the squash commit and a published GitHub release with these notes
-- [ ] AC-22.11 · Post-release closure; cross-repository integration left for a separate approval
+- [x] AC-22.01 · Sprint 21 closure recorded, with the social preview upload
+- [x] AC-22.02 · Trilingual specification
+- [x] AC-22.03 · Changelog 1.0.0 section in three languages, with the development history kept
+- [x] AC-22.04 · Release notes in three languages with contents, start, evidence and limitations
+- [x] AC-22.05 · READMEs show 1.0, link the release notes and use a verified snapshot
+- [x] AC-22.06 · Counts match the manifest and catalogs
+- [x] AC-22.07 · Tools, renderers, catalogs and the reference lock unchanged and the consumer still passes
+- [x] AC-22.08 · Three runners and PostgreSQL job pass with actual logs; Codex Review on exact HEAD and independent audit
+- [x] AC-22.09 · Authorized squash and post-merge CI
+- [x] AC-22.10 · Authorized tag v1.0.0 on the squash commit and a published GitHub release with these notes
+- [x] AC-22.11 · Post-release closure; cross-repository integration left for a separate approval
+
+Sprint 22 closed, 11/11 accepted. 2026-12-16 · main `522f7b6f446b78f61dfd81a26ea3bab5880f6bab` · [Official closure](https://github.com/RamonRDR/sql-study-guide/pull/23#issuecomment-7756230655) · [CI](https://github.com/RamonRDR/sql-study-guide/actions/runs/49642239592).
