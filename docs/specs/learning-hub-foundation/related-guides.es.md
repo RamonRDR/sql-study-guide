@@ -2,7 +2,7 @@
 
 [English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
 
-SQL Study Guide v1.0.0 está publicado en el Ramon Rodriguez Learning Hub junto con Python Study Guide v2.0.0 y Git Study Guide v1.0.0. Estas referencias opcionales conectan temas publicados de SQL v1.0.0 con las otras guías. Cada guía sigue siendo independiente; se preservan lecciones congeladas, manifiestos y etiquetas.
+SQL Study Guide v1.0.0 está publicado en el Ramon Rodriguez Learning Hub junto con Python Study Guide v2.0.0, Git Study Guide v1.0.0 y Terminal & CLI Study Guide v1.0.0. Estas referencias opcionales conectan temas publicados de SQL v1.0.0 con las otras guías. Cada guía sigue siendo independiente; se preservan lecciones congeladas, manifiestos y etiquetas.
 
 ## Python
 
@@ -27,6 +27,17 @@ SQL Study Guide v1.0.0 está publicado en el Ramon Rodriguez Learning Hub junto 
 | Mantener credenciales fuera del historial | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/connection-secrets/README.es.md) | [Git](https://github.com/RamonRDR/git-study-guide/blob/v1.0.0/basic-commands/05-ignore-and-review/README.es.md) |
 | Revisar cambios en consultas | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m09/execution-plans/README.es.md) | [Git](https://github.com/RamonRDR/git-study-guide/blob/v1.0.0/github/04-pull-requests-and-review/README.es.md) |
 | Contratos de integración independientes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) | [Git](https://github.com/RamonRDR/git-study-guide/blob/v1.0.0/docs/specs/project-foundation/integration-contract.es.md) |
+
+## Terminal
+
+| Tema | Origen SQL (v1.0.0) | Complemento Terminal (v1.0.0) |
+| --- | --- | --- |
+| Clientes SQL de línea de comandos | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m00/sql-clients/README.es.md) | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/runtime-cli/README.es.md) |
+| Instalar y localizar herramientas | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m00/installing-sqlite/README.es.md) | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/tool-discovery/README.es.md) |
+| Copia de seguridad y restauración | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/backup-restore/README.es.md) | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/projects/backup-restore-utility/README.es.md) |
+| Secretos de conexión y entorno | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/connection-secrets/README.es.md) | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/environment/README.es.md) |
+| Limpieza y filtrado de datos | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/projects/data-cleanup-validation/README.es.md) | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m02/filter-text/README.es.md) |
+| Contratos de integración independientes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) |
 
 Los pares reflejan el mapa de Python ([PR #124](https://github.com/RamonRDR/python-study-guide/pull/124)) y el mapa de Git ([PR #28](https://github.com/RamonRDR/git-study-guide/pull/28)). Antes de cada actualización, verifica los destinos de las releases, la paridad de idiomas y la integridad canónica. Los consumidores web deben usar los SHA de contenido aprobados y contratos independientes, no estos enlaces de presentación.
 

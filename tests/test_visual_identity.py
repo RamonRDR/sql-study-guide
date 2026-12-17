@@ -23,7 +23,8 @@ ORIGINAL = {
     "study-sql-pt-br": (207, 34),
     "study-sql-es": (207, 34),
 }
-# Copied byte for byte: study badges from Git Study Guide v1.0.0, hub badges from Learning Hub v1.0.0.
+# Copied byte for byte: study badges from Git Study Guide v1.0.0 and Terminal & CLI Study Guide
+# v1.0.0, hub badges from Learning Hub v1.0.0.
 SHARED = {
     "badge-en.svg": "599a193d306bafd974449ab7caff0dd4f80db8783d689a7c43d565229aa8370e",
     "badge-pt-br.svg": "18b701fc98c5590e22c219d9c2bd903b33efe40fe4aa79ee7391c6702d48f94a",
@@ -34,6 +35,9 @@ SHARED = {
     "study-python-en.svg": "665258f974609fd88abb0000119ab29eb747fc2174a9b01013c73c6fc5589653",
     "study-python-pt-br.svg": "137aeeedaea83de038f4ba4c304bd9035edee9aa37410c4b4de828d4e3d74c6a",
     "study-python-es.svg": "262931c97954a0b5a98e22a2125b967bcca5e62630e9c087526bfae96a59e133",
+    "study-terminal-en.svg": "28c198e7ce2c283f40f2ef87b7677b682eec1784c24b4d4f47f96ac7e45f398f",
+    "study-terminal-pt-br.svg": "0aa194d25c8c4dcced08ac7e83bd3c28f05d3487d8fb2a8416360fa34943f99e",
+    "study-terminal-es.svg": "ccc8eaa50c8f9e3a732401ce7f3c6bccd02e55d8e830eb45cbcc7360e719f7f0",
 }
 README = {"README.md", "README.pt-BR.md", "README.es.md"}
 AMBER, CYAN = "#F5B416", "#00D0C9"
