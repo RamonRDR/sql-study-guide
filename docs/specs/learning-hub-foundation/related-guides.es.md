@@ -2,7 +2,7 @@
 
 [English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
 
-SQL Study Guide v1.0.0 está publicado en el Ramon Rodriguez Learning Hub junto con Python Study Guide v2.0.0, Git Study Guide v1.0.0 y Terminal & CLI Study Guide v1.0.0. Estas referencias opcionales conectan temas publicados de SQL v1.0.0 con las otras guías. Cada guía sigue siendo independiente; se preservan lecciones congeladas, manifiestos y etiquetas.
+SQL Study Guide v1.0.0 está publicado en el Ramon Rodriguez Learning Hub junto con Python Study Guide v2.0.0, Git Study Guide v1.0.0, Terminal & CLI Study Guide v1.0.0, HTTP & API Study Guide v1.0.0 y FastAPI Study Guide v1.0.0. Estas referencias opcionales conectan temas publicados de SQL v1.0.0 con las otras guías. Cada guía sigue siendo independiente; se preservan lecciones congeladas, manifiestos y etiquetas.
 
 ## Python
 
@@ -38,6 +38,32 @@ SQL Study Guide v1.0.0 está publicado en el Ramon Rodriguez Learning Hub junto 
 | Secretos de conexión y entorno | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/connection-secrets/README.es.md) | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/environment/README.es.md) |
 | Limpieza y filtrado de datos | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/projects/data-cleanup-validation/README.es.md) | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m02/filter-text/README.es.md) |
 | Contratos de integración independientes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) |
+
+## HTTP & API
+
+| Tema | Origen SQL (v1.0.0) | Complemento HTTP & API (v1.0.0) |
+| --- | --- | --- |
+| Crear, leer, actualizar y eliminar | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m07/insert/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m04/crud-mapping/README.es.md) |
+| Paginación | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m09/keyset-pagination/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m04/pagination/README.es.md) |
+| Filtros y ordenación | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m02/order-by/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m04/filtering-sorting/README.es.md) |
+| Escrituras repetidas sin duplicados | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m07/upsert/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m04/idempotency-keys/README.es.md) |
+| Cambios concurrentes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m07/locking-concurrency/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m06/conditional-requests/README.es.md) |
+| Valores nulos y ausentes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m01/null-semantics/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m03/json-pitfalls/README.es.md) |
+| Inyección y otros riesgos de seguridad | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/sql-injection/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m05/api-security-risks/README.es.md) |
+| Contratos de integración independientes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) |
+
+## FastAPI
+
+| Tema | Origen SQL (v1.0.0) | Complemento FastAPI (v1.0.0) |
+| --- | --- | --- |
+| SQLite con Python | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/python-sqlite3/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m05/sqlite-and-sqlalchemy/README.es.md) |
+| Tablas, claves y modelos | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m01/primary-keys/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m05/orm-models/README.es.md) |
+| Transacciones | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m07/transactions/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m05/transactions-and-integrity/README.es.md) |
+| Joins y relaciones | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m04/inner-join/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m05/relationships/README.es.md) |
+| El problema N+1 | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m09/n-plus-one/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m08/measuring-performance/README.es.md) |
+| Migraciones de esquema | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m06/schema-migrations/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m05/alembic-migrations/README.es.md) |
+| Paginación | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m09/keyset-pagination/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m04/pagination/README.es.md) |
+| Contratos de integración independientes | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) |
 
 Los pares reflejan el mapa de Python ([PR #124](https://github.com/RamonRDR/python-study-guide/pull/124)) y el mapa de Git ([PR #28](https://github.com/RamonRDR/git-study-guide/pull/28)). Antes de cada actualización, verifica los destinos de las releases, la paridad de idiomas y la integridad canónica. Los consumidores web deben usar los SHA de contenido aprobados y contratos independientes, no estos enlaces de presentación.
 
