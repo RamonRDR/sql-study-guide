@@ -63,7 +63,6 @@
 <p align="center">
   <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="Ubuntu 192 tests PASS" src="https://img.shields.io/badge/Ubuntu-192%20tests%20PASS-2E7D32" /></a>
   <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="Windows 192 tests PASS" src="https://img.shields.io/badge/Windows-192%20tests%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="macOS 192 tests PASS" src="https://img.shields.io/badge/macOS-192%20tests%20PASS-2E7D32" /></a>
   <a href="https://github.com/RamonRDR/sql-study-guide/actions/runs/49626656479"><img alt="PostgreSQL smoke PASS" src="https://img.shields.io/badge/PostgreSQL%20smoke-PASS-2E7D32" /></a>
 </p>
 
