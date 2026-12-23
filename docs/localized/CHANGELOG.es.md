@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
+## No publicado
+
+- Actualización del Learning Hub: el bloque del hub en el README, generado por el sincronizador del hub, ahora también enlaza HTTP & API y FastAPI, y el [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md) cubre las dos. El lock de referencia del consumidor nombra el mismo contenido de v1.0.0 por su nuevo ID de commit, porque el historial se reescribió el 21/12/2026 para eliminar metadatos personales; el árbol y los blobs bloqueados son iguales. Las lecciones, los catálogos, las etiquetas y las releases no cambian.
+
 ## 1.0.1
 
 - Integración con el Learning Hub: la guía está registrada en el Learning Hub; el bloque del hub en el README, generado por el sincronizador del hub, enlaza Python, Git y SQL y el nuevo [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md); el lock de referencia del consumer ahora fija la v1.0.0. Las lecciones, los catálogos y la etiqueta v1.0.0 no cambian.

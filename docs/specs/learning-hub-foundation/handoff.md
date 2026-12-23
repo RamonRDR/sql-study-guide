@@ -4,7 +4,7 @@
 
 Reference only; not active. The content pin is the v1.0.0 release commit (tag `v1.0.0`); the revision of the tooling that checks it, the revision of this handoff and any future release tag or commit are approved and recorded separately, never embedded as a self-referential SHA. The reference lock is a test fixture, not an active registry or site lock.
 
-- Content revision: `522f7b6f446b78f61dfd81a26ea3bab5880f6bab`
+- Content revision: `7fbe37bea9fda46fd5ae0e2978df021985e11920`
 - Tree: `7dcbdce5b3121f99cc8fa2955975ba98774f9666`
 - 622 regular files (100644), 182 directories, 4,791,885 bytes; largest file 367,816 bytes.
 - [Reference lock](../../../tests/fixtures/learning-hub/reference-lock.json) · [Lock schema](../../../schemas/revision-lock.schema.json) · [Consumer](../../../scripts/learning_hub_consumer.py) · [Tests](../../../tests/test_learning_hub_consumer.py)

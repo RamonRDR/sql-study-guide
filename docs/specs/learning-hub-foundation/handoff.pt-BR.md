@@ -4,7 +4,7 @@
 
 Apenas referência; não está ativo. O pin de conteúdo é o commit da release v1.0.0 (tag `v1.0.0`); a revisão das ferramentas que o conferem, a revisão deste handoff e qualquer futura tag ou commit de release são aprovadas e registradas separadamente, nunca embutidas como um SHA autorreferente. O lock de referência é um fixture de teste, não um lock ativo de registro ou de site.
 
-- Revisão do conteúdo: `522f7b6f446b78f61dfd81a26ea3bab5880f6bab`
+- Revisão do conteúdo: `7fbe37bea9fda46fd5ae0e2978df021985e11920`
 - Tree: `7dcbdce5b3121f99cc8fa2955975ba98774f9666`
 - 622 arquivos regulares (100644), 182 diretórios, 4.791.885 bytes; maior arquivo com 367.816 bytes.
 - [Lock de referência](../../../tests/fixtures/learning-hub/reference-lock.json) · [Schema do lock](../../../schemas/revision-lock.schema.json) · [Consumidor](../../../scripts/learning_hub_consumer.py) · [Testes](../../../tests/test_learning_hub_consumer.py)

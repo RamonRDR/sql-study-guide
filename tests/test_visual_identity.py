@@ -23,8 +23,8 @@ ORIGINAL = {
     "study-sql-pt-br": (207, 34),
     "study-sql-es": (207, 34),
 }
-# Copied byte for byte: study badges from Git Study Guide v1.0.0 and Terminal & CLI Study Guide
-# v1.0.0, hub badges from Learning Hub v1.0.0.
+# Copied byte for byte: study badges from the v1.0.0 releases of the Git, Terminal & CLI,
+# HTTP & API and FastAPI guides, hub badges from Learning Hub v1.0.0.
 SHARED = {
     "badge-en.svg": "599a193d306bafd974449ab7caff0dd4f80db8783d689a7c43d565229aa8370e",
     "badge-pt-br.svg": "18b701fc98c5590e22c219d9c2bd903b33efe40fe4aa79ee7391c6702d48f94a",
@@ -38,6 +38,12 @@ SHARED = {
     "study-terminal-en.svg": "28c198e7ce2c283f40f2ef87b7677b682eec1784c24b4d4f47f96ac7e45f398f",
     "study-terminal-pt-br.svg": "0aa194d25c8c4dcced08ac7e83bd3c28f05d3487d8fb2a8416360fa34943f99e",
     "study-terminal-es.svg": "ccc8eaa50c8f9e3a732401ce7f3c6bccd02e55d8e830eb45cbcc7360e719f7f0",
+    "study-http-api-en.svg": "977ead265e5f53e797a7daa3013430f2454448a17b91cf9ddc563e65bd355108",
+    "study-http-api-pt-br.svg": "e4ec028386fec2b959008e8295cb09415e9129236bc57fb28501e74c8551ab15",
+    "study-http-api-es.svg": "4260430d40b3747b1af0888fb0a01fc18f1be4436322ec7dcfe8cad86baf8399",
+    "study-fastapi-en.svg": "383afbf246e31bc8cef6d8862382e4de898a76a6e1433d9093b666ebff287291",
+    "study-fastapi-pt-br.svg": "a531fa9693aa26d42df56f090896e3a947a8ad9fa15e3d3671327dc0179bbd81",
+    "study-fastapi-es.svg": "2d5b9d0ea9d3b6b3cb48471d246819e5697d6657061270cd5fb5a83837f65b01",
 }
 README = {"README.md", "README.pt-BR.md", "README.es.md"}
 AMBER, CYAN = "#F5B416", "#00D0C9"
