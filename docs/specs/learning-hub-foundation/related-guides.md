@@ -2,7 +2,7 @@
 
 [English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
 
-SQL Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together with Python Study Guide v2.0.0, Git Study Guide v1.0.0, Terminal & CLI Study Guide v1.0.0, HTTP & API Study Guide v1.0.0 and FastAPI Study Guide v1.0.0. These optional references connect published SQL v1.0.0 topics to the other guides. Every guide remains independently usable; frozen lessons, manifests and tags are preserved.
+SQL Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together with Python Study Guide v2.0.0, Git Study Guide v1.0.0, Terminal & CLI Study Guide v1.0.0, HTTP & API Study Guide v1.0.0, FastAPI Study Guide v1.0.0 and Software Testing Study Guide v1.0.0. These optional references connect published SQL v1.0.0 topics to the other guides. Every guide remains independently usable; frozen lessons, manifests and tags are preserved.
 
 ## Python
 
@@ -64,6 +64,16 @@ SQL Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together
 | Schema migrations | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m06/schema-migrations/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m05/alembic-migrations/README.md) |
 | Pagination | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m09/keyset-pagination/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m04/pagination/README.md) |
 | Independent integration contracts | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) |
+
+## Software Testing
+
+| Topic | SQL source (v1.0.0) | Software Testing complement (v1.0.0) |
+| --- | --- | --- |
+| SQLite with Python | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m10/python-sqlite3/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/sqlite-isolation/README.md) |
+| Transactions | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m07/transactions/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/transactions-and-constraints/README.md) |
+| Unique and check constraints | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m06/unique-and-check/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/transactions-and-constraints/README.md) |
+| Boundary values in filters | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/modules/m02/in-between-like/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m02/boundary-values/README.md) |
+| Independent integration contracts | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/docs/adr/0007-integration-contract.md) |
 
 The pairs mirror the Python-side map ([PR #124](https://github.com/RamonRDR/python-study-guide/pull/124)) and the Git-side map ([PR #28](https://github.com/RamonRDR/git-study-guide/pull/28)). Before each update, verify release destinations, language parity and canonical integrity. Web consumers must use approved content SHAs and independent contracts, not these presentation links.
 
