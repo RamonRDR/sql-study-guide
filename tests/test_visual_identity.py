@@ -24,7 +24,7 @@ ORIGINAL = {
     "study-sql-es": (207, 34),
 }
 # Copied byte for byte: study badges from the v1.0.0 releases of the Git, Terminal & CLI,
-# HTTP & API and FastAPI guides, hub badges from Learning Hub v1.0.0.
+# HTTP & API, FastAPI and Software Testing guides, hub badges from Learning Hub v1.0.0.
 SHARED = {
     "badge-en.svg": "599a193d306bafd974449ab7caff0dd4f80db8783d689a7c43d565229aa8370e",
     "badge-pt-br.svg": "18b701fc98c5590e22c219d9c2bd903b33efe40fe4aa79ee7391c6702d48f94a",
@@ -44,6 +44,9 @@ SHARED = {
     "study-fastapi-en.svg": "383afbf246e31bc8cef6d8862382e4de898a76a6e1433d9093b666ebff287291",
     "study-fastapi-pt-br.svg": "a531fa9693aa26d42df56f090896e3a947a8ad9fa15e3d3671327dc0179bbd81",
     "study-fastapi-es.svg": "2d5b9d0ea9d3b6b3cb48471d246819e5697d6657061270cd5fb5a83837f65b01",
+    "study-software-testing-en.svg": "f116f10372c7e69712f3b23e3f3809a648d6dc6b35e91621c30f0338208a8553",
+    "study-software-testing-pt-br.svg": "6e17dc5699ed04cf1aa48581a21770ee69fe8b435f54897bac2263fa9b8031d3",
+    "study-software-testing-es.svg": "56f8d7b6ee04a68811f83ec6354f7057207d5824e7ccf3bc7b6fa5a88ecc0e36",
 }
 README = {"README.md", "README.pt-BR.md", "README.es.md"}
 AMBER, CYAN = "#F5B416", "#00D0C9"

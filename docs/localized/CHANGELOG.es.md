@@ -4,6 +4,7 @@
 
 ## No publicado
 
+- Actualización del Learning Hub: el bloque del hub en el README ahora también enlaza Software Testing, y el [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md) cubre esa guía. Las lecciones, los catálogos, las tags y las releases no cambian.
 - CI: se ejecuta solo en Ubuntu y Windows. El job de macOS y la ejecución semanal se eliminaron, porque muchas veces GitHub no tenía un runner de macOS disponible ([ADR-0009](../adr/0009-repository-governance.es.md)). macOS ya no se verifica. Las lecciones, las tags y las releases no cambian.
 - Actualización del Learning Hub: el bloque del hub en el README, generado por el sincronizador del hub, ahora también enlaza HTTP & API y FastAPI, y el [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md) cubre las dos. El lock de referencia del consumidor nombra el mismo contenido de v1.0.0 por su nuevo ID de commit, porque el historial se reescribió el 21/12/2026 para eliminar metadatos personales; el árbol y los blobs bloqueados son iguales. Las lecciones, los catálogos, las etiquetas y las releases no cambian.
 
